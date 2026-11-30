@@ -238,6 +238,9 @@ function Hero({ forecasts }: { forecasts: Forecasts }) {
           <a className="rd-text-action rd-mono" href="https://github.com/ianalloway" target="_blank" rel="noreferrer">
             GitHub <Arrow />
           </a>
+          <a className="rd-text-action rd-mono" href="https://huggingface.co/ianalloway" target="_blank" rel="noreferrer">
+            Hugging Face profile <Arrow />
+          </a>
           <a className="rd-text-action rd-mono" href="/Ian_Alloway_Resume.pdf" download>
             Résumé ↓
           </a>
