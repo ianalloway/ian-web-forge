@@ -232,6 +232,9 @@ function Hero({ forecasts }: { forecasts: Forecasts }) {
           <a className="rd-primary-action" href="#work">
             Explore the experiments <span aria-hidden="true">↓</span>
           </a>
+          <Link className="rd-text-action rd-mono" to="/demos#hugging-face">
+            Hugging Face demos <span aria-hidden="true">→</span>
+          </Link>
           <a className="rd-text-action rd-mono" href="https://github.com/ianalloway" target="_blank" rel="noreferrer">
             GitHub <Arrow />
           </a>
