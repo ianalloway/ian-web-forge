@@ -416,6 +416,8 @@ open http://127.0.0.1:8787/`}
               <img
                 src="/demos/solvent/solvent_dashboard_actual.png"
                 alt="SOLVENT treasury dashboard — revenue, spend, job cards, transaction log"
+                width="1200"
+                height="900"
                 className="w-full"
                 loading="lazy"
               />

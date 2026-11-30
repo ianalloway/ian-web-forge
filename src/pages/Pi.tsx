@@ -235,7 +235,14 @@ export default function Pi() {
             <div className="text-xs text-primary/40 mb-1">
               error vs samples (log-log) · <span className="text-yellow-300/70">--- slope −½</span>
             </div>
-            <canvas ref={chartRef} width={288} height={140} className="border border-primary/10 w-full" />
+            <canvas
+              ref={chartRef}
+              width={288}
+              height={140}
+              role="img"
+              aria-label="Log-log chart of absolute error against sample count, tracking the expected inverse-square-root (slope −½) decay of Monte Carlo error as the run converges."
+              className="border border-primary/10 w-full"
+            />
             <div className="text-xs text-primary/30 mt-2 leading-relaxed">
               Monte Carlo error shrinks like 1/√n — every extra digit of π costs
               100× more darts. The green trace should roughly track the dashed
