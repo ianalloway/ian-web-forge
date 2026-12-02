@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Graph Theory and Its Value in Artificial Intelligence | Ian Alloway</title>
+  <meta name="author" content="Ian Alloway"><meta name="description" content="This course reflection follows a single mathematical idea from road maps to artificial intelligence: a graph represents objects and the relationships between them. Weighted paths show how a program can compare routes, while graph coloring shows how the same framework can describe scheduling conflicts. Knowledge graphs, recommendation systems, and neural networks illustrate how the interpretation of an edge changes with the problem.">
+  <link rel="canonical" href="https://ianalloway.xyz/papers/graph-theory-and-ai/"><link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/papers/course-papers.css">
+  <meta name="citation_title" content="Graph Theory and Its Value in Artificial Intelligence">
+  <meta name="citation_author" content="Ian Alloway">
+  <meta name="citation_publication_date" content="2026/12/02">
+  <meta name="citation_pdf_url" content="https://ianalloway.xyz/papers/graph-theory-and-ai.pdf">
+  <meta name="citation_language" content="en">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Portfolio"><a class="name" href="/">Ian Alloway</a><a href="/papers/">All course papers</a></nav></header>
+<main class="wrap"><article>
+<p class="kicker">USF undergraduate coursework</p>
+<h1>Graph Theory and Its Value in Artificial Intelligence</h1>
+<p class="byline">Ian Alloway</p>
+<p class="meta">University of South Florida · MAD 2104 · Fall 2025</p>
+<p class="edition">Portfolio edition edited with AI assistance · December 2, 2026</p>
+<a class="download" href="/papers/graph-theory-and-ai.pdf">Read PDF</a>
+<div class="reading">
+<section class="abstract"><h2>Abstract</h2><p>This course reflection follows a single mathematical idea from road maps to artificial intelligence: a graph represents objects and the relationships between them. Weighted paths show how a program can compare routes, while graph coloring shows how the same framework can describe scheduling conflicts. Knowledge graphs, recommendation systems, and neural networks illustrate how the interpretation of an edge changes with the problem.</p></section>
+<section><h2>What a graph represents</h2>
+<p>Graph theory was one of the topics I enjoyed most in this course. At first, a graph looks like a collection of points and lines. The points, called vertices, represent objects. The lines, called edges, represent relationships between those objects. What caught my attention was how much depends on what we choose those relationships to mean.</p>
+<p>A social network can use an edge to represent a friendship. On a transportation map, a vertex might be a city and an edge a road or flight connecting it to another city. A recommendation system can link a user to an item they interacted with and use those connections to suggest something else. Learning the fundamentals gave me a clearer picture of how these familiar systems are organized.</p>
+</section>
+<section><h2>Connections and costs in AI</h2>
+<p>I was especially interested in the connection to artificial intelligence, the field I planned to pursue in graduate school at USF. A knowledge graph connects entities through named relationships, giving a program a structure it can follow to find related facts. In robotics, navigation software, and games, a graph can instead represent the possible routes from a starting point to a goal.</p>
+<p>Weighted graphs make route selection more interesting. A weight attached to an edge can represent distance, travel time, or the cost of moving between two states. When a program looks for a shortest path, what counts as shortest depends on the weights. A path with fewer edges can still cost more to travel. That distinction helped me understand how the mathematical model shapes the decision a search program makes.</p>
+</section>
+<section><h2>Using colors to represent conflicts</h2>
+<p>Graph coloring initially seemed like a simple exercise, but its role in scheduling surprised me. Suppose two tasks cannot take place at the same time. Represent each task as a vertex and connect the pair with an edge. If each color stands for a time slot, requiring adjacent vertices to receive different colors keeps conflicting tasks apart.</p>
+<p>A related idea appears in compiler design. When two program values need separate registers at the same point in a computation, an edge can represent their conflict. Here a color represents a register. The meaning has changed, but the constraint on adjacent vertices is the same.</p>
+</section>
+<section><h2>Seeing larger systems</h2>
+<p>Graph theory also gives me a way to picture systems too large to draw in full. A communication network connects routers. A social network can connect millions of people. Even a neural network can be viewed as a graph in which units are vertices and connections between them are edges. The picture does not tell me everything about how the system behaves, but it gives me a place to start.</p>
+<p>What I took from the course was a habit of asking what the vertices and edges stand for before choosing a method. On a road map, I might want a path with the lowest total cost. In a schedule, I want to keep conflicting tasks apart. Knowing how to express that difference is part of the foundation I want to bring to studying AI.</p>
+</section>
+<section><h2>References</h2><ul class="references"><li>Diestel, R. (2017). Graph theory (5th ed.). Springer. <a href="https://doi.org/10.1007/978-3-662-53622-3">https://doi.org/10.1007/978-3-662-53622-3</a></li>
+<li>Easley, D., &amp; Kleinberg, J. (2010). Networks, crowds, and markets: Reasoning about a highly connected world. Cambridge University Press. <a href="https://www.cs.cornell.edu/home/kleinber/networks-book/">https://www.cs.cornell.edu/home/kleinber/networks-book/</a></li>
+<li>Gross, J. L., Yellen, J., &amp; Anderson, M. (2019). Graph theory and its applications (3rd ed.). Chapman &amp; Hall/CRC. <a href="https://www.routledge.com/Graph-Theory-and-Its-Applications/Gross-Yellen-Anderson/p/book/9781482249484">https://www.routledge.com/Graph-Theory-and-Its-Applications/Gross-Yellen-Anderson/p/book/9781482249484</a></li>
+<li>West, D. B. (2018). Introduction to graph theory (2nd ed., classic version). Pearson. <a href="https://dwest.web.illinois.edu/igt/">https://dwest.web.illinois.edu/igt/</a></li></ul></section>
+</div></article></main>
+<footer class="wrap"><span>Ian Alloway · Course papers</span><a href="/#writing">Back to portfolio writing</a></footer>
+</body></html>
