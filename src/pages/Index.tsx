@@ -149,6 +149,11 @@ const OPEN_SOURCE = [
 
 const NOTES = [
   {
+    type: "University of South Florida · 2024–2026",
+    title: "Five course papers on AI and information science",
+    href: "/papers/",
+  },
+  {
     type: "Working paper · evaluation",
     title: "SpendAudit: Evaluating LLM payment auditors against an executable policy",
     href: "https://github.com/ianalloway/spendaudit/blob/main/paper/spendaudit.pdf",

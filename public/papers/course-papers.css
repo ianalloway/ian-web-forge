@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light;
+  --paper: #faf9f5;
+  --ink: #1c2827;
+  --muted: #52615f;
+  --accent: #075e50;
+  --rule: #c8d1c9;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--sans); }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(68rem, 89%); margin: auto; }
+header { border-bottom: 1px solid var(--rule); }
+header nav, footer { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; flex-wrap: wrap; }
+header nav { padding: 1.1rem 0; }
+header a, footer a { font-size: .91rem; }
+header .name { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; text-decoration: none; color: var(--ink); }
+main { padding: clamp(2.5rem, 6vw, 5.5rem) 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: pretty; }
+h1 { font-size: clamp(2.4rem, 6vw, 5.1rem); line-height: 1.06; letter-spacing: -.045em; max-width: 20ch; margin: .27em 0 .32em; }
+article h1 { font-size: clamp(2.25rem, 5vw, 4.1rem); max-width: 26ch; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.18; letter-spacing: -.023em; margin: 1.5em 0 .45em; }
+.kicker, .meta, .byline, .edition { color: var(--muted); }
+.kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .11em; font-size: .76rem; font-weight: 700; margin: 0; }
+.byline { font-size: 1.16rem; color: var(--ink); margin: .85rem 0 .3rem; }
+.meta, .edition { font-size: .93rem; margin: .1rem 0; }
+.intro { font-family: var(--serif); font-size: 1.27rem; max-width: 49ch; line-height: 1.55; color: var(--muted); }
+.download { display: inline-block; margin: 1.3rem 0 .2rem; padding: .53rem 1.03rem; color: white; background: var(--accent); border-radius: .2rem; font-weight: 600; font-size: .94rem; text-decoration: none; }
+.download:hover { background: #064d43; }
+.catalog { margin-top: 2.7rem; border-top: 2px solid var(--accent); }
+.entry { display: grid; grid-template-columns: 8rem 1fr auto; gap: 1.65rem; align-items: baseline; border-bottom: 1px solid var(--rule); padding: 1.5rem 0; }
+.entry h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 0 0 .35rem; max-width: 40ch; }
+.entry h2 a { text-decoration: none; color: var(--ink); }
+.entry h2 a:hover { text-decoration: underline; color: var(--accent); }
+.entry p { margin: .2rem 0; color: var(--muted); max-width: 60ch; }
+.entry .meta { font-size: .88rem; }
+.entry > a { white-space: nowrap; }
+.reading { max-width: 46rem; margin-top: 2.1rem; border-top: 2px solid var(--accent); }
+.reading p, .reading li { font: 1.13rem/1.71 var(--serif); margin: .8em 0; overflow-wrap: anywhere; }
+.reading .abstract { padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.references { list-style: none; padding: 0; }
+.references li { padding-left: 1.4rem; text-indent: -1.4rem; }
+footer { border-top: 1px solid var(--rule); padding: 1.25rem 0 2.7rem; color: var(--muted); font-size: .88rem; }
+@media (max-width: 42rem) {
+  .entry { grid-template-columns: 1fr; gap: .22rem; }
+  .entry > a { margin-top: .45rem; }
+}
+@page {
+  size: Letter; margin: .8in .88in .8in;
+  @bottom-left { content: "Ian Alloway  /  USF course papers"; font: 8.5pt Arial; color: #52615f; }
+  @bottom-right { content: counter(page); font: 9pt Arial; color: #52615f; }
+}
+@media print {
+  body { background: white; color: #171f1c; }
+  header, footer, .download { display: none; }
+  .wrap, .reading { width: auto; max-width: none; }
+  main { padding: 0; }
+  article h1 { font-size: 26pt; max-width: none; letter-spacing: -.025em; margin: 8pt 0; }
+  .kicker { font-size: 8pt; }
+  .byline { font-size: 12pt; }
+  .meta, .edition { font-size: 9pt; }
+  .reading { margin-top: 15pt; }
+  .reading h2 { font-size: 15pt; margin: 16pt 0 5pt; break-after: avoid; }
+  .reading p, .reading li { font: 10.8pt/1.46 Georgia, serif; margin: 0 0 6.5pt; orphans: 3; widows: 3; }
+  .reading .abstract { padding-bottom: 6pt; }
+  .references li { break-inside: avoid; }
+}

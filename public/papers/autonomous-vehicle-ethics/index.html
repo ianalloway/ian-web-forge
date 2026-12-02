@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Ethical Landscape of Autonomous Vehicles | Ian Alloway</title>
+  <meta name="author" content="Ian Alloway"><meta name="description" content="A vehicle’s decision in an unavoidable crash poses an ethical question. If manufacturers encode the same decision across a fleet, it also raises questions about liability, software oversight, and public consent. This course paper connects those questions through a review of materials on autonomous vehicles, product liability, algorithmic accountability, and driver attention. It argues for public participation in setting safety priorities, clearer communication about the driver’s role, and policies for the data and software on which the vehicle depends.">
+  <link rel="canonical" href="https://ianalloway.xyz/papers/autonomous-vehicle-ethics/"><link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/papers/course-papers.css">
+  <meta name="citation_title" content="The Ethical Landscape of Autonomous Vehicles">
+  <meta name="citation_author" content="Ian Alloway">
+  <meta name="citation_publication_date" content="2026/12/02">
+  <meta name="citation_pdf_url" content="https://ianalloway.xyz/papers/autonomous-vehicle-ethics.pdf">
+  <meta name="citation_language" content="en">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Portfolio"><a class="name" href="/">Ian Alloway</a><a href="/papers/">All course papers</a></nav></header>
+<main class="wrap"><article>
+<p class="kicker">USF undergraduate coursework</p>
+<h1>The Ethical Landscape of Autonomous Vehicles</h1>
+<p class="byline">Ian Alloway</p>
+<p class="meta">University of South Florida · Information Policy · June 16, 2025</p>
+<p class="edition">Portfolio edition edited with AI assistance · December 2, 2026</p>
+<a class="download" href="/papers/autonomous-vehicle-ethics.pdf">Read PDF</a>
+<div class="reading">
+<section class="abstract"><h2>Abstract</h2><p>A vehicle’s decision in an unavoidable crash poses an ethical question. If manufacturers encode the same decision across a fleet, it also raises questions about liability, software oversight, and public consent. This course paper connects those questions through a review of materials on autonomous vehicles, product liability, algorithmic accountability, and driver attention. It argues for public participation in setting safety priorities, clearer communication about the driver’s role, and policies for the data and software on which the vehicle depends.</p></section>
+<section><h2>The decision before the crash</h2>
+<p>Patrick Lin’s lesson on self-driving cars asks how a vehicle should respond when every available maneuver risks harming someone. A human driver facing that choice might have only a moment to act. Engineers designing the vehicle have time to consider which risks a system should accept. Their decision can then affect every vehicle that uses the same software.</p>
+<p>Consider a system designed to prioritize the safety of passengers over the safety of pedestrians. If many vehicles followed that rule, pedestrians could repeatedly bear a greater share of the risk. The people affected by such a choice include people who never bought the vehicle or agreed to its operating rules. This is one reason ethical priorities deserve public discussion while the system is still being designed.</p>
+<p>The ACM U.S. Public Policy Council’s statement on algorithmic accountability gives computing professionals a role in that discussion. Developers can examine the assumptions built into a system and the biases present in its data. Companies deploying it should also be able to explain how they tested its behavior. A broad promise to improve road safety leaves open the question of whose safety the tests measured.</p>
+</section>
+<section><h2>Who is responsible when a vehicle causes harm?</h2>
+<p>When an automated vehicle causes a crash, several parties may have influenced the outcome. A driver may have been expected to intervene. A manufacturer may have chosen the sensors, a supplier may have produced a faulty component, or a developer may have designed the software that interpreted the sensor readings. A policy that places responsibility on any one party in advance can overlook who actually controlled the relevant decision.</p>
+<p>Villasenor (2014) argues that existing U.S. product liability principles can address many of these issues. A design defect, a manufacturing defect, inadequate warnings, negligence, and breach of warranty each raise different questions about what went wrong. For example, an otherwise functional system could still expose a driver to danger if its instructions fail to explain when the driver must resume control. Villasenor also argues for retaining state tort remedies and distinguishing defects introduced by a third-party conversion from defects in the original vehicle.</p>
+<p>Karsten (2016) describes how differences in regulations can complicate vehicle testing, mapping, and deployment across jurisdictions. A design intended to operate without conventional controls, for instance, raises different questions from one that requires a driver to take over. Common safety tests could make results easier to compare across jurisdictions. They would still need to distinguish the operating conditions and human responsibilities of each system.</p>
+</section>
+<section><h2>Data, security, and maintenance</h2>
+<p>Automated vehicles can gather information about passengers, vehicle operations, and the people and places around them. The same information that helps investigate a crash or improve traffic flow may reveal an individual’s movements. Data governance must address who can access those records, for what purpose, and how people can exercise control over information about them.</p>
+<p>A networked vehicle also depends on the integrity of its software and communications. A cybersecurity failure can become a road safety failure. Secure software development, security testing, and incident response procedures therefore belong in vehicle safety policy. A manufacturer should be able to explain how it will detect a problem and how it will respond when vehicles already on the road are affected.</p>
+<p>Software updates extend that responsibility beyond the date of sale. An update can fix a defect or introduce a new one. Manufacturers need a process to verify the safety of a change and a way to determine which version a vehicle was running when a problem occurred. Accountability after a crash depends in part on whether that record exists.</p>
+<p>Vehicle-to-vehicle and vehicle-to-infrastructure communications introduce a further policy issue. Systems designed to exchange safety information need reliable communications and sufficient wireless spectrum. Karsten (2016) identifies spectrum availability as one constraint on the potential benefits of connected vehicles.</p>
+</section>
+<section><h2>Driver attention and the limits of automation</h2>
+<p>The National Highway Traffic Safety Administration’s automation levels help distinguish two responsibilities often described simply as “taking over.” At Level 2, the vehicle can assist with steering and speed at the same time, and the driver must supervise throughout. At Level 3, the system performs the driving task under specified conditions, and the driver must be available to respond to a request to take control. Instructions that blur this distinction can leave a driver with the wrong expectation at precisely the moment it matters.</p>
+<p>Karsten and West (2017) discuss a fatal Tesla crash and the federal investigation that followed. They report that the investigation identified no recurring hardware or software failure and that Tesla issued software updates intended to address driver inattention. The case illustrates a safety question that a defect investigation alone cannot settle. How does a manufacturer communicate the driver’s role when assistance is working well enough that attention can drift?</p>
+<p>Clear warnings, accurate marketing, and training can help drivers understand the limits of an assistance system. In-cabin monitoring can also help assess whether a driver is engaged, although it returns us to the question of what happens to the information a vehicle collects.</p>
+</section>
+<section><h2>Policy recommendations</h2>
+<p>First, governments, industry, researchers, ethicists, and members of the public should have a role in setting ethical priorities for automated driving. Published guidance would allow people exposed to a vehicle’s decisions to challenge the assumptions behind them. It would also give manufacturers a common starting point for tests and a way to explain the choices built into a system.</p>
+<p>Second, policymakers should consider how accountability for software decisions fits alongside existing product liability rules. Common standards for testing and certification could provide a baseline while preserving the ability to examine the facts of an individual crash. Federal agencies could help define those standards in consultation with manufacturers and road users.</p>
+<p>Third, vehicle safety policy should address software security, access to vehicle data, and post-sale updates together. Regulators and manufacturers should also describe each system’s limits in terms a driver can act on. A driver needs to know whether continuous supervision is required, what a takeover request looks like, and what the system can do when operating conditions change.</p>
+</section>
+<section><h2>Scope of the review</h2>
+<p>This paper draws on materials assigned for an Information Policy course. Several readings were unavailable for the original review, including two IEEE Spectrum articles concerning California policy and bicycle detection, an IEEE Xplore record, and a Scientific American article on vehicle safety. Those gaps limit the paper’s treatment of testing and vulnerable road users. The assigned materials also mentioned Eli Pariser’s talk about online filter bubbles. The analogy raises a question about what a system’s data leaves out, but it provides no direct evidence about automated driving.</p>
+</section>
+<section><h2>Conclusion</h2>
+<p>An ethical choice about whom a vehicle should protect has practical consequences for its software, the people who supervise it, and the parties who may answer for a crash. The potential benefits of automated driving include improved mobility and fewer injuries. Realizing those benefits requires more than a capable vehicle. It requires evidence about how the system behaves, clear responsibilities when its limits are reached, and a public voice in deciding which risks are acceptable.</p>
+</section>
+<section><h2>References</h2><ul class="references"><li>Association for Computing Machinery, U.S. Public Policy Council. (2017, January 12). Statement on algorithmic transparency and accountability. <a href="https://www.acm.org/binaries/content/assets/public-policy/2017_usacm_statement_algorithms.pdf">https://www.acm.org/binaries/content/assets/public-policy/2017_usacm_statement_algorithms.pdf</a></li>
+<li>Karsten, J. (2016, September 20). New paper examines the promise and policy of driverless cars. Brookings Institution. <a href="https://www.brookings.edu/articles/new-paper-examines-the-promise-and-policy-of-driverless-cars/">https://www.brookings.edu/articles/new-paper-examines-the-promise-and-policy-of-driverless-cars/</a></li>
+<li>Karsten, J., &amp; West, D. M. (2017, January 30). Semi-autonomous vehicles must watch the road and the driver. Brookings Institution. <a href="https://www.brookings.edu/articles/semi-autonomous-vehicles-must-watch-the-road-and-the-driver/">https://www.brookings.edu/articles/semi-autonomous-vehicles-must-watch-the-road-and-the-driver/</a></li>
+<li>Lin, P. (n.d.). The ethical dilemma of self-driving cars [Video]. TED-Ed. <a href="https://ed.ted.com/lessons/the-ethical-dilemma-of-self-driving-cars-patrick-lin">https://ed.ted.com/lessons/the-ethical-dilemma-of-self-driving-cars-patrick-lin</a></li>
+<li>National Highway Traffic Safety Administration. (n.d.). Automated vehicle safety. <a href="https://www.nhtsa.gov/vehicle-safety/automated-vehicle-safety">https://www.nhtsa.gov/vehicle-safety/automated-vehicle-safety</a></li>
+<li>Pariser, E. (n.d.). Beware online filter bubbles [Video]. TED. Assigned background material. <a href="https://www.ted.com/talks/eli_pariser_beware_online_filter_bubbles">https://www.ted.com/talks/eli_pariser_beware_online_filter_bubbles</a></li>
+<li>Villasenor, J. (2014, April 24). Products liability and driverless cars: Issues and guiding principles for legislation. Brookings Institution. <a href="https://www.brookings.edu/articles/products-liability-and-driverless-cars-issues-and-guiding-principles-for-legislation/">https://www.brookings.edu/articles/products-liability-and-driverless-cars-issues-and-guiding-principles-for-legislation/</a></li></ul></section>
+</div></article></main>
+<footer class="wrap"><span>Ian Alloway · Course papers</span><a href="/#writing">Back to portfolio writing</a></footer>
+</body></html>

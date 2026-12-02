@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Data Mining in Information Retrieval Systems | Ian Alloway</title>
+  <meta name="author" content="Ian Alloway"><meta name="description" content="An information retrieval system can find documents that contain the words in a query and still return an unhelpful list. This paper examines how clustering, classification, and association rules can help a system identify related material, rank results, and tailor recommendations. It traces the development of retrieval from library catalogs to web search and considers the privacy, security, and bias concerns that arise when systems learn from user behavior.">
+  <link rel="canonical" href="https://ianalloway.xyz/papers/data-mining-information-retrieval/"><link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/papers/course-papers.css">
+  <meta name="citation_title" content="Data Mining in Information Retrieval Systems">
+  <meta name="citation_author" content="Ian Alloway">
+  <meta name="citation_publication_date" content="2026/12/02">
+  <meta name="citation_pdf_url" content="https://ianalloway.xyz/papers/data-mining-information-retrieval.pdf">
+  <meta name="citation_language" content="en">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Portfolio"><a class="name" href="/">Ian Alloway</a><a href="/papers/">All course papers</a></nav></header>
+<main class="wrap"><article>
+<p class="kicker">USF undergraduate coursework</p>
+<h1>Data Mining in Information Retrieval Systems</h1>
+<p class="byline">Ian Alloway</p>
+<p class="meta">University of South Florida · Information Science · November 2024</p>
+<p class="edition">Portfolio edition edited with AI assistance · December 2, 2026</p>
+<a class="download" href="/papers/data-mining-information-retrieval.pdf">Read PDF</a>
+<div class="reading">
+<section class="abstract"><h2>Abstract</h2><p>An information retrieval system can find documents that contain the words in a query and still return an unhelpful list. This paper examines how clustering, classification, and association rules can help a system identify related material, rank results, and tailor recommendations. It traces the development of retrieval from library catalogs to web search and considers the privacy, security, and bias concerns that arise when systems learn from user behavior.</p></section>
+<section><h2>Introduction</h2>
+<p>Information retrieval (IR) systems help users find relevant material in large digital collections. As a collection grows, a query can return more documents than a person can reasonably read. The order of the results matters as much to the user as whether a document appears somewhere in the list.</p>
+<p>Data mining uncovers patterns in large datasets. In a retrieval system, those patterns might concern the documents themselves, relationships among topics, or the way people use a collection. This paper examines how retrieval systems developed, how three common data mining techniques work, and what happens when systems use personal information to shape results.</p>
+</section>
+<section><h2>From catalogs to ranked search</h2>
+<p>A library card catalog gives readers several routes to the same item, including author, title, and subject. Computerized retrieval extended those routes. Boolean queries let users specify terms that a record must include or exclude. Full-text indexing made the words inside a document searchable alongside its catalog record.</p>
+<p>Ranking addresses a different problem. A vector space model can score a document by how closely its terms match a query. On the web, PageRank introduced a way to use links between pages as a signal of their importance. These developments help explain how a search engine can return an ordered set of results even when many pages contain the same keywords (Baeza-Yates &amp; Ribeiro-Neto, 2011; Manning et al., 2008).</p>
+</section>
+<section><h2>Three data mining techniques</h2>
+<p>Clustering groups similar items without requiring a predefined set of labels. Applied to a document collection, it can reveal groups of material that discuss related subjects.</p>
+<p>Classification assigns an item to one or more predefined categories based on its attributes. A retrieval system can use such categories to organize a collection or narrow the material considered for a query.</p>
+<p>Association rule learning identifies items or attributes that tend to occur together. A pattern of co-occurrence can suggest related material, although it cannot establish why the items appear together. Han et al. (2011) and Aggarwal (2015) describe these techniques in a broader data mining context.</p>
+</section>
+<section><h2>Ranking, personalization, and recommendations</h2>
+<p>A search system can use document patterns to refine its results. Clusters can help organize related documents, while category labels can help distinguish among competing interpretations of a query. The usefulness of a result still depends on what the person intended to find.</p>
+<p>Patterns in user behavior offer another source of evidence. Google Search, Amazon product recommendations, and Netflix content suggestions illustrate related information problems. A search engine responds to a query. A recommendation service can suggest a product or film before the user asks for it. In each setting, the challenge is choosing which items deserve attention in a large collection.</p>
+<p>Personalization can make familiar material easier to find. Its usefulness also depends on whether the earlier behavior used to make a recommendation reflects what the person wants now.</p>
+</section>
+<section><h2>Technological and ethical considerations</h2>
+<p>Machine learning and real-time analytics allow systems to update their rankings as collections and usage patterns change. The same data that makes a service more responsive can reveal information about the people who use it.</p>
+<p>Privacy, security, and bias raise distinct questions. Privacy concerns what a service should collect and how it may use those records. Security concerns who can gain access once the records exist. Bias can arise when patterns in historical data are carried into later rankings, repeatedly directing attention toward some material and away from other relevant results.</p>
+<p>A system can improve a ranking measure while creating one of these problems. Evaluating retrieval therefore requires attention both to the results a user sees and to the information the service retains to produce them.</p>
+</section>
+<section><h2>Conclusion</h2>
+<p>Data mining gives retrieval systems several ways to handle a growing collection. Clustering can reveal structure, classification can organize documents, and behavioral patterns can guide ranking and recommendations. Their value depends on how well the results serve the user’s actual information need. As these methods develop, privacy, data security, and the treatment of bias belong in the evaluation of a retrieval system alongside search quality.</p>
+</section>
+<section><h2>References</h2><ul class="references"><li>Aggarwal, C. C. (2015). Data mining: The textbook. Springer.</li>
+<li>Baeza-Yates, R., &amp; Ribeiro-Neto, B. (2011). Modern information retrieval: The concepts and technology behind search. Addison-Wesley.</li>
+<li>Dean, J. (2014). Big data, data mining, and machine learning: Value creation for business leaders and practitioners. Wiley.</li>
+<li>Han, J., Kamber, M., &amp; Pei, J. (2011). Data mining: Concepts and techniques. Morgan Kaufmann.</li>
+<li>Manning, C. D., Raghavan, P., &amp; Schütze, H. (2008). Introduction to information retrieval. Cambridge University Press.</li></ul></section>
+</div></article></main>
+<footer class="wrap"><span>Ian Alloway · Course papers</span><a href="/#writing">Back to portfolio writing</a></footer>
+</body></html>
