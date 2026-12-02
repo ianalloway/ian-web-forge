@@ -11,7 +11,11 @@ const Judge = lazy(() => import("./pages/Judge"));
 const Roc = lazy(() => import("./pages/Roc"));
 const Calibration = lazy(() => import("./pages/Calibration"));
 const HireMe = lazy(() => import("./pages/HireMe"));
-const Toolkit = lazy(() => import("./pages/Toolkit"));
+// The static build needs the complete catalog on its first render. The browser
+// still loads the page only when a visitor opens this route.
+const Toolkit = import.meta.env.SSR
+  ? (await import("./pages/Toolkit")).default
+  : lazy(() => import("./pages/Toolkit"));
 const Demos = lazy(() => import("./pages/Demos"));
 const Bots = lazy(() => import("./pages/Bots"));
 const Kelly = lazy(() => import("./pages/Kelly"));
@@ -261,18 +265,20 @@ function RoutedPage({ path, Component, seo }: RouteConfig) {
   );
 }
 
-export default function App() {
+export function AppRoutes() {
   return (
     <HelmetProvider>
-      <BrowserRouter>
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            {routes.map((route) => (
-              <Route key={route.path} path={route.path} element={<RoutedPage {...route} />} />
-            ))}
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          {routes.map((route) => (
+            <Route key={route.path} path={route.path} element={<RoutedPage {...route} />} />
+          ))}
+        </Routes>
+      </Suspense>
     </HelmetProvider>
   );
+}
+
+export default function App() {
+  return <BrowserRouter><AppRoutes /></BrowserRouter>;
 }
