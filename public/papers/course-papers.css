@@ -42,8 +42,7 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.18; letter-spacing: 
 .reading { max-width: 46rem; margin-top: 2.1rem; border-top: 2px solid var(--accent); }
 .reading p, .reading li { font: 1.13rem/1.71 var(--serif); margin: .8em 0; overflow-wrap: anywhere; }
 .reading .abstract { padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
-.references { list-style: none; padding: 0; }
-.references li { padding-left: 1.4rem; text-indent: -1.4rem; }
+.references { padding-inline-start: 1.6rem; }
 footer { border-top: 1px solid var(--rule); padding: 1.25rem 0 2.7rem; color: var(--muted); font-size: .88rem; }
 @media (max-width: 42rem) {
   .entry { grid-template-columns: 1fr; gap: .22rem; }
