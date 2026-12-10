@@ -3,7 +3,9 @@
   publish = "dist"
 
 [build.environment]
-  # Netlify also installs npm dependencies before the build command.
+  # Netlify installs dependencies before the build command. npm 10 strips
+  # libc metadata from optional dependencies, tripping the lockfile check.
+  NPM_VERSION = "11.21.3"
   NPM_FLAGS = "--ignore-scripts"
 
 # Security headers for every response. The CSP is deliberately strict: no
