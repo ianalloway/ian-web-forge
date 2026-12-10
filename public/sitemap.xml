@@ -701,7 +701,11 @@
   </url>
   <url>
     <loc>https://ianalloway.xyz/papers/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://ianalloway.xyz/papers/spendaudit/</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://ianalloway.xyz/papers/the-critical-loop/</loc>
