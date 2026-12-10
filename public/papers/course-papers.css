@@ -33,9 +33,9 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.18; letter-spacing: 
 .download:hover { background: #064d43; }
 .catalog { margin-top: 2.7rem; border-top: 2px solid var(--accent); }
 .entry { display: grid; grid-template-columns: 8rem 1fr auto; gap: 1.65rem; align-items: baseline; border-bottom: 1px solid var(--rule); padding: 1.5rem 0; }
-.entry h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 0 0 .35rem; max-width: 40ch; }
-.entry h2 a { text-decoration: none; color: var(--ink); }
-.entry h2 a:hover { text-decoration: underline; color: var(--accent); }
+.entry h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 0 0 .35rem; max-width: 40ch; }
+.entry h3 a { text-decoration: none; color: var(--ink); }
+.entry h3 a:hover { text-decoration: underline; color: var(--accent); }
 .entry p { margin: .2rem 0; color: var(--muted); max-width: 60ch; }
 .entry .meta { font-size: .88rem; }
 .entry > a { white-space: nowrap; }

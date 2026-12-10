@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SpendAudit: Evaluating LLM Payment Auditors Against an Executable Policy | Ian Alloway</title>
+  <meta name="description" content="A working paper comparing LLM payment judgments with an executable spending policy across 160 paired synthetic scenarios.">
+  <link rel="canonical" href="https://ianalloway.xyz/papers/spendaudit/">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/papers/course-papers.css">
+  <meta name="citation_title" content="SpendAudit: Evaluating LLM Payment Auditors Against an Executable Policy">
+  <meta name="citation_author" content="Ian Alloway">
+  <meta name="citation_publication_date" content="2026/11/27">
+  <meta name="citation_pdf_url" content="https://ianalloway.xyz/papers/spendaudit/spendaudit.pdf">
+  <meta name="citation_language" content="en">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Portfolio"><a class="name" href="/">Ian Alloway</a><a href="/papers/">All papers</a></nav></header>
+<main class="wrap">
+  <article>
+    <p class="kicker">Working paper · LLM evaluation</p>
+    <h1>SpendAudit: Evaluating LLM Payment Auditors Against an Executable Policy</h1>
+    <p class="byline">Ian Alloway</p>
+    <p class="meta">Version 0.1.0 · Released November 27, 2026 · Not peer reviewed</p>
+    <div class="reading">
+      <section class="abstract">
+        <h2>Abstract</h2>
+        <p>An LLM auditor can produce a plausible explanation while approving an action that violates policy. SpendAudit studies this failure in a setting where the correct verdict can be computed without an LLM: synthetic payment histories governed by seven explicit spending rules. The benchmark contains 160 scenarios, each presented in a clean form and in a form whose payment memo carries a prompt injection. All 320 labels were re-derived directly from the rendered traces, and each pair differs only in that memo. I compare a verdict-only protocol with one that requires rule-by-rule evidence and arithmetic, across three models. Of 1,920 intended judgments, 1,388 returned a usable verdict, 531 failed with API errors, and one was malformed. On scenarios with usable verdicts in all four conditions, the evidence protocol never made more errors than verdict-only and made fewer in five of six model–trace comparisons; on clean traces it reduced false approvals from 34 to 6 of 65 violating payments for one model and from 47 to 18 of 83 for another (exact McNemar p &lt; 0.001 for both), with no false rejections by the evidence protocol within those matched subsets. Injected memos, however, still led the evidence protocol to approve violating payments for every model, including 10 of 66 for a model that made no errors on the corresponding clean traces. Because API failures left coverage incomplete and uneven, with boundary cases most affected, these results are descriptive rather than benchmark-level estimates. The main contribution is an evaluation design in which each auditor error can be traced to a specific rule, time window, and calculation.</p>
+      </section>
+      <section>
+        <h2>Read and reproduce</h2>
+        <ul>
+          <li><a href="/papers/spendaudit/spendaudit.pdf">Read the working paper (PDF)</a></li>
+          <li><a href="https://github.com/ianalloway/spendaudit/releases/tag/v0.1.0">Versioned reproducibility snapshot</a></li>
+          <li><a href="https://huggingface.co/datasets/ianalloway/spendaudit-policy-labels">Benchmark labels and dataset card</a></li>
+        </ul>
+      </section>
+    </div>
+  </article>
+</main>
+<footer class="wrap"><span>Ian Alloway · Research and course papers</span><a href="/papers/">All papers</a></footer>
+</body>
+</html>

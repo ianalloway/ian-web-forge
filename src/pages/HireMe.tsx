@@ -36,7 +36,7 @@ const outcomes = [
   { label: 'Now', detail: 'B.S. Information Science completed; M.S. in AI in progress at USF' },
 ];
 
-const SPENDAUDIT_PAPER = 'https://github.com/ianalloway/spendaudit/blob/main/paper/spendaudit.pdf';
+const SPENDAUDIT_PAPER = '/papers/spendaudit/';
 
 const featuredWork = [
   {
