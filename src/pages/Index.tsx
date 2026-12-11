@@ -155,8 +155,8 @@ const NOTES = [
   },
   {
     type: "Working paper · evaluation",
-    title: "SpendAudit: Evaluating LLM payment auditors against an executable policy",
-    href: "https://github.com/ianalloway/spendaudit/blob/main/paper/spendaudit.pdf",
+    title: "SpendAudit: Evaluating LLM Payment Auditors Against an Executable Policy",
+    href: "/papers/spendaudit/",
   },
   {
     type: "Field note · agent economics",
