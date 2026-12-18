@@ -94,23 +94,20 @@ python3 examples/audit_demo.py`,
     icon: Puzzle,
     name: 'openclaw-skills',
     repo: 'ianalloway/openclaw-skills',
-    tagline: 'Agent skills for OpenClaw / ClawHub',
+    tagline: '18 skills for OpenClaw',
     whatItIs:
-      'A collection of skills — sports odds, Kelly sizing, DFS optimizer, bet journal, market sentiment, and more — that extend the OpenClaw AI assistant when relevant tasks come up.',
+      'Install skills for sports analytics, market data, or LLM judge audits. Back up any customized skills first. The installer replaces the selected folders.',
     prerequisites: [
       'OpenClaw installed and running (terminal, Telegram, or Discord)',
       'Some skills need free API keys (e.g. The Odds API for live lines)',
     ],
     startCommand: `git clone https://github.com/ianalloway/openclaw-skills.git
 cd openclaw-skills
-cp -r sports-odds ~/.openclaw/skills/
-cp -r kelly-criterion ~/.openclaw/skills/
-cp -r bet-journal ~/.openclaw/skills/`,
+./install.sh sports-odds kelly-criterion bet-journal`,
     optionalCommands: [
       {
-        label: 'Copy all skills at once',
-        command:
-          'for d in sports-odds nft-tracker data-viz kelly-criterion portfolio-rebalancer market-sentiment streak-tracker dfs-optimizer bet-journal; do cp -r "$d" ~/.openclaw/skills/; done',
+        label: 'List available skills',
+        command: './install.sh --list',
       },
     ],
     whatHappensNext: [

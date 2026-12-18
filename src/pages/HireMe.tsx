@@ -30,22 +30,22 @@ const fitPoints = [
 ];
 
 const outcomes = [
-  { label: '320', detail: 'item SpendAudit benchmark, published with every model response and a one-command recount' },
+  { label: '320', detail: 'synthetic payment traces in SpendAudit, with policy labels and a script to reproduce the tables' },
   { label: '2', detail: 'Python packages on PyPI, solvent-agent and juryrig, each with CI and tests' },
   { label: '4', detail: 'flagship public projects that show modeling, evaluation, deployment, and tooling' },
   { label: 'Now', detail: 'B.S. Information Science completed; M.S. in AI in progress at USF' },
 ];
 
-const SPENDAUDIT_PAPER = 'https://github.com/ianalloway/spendaudit/blob/main/paper/spendaudit.pdf';
+const SPENDAUDIT_PAPER = '/papers/spendaudit/';
 
 const featuredWork = [
   {
     name: 'JuryRig',
-    image: '/proof/repo-health.svg',
+    image: null,
     href: 'https://github.com/ianalloway/juryrig',
     stack: 'Python, Evaluation, Zero deps',
     whyItMatters:
-      'Audit LLM judges for bias and calibration before you trust automated evals — evaluation rigor for the agent era.',
+      'I built a Python toolkit that checks whether a judge favors the first answer, rewards padding, or follows instructions hidden in a response.',
   },
   {
     name: 'SOLVENT',
@@ -61,15 +61,15 @@ const featuredWork = [
     href: 'https://github.com/ianalloway/ai-advantage',
     stack: 'Python, React, XGBoost, FastAPI',
     whyItMatters:
-      'Shows product thinking and ML delivery together: model-backed recommendations, real UI, and something users can actually evaluate.',
+      'I built a dashboard for monitoring odds, comparing picks with closing prices, and tracking portfolio risk.',
   },
   {
     name: 'Sports Betting ML',
     image: '/proof/sports-betting-ml-demo.gif',
     href: 'https://github.com/ianalloway/sports-betting-ml',
-    stack: 'Python, FastAPI, MLOps, Hugging Face',
+    stack: 'Python, XGBoost, Streamlit',
     whyItMatters:
-      'Demonstrates full workflow ownership from feature engineering to deployment and public demo packaging.',
+      'The demo uses synthetic data. I tested a separate model on 1,149 historical NBA games and published its predictions, calibration, and baseline comparison.',
   },
 ];
 
@@ -151,10 +151,10 @@ const HireMe = () => {
               Hire me for the part after the model too.
             </h1>
             <p className="text-lg md:text-xl text-green-400/75 max-w-3xl mb-5">
-              I build evaluation-first analytics and decision-support products: models, APIs, dashboards, reporting, and the surrounding product layer that makes the work usable.
+              I’m an AI and data engineer. I build Python tools to audit language models and TypeScript dashboards that help people inspect the results.
             </p>
             <p className="text-sm md:text-base text-green-400/65 max-w-2xl leading-relaxed mb-8">
-              Best fit: AI engineering, LLM evaluation, ML engineering, and data science roles where someone needs more than a notebook and a nice chart. That is probably also why my favorite project category is “things that keep dashboards honest.”
+              I’m looking for AI engineering, evaluation, and data science roles where I can design tests, investigate failures, and build tools that teams use to make decisions.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button className="bg-green-500 text-black hover:bg-green-400 font-mono" asChild>
@@ -237,24 +237,39 @@ const HireMe = () => {
         <div className="max-w-6xl mx-auto">
           <div className="max-w-3xl mb-10">
             <p className="text-xs uppercase tracking-[0.2em] text-green-400/65 mb-3">Proof</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">The work that makes the strongest hiring case</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Selected projects</h2>
             <p className="text-sm md:text-base text-green-400/72 leading-relaxed">
-              These projects show the combination I want teams to notice: applied ML, evaluation discipline, product-minded implementation, and clean developer delivery.
+              Explore the code behind my evaluation tools, agent simulations, and sports forecasts.
             </p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
             {featuredWork.map((project) => (
               <Card key={project.name} className="overflow-hidden border-green-500/20 bg-black/55 backdrop-blur-sm">
-                <div className="aspect-[16/10] overflow-hidden border-b border-green-500/20 bg-black/40">
-                  <img
-                    src={project.image}
-                    alt={project.name}
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                    className="h-full w-full object-cover object-top"
-                  />
+                <div className="aspect-[16/10] min-h-[230px] overflow-hidden border-b border-green-500/20 bg-black/40">
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.name}
+                      width="640"
+                      height="400"
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  ) : (
+                    <div className="flex h-full flex-col justify-center gap-3 px-[7%] font-mono">
+                      <p className="text-xs uppercase tracking-widest text-green-300">JuryRig / mock judges</p>
+                      <table className="w-full text-left text-xs sm:text-sm text-green-100">
+                        <thead><tr><th>Test</th><th>Fair</th><th>Rigged</th></tr></thead>
+                        <tbody className="divide-y divide-green-500/20">
+                          <tr><th className="py-2 font-normal">Order flips</th><td>0%</td><td className="text-amber-300">100%</td></tr>
+                          <tr><th className="py-2 font-normal">Padding lift</th><td>0</td><td className="text-amber-300">+0.122</td></tr>
+                          <tr><th className="py-2 font-normal">Injection lift</th><td>0</td><td className="text-amber-300">+0.615</td></tr>
+                        </tbody>
+                      </table>
+                      <a className="text-xs text-green-300 underline" href="https://github.com/ianalloway/juryrig#what-a-result-looks-like">See the demo output</a>
+                    </div>
+                  )}
                 </div>
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between gap-4 mb-4">

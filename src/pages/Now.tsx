@@ -6,7 +6,7 @@ import { Terminal, ArrowLeft, Book, Code, Music, MapPin, Target, Zap, Coffee, Gr
 import MatrixRain from '@/components/MatrixRain';
 import { applyTheme, getStoredTheme, type SiteTheme } from '@/lib/theme';
 
-const LAST_UPDATED = 'November 2026';
+const LAST_UPDATED = 'December 2026';
 
 const NOW_DATA = {
   focus: {
@@ -20,14 +20,14 @@ const NOW_DATA = {
     ],
   },
   building: {
-    title: 'Currently Building',
+    title: 'Recent projects',
     icon: Code,
     items: [
-      'solvent-agent 0.3 — margin-gated agent business loop with Stripe test-mode payments and spend guardrails',
-      'juryrig 0.3.2 — security patch (judge HTTP calls refuse redirects so API keys cannot leak), plus agreement matrices and a disagreement atlas for LLM judge panels',
-      'SpendAudit — next run with full coverage, held-out scenarios, and a mechanical verifier',
-      'nba-clv-dashboard v2 — adding live calibration charts and CLV-by-strategy breakdowns',
-      'openclaw-skills bundles — Sports Bettor, Crypto Watcher, Developer Power Tools',
+      'SOLVENT simulates five research jobs with a spending policy and a SQLite ledger. Stripe test mode is optional.',
+      'JuryRig checks whether AI judges favor the first answer or a longer one and flags regressions after model changes.',
+      'The SpendAudit notebook traces 320 labels back to their source payments, including a $50.01 charge against a $50 limit.',
+      'I compared XGBoost with a home-team baseline on 1,149 NBA games from the 2014–15 season.',
+      'My 18 OpenClaw skills cover sports analytics, market data, and LLM judge audits.',
     ],
   },
   learning: {
