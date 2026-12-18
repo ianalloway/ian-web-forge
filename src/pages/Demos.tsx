@@ -18,7 +18,7 @@ const HUGGING_FACE_SPACES = [
   },
   {
     slug: 'juryrig-judge-audit',
-    title: 'Juryrig Judge Audit',
+    title: 'JuryRig Judge Audit',
     description: 'Paste an AI judge’s scores to check whether it favors the first answer or the longer one.',
   },
   {
@@ -425,7 +425,7 @@ open http://127.0.0.1:8787/`}
 
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-1">
               <code className="text-[11px] font-mono text-primary/80 bg-background/60 border border-primary/20 rounded px-3 py-2">
-                git clone github.com/ianalloway/solvent-agent && python3 run_demo.py
+                pip install solvent-agent &amp;&amp; solvent --no-onboard
               </code>
               <div className="flex flex-wrap gap-2 shrink-0">
                 <a
@@ -464,7 +464,7 @@ open http://127.0.0.1:8787/`}
           icon={Cpu}
           title="sports-betting-ml — model pipeline"
           repo="ianalloway/sports-betting-ml"
-          blurb="The XGBoost dashboard uses synthetic NBA games to demonstrate predictions and Kelly stakes. A separate benchmark tests predictions on historical results."
+          blurb="The dashboard uses synthetic games. In a separate test on 1,149 NBA games from 2014–15, XGBoost picked 64% of winners and the home-team baseline picked 57%. The baseline had lower calibration error. The test did not include betting odds."
         >
           <div className="flex flex-wrap items-center gap-4 font-mono text-sm">
             <a

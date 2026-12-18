@@ -83,7 +83,7 @@ const CORE_SECTION: CatalogSection = {
     {
       name: 'spendaudit',
       href: 'https://github.com/ianalloway/spendaudit',
-      oneLine: 'Benchmark: LLM payment auditors vs an executable spend policy · paper + data',
+      oneLine: '320 synthetic payment traces with policy labels and a reproducible audit',
     },
     {
       name: 'solvent-agent',
@@ -98,7 +98,7 @@ const CORE_SECTION: CatalogSection = {
     {
       name: 'sports-betting-ml',
       href: 'https://github.com/ianalloway/sports-betting-ml',
-      oneLine: 'NBA / NFL models, XGBoost, ensembles',
+      oneLine: 'XGBoost NBA demo and a historical test on 1,149 games',
     },
     {
       name: 'kelly-js',
@@ -128,7 +128,7 @@ const CORE_SECTION: CatalogSection = {
     {
       name: 'openclaw-skills',
       href: 'https://github.com/ianalloway/openclaw-skills',
-      oneLine: '9+ agent skills for OpenClaw / ClawHub',
+      oneLine: '18 OpenClaw skills for sports, market data, and LLM judge audits',
     },
     {
       name: 'ian-web-forge',

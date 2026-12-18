@@ -4,13 +4,14 @@ import Newsletter from "@/components/Newsletter";
 import ForecastLedger, { ForecastDock } from "@/components/home/ForecastLedger";
 import Receipt from "@/components/home/Receipt";
 import ScrambleText from "@/components/home/ScrambleText";
+import SpendAuditChart from "@/components/home/SpendAuditChart";
 import SignalField from "@/components/home/SignalField";
 import { useForecasts, type Forecasts } from "@/features/forecast/useForecasts";
 import "@/features/forecast/home.css";
 import { DEFAULT_MATCHUP, PRESETS, THRESHOLDS, runAudit } from "@/features/judge/audit";
 import { EXPERIMENTS } from "@/lib/experiments";
 
-type ProjectVisual = "solvent" | "sports" | "juryrig";
+type ProjectVisual = "spendaudit" | "solvent" | "sports" | "juryrig";
 
 type Project = {
   number: string;
@@ -24,50 +25,69 @@ type Project = {
   code: string;
   live?: string;
   liveLabel?: string;
+  extra?: { label: string; href: string };
 };
 
 const PROJECTS: Project[] = [
   {
     number: "01",
-    label: "Agent economics",
-    title: "SOLVENT",
-    description:
-      "A Python agent that quotes work, simulates payments and fulfillment, and checks vendor and budget limits before it records spending in SQLite.",
-    proof: "The offline demo runs without keys. A regression test checks that retrying a payment records revenue only once.",
-    metric: "P&L",
-    metricLabel: "is a first-class constraint",
-    visual: "solvent",
-    code: "https://github.com/ianalloway/solvent-agent",
-    live: "https://allowayai.substack.com/p/case-study-solvent-streamlining-agent",
-    liveLabel: "Read the case study",
-  },
-  {
-    number: "02",
-    label: "Sports intelligence",
-    title: "AI Advantage",
-    description:
-      "Live sports decision desk: model-backed picks, Kelly sizing, portfolio risk, and closing-line evaluation—shipped as a real product surface.",
-    proof: "Built on nba-ratings (PyPI: nba-edge), kelly-js, and the sports-betting-ml training stack.",
-    metric: "Live",
-    metricLabel: "deployed decision desk",
-    visual: "sports",
-    code: "https://github.com/ianalloway/ai-advantage",
-    live: "https://aiadvantagesports.com",
-    liveLabel: "Open AI Advantage",
-  },
-  {
-    number: "03",
     label: "Model evaluation",
-    title: "juryrig",
+    title: "JuryRig",
     description:
-      "A zero-dependency audit kit for LLM judges. It measures position bias, verbosity bias, self-consistency, calibration, and panel agreement before the scores ship.",
+      "Does an AI judge change its mind when you swap two answers? JuryRig tests for position and verbosity bias and compares scores with human labels.",
     proof: "The demo uses deterministic fixtures to show how a mock judge responds when the answer order or padding changes.",
     metric: "0",
     metricLabel: "runtime dependencies",
     visual: "juryrig",
     code: "https://github.com/ianalloway/juryrig",
     live: "/judge",
-    liveLabel: "Run the audit live",
+    liveLabel: "Run a mock audit",
+    extra: { label: "Test your scores", href: "https://huggingface.co/spaces/ianalloway/juryrig-judge-audit" },
+  },
+  {
+    number: "02",
+    label: "Payment policy",
+    title: "SpendAudit",
+    description:
+      "Would an AI auditor catch a payment one cent over budget? I tested three models against SOLVENT’s rules. Switch to an injected memo to see how a misleading instruction changes the results.",
+    proof: "Each pair compares a verdict alone with a verdict backed by calculations. Counts include only cases the model answered in all four conditions. API errors blocked 531 of 1,920 judgments. One response was malformed.",
+    metric: "320",
+    metricLabel: "synthetic payment traces",
+    visual: "spendaudit",
+    code: "https://github.com/ianalloway/spendaudit",
+    live: "https://ianalloway.xyz/papers/spendaudit/",
+    liveLabel: "Read the paper",
+    extra: { label: "Trace $50.01", href: "https://github.com/ianalloway/spendaudit/blob/main/examples/labels_to_traces.ipynb" },
+  },
+  {
+    number: "03",
+    label: "Agent economics",
+    title: "SOLVENT",
+    description:
+      "A Python agent that quotes work, simulates payments and fulfillment, and checks vendor and budget limits before it records spending in SQLite.",
+    proof: "Run five jobs without API keys or real money. On the third job, the agent asks for $15 to cover its minimum price. Stripe test mode is optional.",
+    metric: "5",
+    metricLabel: "simulated jobs",
+    visual: "solvent",
+    code: "https://github.com/ianalloway/solvent-agent",
+    live: "https://allowayai.substack.com/p/give-an-agent-a-wallet-then-teach",
+    liveLabel: "How I built it",
+    extra: { label: "Run five jobs", href: "https://huggingface.co/spaces/ianalloway/solvent-agent-demo" },
+  },
+  {
+    number: "04",
+    label: "Sports intelligence",
+    title: "AI Advantage",
+    description:
+      "I built AI Advantage to track odds, size stakes with the Kelly criterion, and compare picks with closing prices.",
+    proof: "My separate NBA demo uses simulated games. On 1,149 historical games, XGBoost picked more winners than the home-team baseline, but the baseline had lower calibration error.",
+    metric: "Live",
+    metricLabel: "sports dashboard",
+    visual: "sports",
+    code: "https://github.com/ianalloway/ai-advantage",
+    live: "https://aiadvantagesports.com",
+    liveLabel: "Open AI Advantage",
+    extra: { label: "NBA benchmark", href: "https://github.com/ianalloway/sports-betting-ml/blob/main/docs/historical-benchmark.md" },
   },
 ];
 
@@ -112,7 +132,7 @@ const OPEN_SOURCE = [
   {
     name: "spendaudit",
     kind: "Python",
-    description: "Benchmark: do LLM payment auditors match an executable spend policy? Data, responses, recount.",
+    description: "320 payment traces, model responses, and a script to reproduce the results.",
     href: "https://github.com/ianalloway/spendaudit",
   },
   {
@@ -142,7 +162,7 @@ const OPEN_SOURCE = [
   {
     name: "sports-betting-ml",
     kind: "Python",
-    description: "NBA/NFL training stack — XGBoost, ensembles, evaluation harness.",
+    description: "XGBoost demo with a separate test on the 2014–15 NBA season.",
     href: "https://github.com/ianalloway/sports-betting-ml",
   },
 ];
@@ -212,11 +232,11 @@ function Hero({ forecasts }: { forecasts: Forecasts }) {
           </span>
         </h1>
         <p className="hx-statement">
-          <ScrambleText text="I build systems that make the right call when the data gets noisy." delay={1100} />
+          <ScrambleText text="I test how AI decisions change when the inputs get noisy." delay={1100} />
         </p>
         <p className="rd-hero-detail">
-          I build evaluation tools and agent workflows in Python and TypeScript. My projects test
-          how models make decisions and whether those decisions follow a written policy.
+          I build tools for auditing AI judges, testing payment rules, and forecasting NBA games.
+          Try the demos or check the results against the code and data.
         </p>
         <label className="hx-noise rd-mono">
           <span>Add noise</span>
@@ -235,7 +255,7 @@ function Hero({ forecasts }: { forecasts: Forecasts }) {
         </label>
         <div className="rd-hero-actions">
           <a className="rd-primary-action" href="#work">
-            Explore the experiments <span aria-hidden="true">↓</span>
+            Explore my work <span aria-hidden="true">↓</span>
           </a>
           <Link className="rd-text-action rd-mono" to="/demos#hugging-face">
             Hugging Face demos <span aria-hidden="true">→</span>
@@ -263,6 +283,7 @@ function Hero({ forecasts }: { forecasts: Forecasts }) {
 }
 
 function ProjectGraphic({ type }: { type: ProjectVisual }) {
+  if (type === "spendaudit") return <SpendAuditChart />;
   if (type === "solvent") {
     return (
       <div className="rd-project-graphic rd-project-graphic--solvent" aria-hidden="true">
@@ -302,7 +323,7 @@ function ProjectGraphic({ type }: { type: ProjectVisual }) {
             <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="5" />
           ))}
         </svg>
-        <span className="rd-mono rd-mini-label">CALIBRATION / HOLDOUT</span>
+        <span className="rd-mono rd-mini-label">ILLUSTRATIVE CALIBRATION CURVE</span>
       </div>
     );
   }
@@ -482,10 +503,10 @@ export default function Index() {
         <section className="rd-section rd-work" id="work">
           <div className="rd-section-intro" data-reveal>
             <p className="rd-section-label rd-mono">01 / SELECTED WORK</p>
-            <h2>Three systems.<br />One obsession: proof.</h2>
+            <h2>How I test<br />my projects.</h2>
             <p>
-              The interesting part starts after the demo—when the model is wrong, the incentives
-              get weird, or the evaluation disagrees with itself.
+              Swap two answers, change a payment memo, or check a prediction against a real game.
+              Each project gives you a way to inspect the result.
             </p>
           </div>
 
@@ -508,6 +529,11 @@ export default function Index() {
                   <p>{project.description}</p>
                   <small>{project.proof}</small>
                   <div className="rd-case-links rd-mono">
+                    {project.extra && (
+                      <a href={project.extra.href} target="_blank" rel="noreferrer">
+                        {project.extra.label} <Arrow />
+                      </a>
+                    )}
                     <a href={project.code} target="_blank" rel="noreferrer">
                       Source <Arrow />
                     </a>

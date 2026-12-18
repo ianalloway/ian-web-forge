@@ -659,6 +659,16 @@ body.home-redesign {
   transition: color 200ms ease;
 }
 
+@media (min-width: 641px) {
+  .rd-case-heading {
+    container-type: inline-size;
+  }
+
+  .rd-case-heading h3 {
+    font-size: min(19cqi, 4vw, 5.2rem);
+  }
+}
+
 .rd-case:hover .rd-case-heading h3 {
   color: var(--rd-signal);
 }
@@ -789,6 +799,95 @@ body.home-redesign {
   letter-spacing: 0.12em;
 }
 
+.rd-spend {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 22px clamp(14px, 1.6vw, 30px);
+}
+
+.rd-spend figcaption, .rd-spend-group p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.rd-spend span {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--rd-muted);
+}
+
+.rd-spend-switch {
+  display: flex;
+  border: 1px solid var(--rd-line);
+}
+
+.rd-spend-switch button {
+  flex: 1;
+  min-height: 42px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.rd-spend-switch button[aria-pressed="true"] {
+  color: var(--rd-paper);
+  background: var(--rd-signal);
+  font-weight: 600;
+}
+
+.rd-spend-switch button:focus-visible {
+  outline: 2px solid var(--rd-ink);
+  outline-offset: 3px;
+}
+
+.rd-spend-group + .rd-spend-group {
+  margin-top: 16px;
+}
+
+.rd-spend-group p {
+  margin-bottom: 4px;
+  font-size: 0.86rem;
+}
+
+.rd-spend-bar {
+  display: grid;
+  grid-template-columns: 13ch 1fr 2ch;
+  gap: 10px;
+  align-items: center;
+  color: #ced1c6;
+  font-size: 0.72rem;
+  line-height: 1.7;
+}
+
+.rd-spend-bar:last-child {
+  color: var(--rd-signal);
+}
+
+.rd-spend-bar i {
+  background: var(--rd-line);
+}
+
+.rd-spend-bar b {
+  display: block;
+  height: 6px;
+  background: currentColor;
+}
+
+.rd-spend-bar strong {
+  text-align: right;
+}
+
+@media (min-width: 641px) and (max-width: 1180px) {
+  .rd-case-copy {
+    padding-top: 84px;
+  }
+}
+
 .rd-project-graphic--juryrig {
   display: flex;
   padding: 36px;
@@ -913,8 +1012,8 @@ body.home-redesign {
 .rd-case-metric span {
   max-width: 120px;
   margin-top: 10px;
-  color: var(--rd-faint);
-  font-size: 0.5rem;
+  color: var(--rd-muted);
+  font-size: 0.625rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1428,7 +1527,7 @@ body.home-redesign {
   }
 
   .rd-case-metric span {
-    display: none;
+    margin-top: 5px;
   }
 
   .rd-newsletter {
