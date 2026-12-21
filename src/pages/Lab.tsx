@@ -88,6 +88,7 @@ export default function Lab() {
           <label className="rl-search">
             <span className="rd-mono">SEARCH</span>
             <input
+              aria-label="SEARCH"
               type="search"
               value={query}
               onChange={(e) => updateFilter("q", e.target.value)}

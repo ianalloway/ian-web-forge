@@ -177,6 +177,7 @@ export default function FluidPage() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">viscosity</span>
           <input
+            aria-label="viscosity"
             type="range"
             min={0}
             max={0.00004}
@@ -197,6 +198,7 @@ export default function FluidPage() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">fade</span>
           <input
+            aria-label="fade"
             type="range"
             min={0.97}
             max={1}

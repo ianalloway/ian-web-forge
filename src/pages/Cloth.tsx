@@ -191,6 +191,7 @@ export default function ClothPage() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">gravity</span>
           <input
+            aria-label="gravity"
             type="range"
             min={0}
             max={1.2}
@@ -209,6 +210,7 @@ export default function ClothPage() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">tear at</span>
           <input
+            aria-label="tear at"
             type="range"
             min={1.5}
             max={8}

@@ -107,6 +107,7 @@ export default function Collatz() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">bend</span>
           <input
+            aria-label="bend"
             type="range"
             min={2}
             max={22}
@@ -126,6 +127,7 @@ export default function Collatz() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">numbers</span>
           <input
+            aria-label="numbers"
             type="range"
             min={500}
             max={12000}

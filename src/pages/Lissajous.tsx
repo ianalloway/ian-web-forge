@@ -152,6 +152,7 @@ export default function Lissajous() {
           <div key={key} className="flex items-center gap-2">
             <span className="text-primary/40 text-xs w-14 text-right">{label}</span>
             <input
+              aria-label={label}
               type="range"
               min={min}
               max={max}

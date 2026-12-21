@@ -119,6 +119,7 @@ export default function Slime() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">sensor angle</span>
           <input
+            aria-label="sensor angle"
             type="range"
             min={0.2}
             max={1.2}
@@ -136,6 +137,7 @@ export default function Slime() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">persistence</span>
           <input
+            aria-label="persistence"
             type="range"
             min={0.9}
             max={0.99}

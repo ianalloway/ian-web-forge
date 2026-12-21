@@ -202,6 +202,7 @@ export default function Cluster() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">k</span>
           <input
+            aria-label="k"
             type="range"
             min={2}
             max={8}

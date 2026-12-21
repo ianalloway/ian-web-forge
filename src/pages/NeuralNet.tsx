@@ -192,6 +192,7 @@ export default function NeuralNet() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">learn rate</span>
           <input
+            aria-label="learn rate"
             type="range"
             min={0.05}
             max={1.5}

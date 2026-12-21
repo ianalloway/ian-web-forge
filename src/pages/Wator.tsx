@@ -185,6 +185,7 @@ export default function WatorPage() {
           <div key={s.key} className="flex items-center gap-1.5">
             <span className="text-primary/40 text-xs">{s.label}</span>
             <input
+              aria-label={s.label}
               type="range"
               min={s.min}
               max={s.max}
@@ -200,6 +201,7 @@ export default function WatorPage() {
         <div className="flex items-center gap-1.5">
           <span className="text-primary/40 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={1}
             max={6}

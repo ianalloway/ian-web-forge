@@ -170,6 +170,7 @@ export default function Galton() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">bias p(right)</span>
           <input
+            aria-label="bias p(right)"
             type="range"
             min={0.2}
             max={0.8}

@@ -166,6 +166,7 @@ export default function Regress() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">degree</span>
           <input
+            aria-label="degree"
             type="range"
             min={1}
             max={9}

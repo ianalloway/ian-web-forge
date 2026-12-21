@@ -399,6 +399,7 @@ export default function Clv() {
                     <tr key={idx} className="border-b border-primary/10 last:border-0">
                       <td className="px-2 py-1">
                         <input
+                          aria-label={`Bet ${idx + 1} label`}
                           type="text"
                           value={bet.label ?? ""}
                           onChange={(e) => updateBet(idx, { label: e.target.value })}
@@ -407,6 +408,7 @@ export default function Clv() {
                       </td>
                       <td className="px-2 py-1">
                         <input
+                          aria-label={`Bet ${idx + 1} entry odds`}
                           type="text"
                           inputMode="numeric"
                           value={String(bet.entryAmerican)}
@@ -419,6 +421,7 @@ export default function Clv() {
                       </td>
                       <td className="px-2 py-1">
                         <input
+                          aria-label={`Bet ${idx + 1} closing odds`}
                           type="text"
                           inputMode="numeric"
                           value={String(bet.closeAmerican)}

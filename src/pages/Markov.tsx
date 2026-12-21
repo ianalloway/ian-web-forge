@@ -49,6 +49,7 @@ export default function Markov() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">order</span>
           <input
+            aria-label="order"
             type="range"
             min={1}
             max={4}
@@ -65,6 +66,7 @@ export default function Markov() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">length</span>
           <input
+            aria-label="length"
             type="range"
             min={20}
             max={150}
@@ -102,6 +104,7 @@ export default function Markov() {
             <span className="text-xs text-primary/20">{corpus.length.toLocaleString()}/{MAX_CORPUS.toLocaleString()}</span>
           </div>
           <textarea
+            aria-label="training corpus"
             value={corpus}
             onChange={(e) => setCorpus(e.target.value.slice(0, MAX_CORPUS))}
             spellCheck={false}

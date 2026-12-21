@@ -245,7 +245,7 @@ const Toolkit = () => {
               href="https://github.com/ianalloway/oss-archive"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline"
+              className="text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary"
             >
               oss-archive
             </a>{' '}
@@ -314,7 +314,7 @@ const Toolkit = () => {
               href="https://github.com/ianalloway/oss-archive"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline"
+              className="text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary"
             >
               ianalloway/oss-archive
             </a>{' '}

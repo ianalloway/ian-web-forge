@@ -202,6 +202,7 @@ export default function Raycast() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">fov</span>
           <input
+            aria-label="fov"
             type="range"
             min={0.6}
             max={2}

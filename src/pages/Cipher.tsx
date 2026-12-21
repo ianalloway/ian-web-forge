@@ -81,6 +81,7 @@ export default function Cipher() {
           <div className="flex items-center gap-2">
             <span className="text-primary/40 text-xs">shift</span>
             <input
+              aria-label="shift"
               type="range"
               min={1}
               max={25}
@@ -96,6 +97,7 @@ export default function Cipher() {
           <div className="flex items-center gap-2">
             <span className="text-primary/40 text-xs">key</span>
             <input
+              aria-label="key"
               type="text"
               value={key}
               onChange={(e) => setKey(e.target.value.slice(0, 24))}
@@ -140,6 +142,7 @@ export default function Cipher() {
             {decode && showDecode ? "ciphertext in" : "plaintext in"}
           </div>
           <textarea
+            aria-label={decode && showDecode ? "ciphertext in" : "plaintext in"}
             value={input}
             onChange={(e) => setInput(e.target.value.slice(0, 4000))}
             spellCheck={false}

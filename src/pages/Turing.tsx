@@ -128,6 +128,7 @@ export default function Turing() {
         <label className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">tape</span>
           <input
+            aria-label="tape"
             value={input}
             spellCheck={false}
             onChange={(e) => {
@@ -141,6 +142,7 @@ export default function Turing() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={16}
             max={500}

@@ -173,6 +173,7 @@ export default function Hull() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={1}
             max={30}

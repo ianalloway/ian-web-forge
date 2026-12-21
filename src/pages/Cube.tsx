@@ -127,6 +127,7 @@ export default function Cube() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={80}
             max={800}

@@ -58,6 +58,7 @@ export default function Ascii() {
       <div className="border-b border-primary/10 px-4 py-3 flex items-center gap-2">
         <span className="text-primary/40 text-sm select-none">›</span>
         <input
+          aria-label="text to render as ASCII art"
           ref={inputRef}
           type="text"
           value={input}
@@ -97,6 +98,7 @@ export default function Ascii() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">cols</span>
           <input
+            aria-label="cols"
             type="range"
             min={40}
             max={140}
@@ -112,6 +114,7 @@ export default function Ascii() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">size</span>
           <input
+            aria-label="size"
             type="range"
             min={36}
             max={120}

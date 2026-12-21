@@ -117,6 +117,7 @@ export default function Eca() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">rule</span>
           <input
+            aria-label="rule"
             type="range"
             min={0}
             max={255}
@@ -125,6 +126,7 @@ export default function Eca() {
             className="w-40 accent-primary"
           />
           <input
+            aria-label="rule number"
             type="number"
             min={0}
             max={255}

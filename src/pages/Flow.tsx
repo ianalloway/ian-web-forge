@@ -151,6 +151,7 @@ export default function Flow() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">zoom</span>
           <input
+            aria-label="zoom"
             type="range"
             min={0.001}
             max={0.01}
@@ -168,6 +169,7 @@ export default function Flow() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={0.5}
             max={4}

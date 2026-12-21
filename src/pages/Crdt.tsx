@@ -215,6 +215,7 @@ export default function Crdt() {
               </button>
             </div>
             <textarea
+              aria-label={`Replica ${i + 1} text`}
               value={r.text}
               spellCheck={false}
               rows={4}

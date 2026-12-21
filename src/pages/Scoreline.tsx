@@ -203,6 +203,7 @@ export default function Scoreline() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">λ home</span>
           <input
+            aria-label="λ home"
             type="range"
             min={0.2}
             max={3.5}
@@ -217,6 +218,7 @@ export default function Scoreline() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">λ away</span>
           <input
+            aria-label="λ away"
             type="range"
             min={0.2}
             max={3.5}
@@ -231,6 +233,7 @@ export default function Scoreline() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">max goals</span>
           <input
+            aria-label="max goals"
             type="range"
             min={4}
             max={8}

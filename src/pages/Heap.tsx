@@ -295,6 +295,7 @@ export default function Heap() {
           </button>
           <span className="text-primary/40 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={1}
             max={12}

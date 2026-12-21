@@ -144,6 +144,7 @@ export default function KellySim() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">win prob</span>
           <input
+            aria-label="win prob"
             type="range"
             min={0.35}
             max={0.75}
@@ -158,6 +159,7 @@ export default function KellySim() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">odds</span>
           <input
+            aria-label="odds"
             type="range"
             min={1.2}
             max={4}
@@ -172,6 +174,7 @@ export default function KellySim() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">bets</span>
           <input
+            aria-label="bets"
             type="range"
             min={50}
             max={800}

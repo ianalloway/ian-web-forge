@@ -156,7 +156,7 @@ export default function Now() {
               href="https://nownownow.com/about"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline"
+              className="text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary"
             >
               Derek Sivers' /now pages
             </a>
@@ -180,7 +180,7 @@ export default function Now() {
             &gt; This page is updated manually when life changes significantly.
             <br />
             &gt; Have a question about something above?{' '}
-            <a href="mailto:ian@allowayllc.com" className="text-primary hover:underline">
+            <a href="mailto:ian@allowayllc.com" className="text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary">
               ian@allowayllc.com
             </a>
           </p>

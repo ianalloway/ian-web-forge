@@ -211,6 +211,7 @@ export default function Descent() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">learning rate</span>
           <input
+            aria-label="learning rate"
             type="range"
             min={0.002}
             max={0.08}

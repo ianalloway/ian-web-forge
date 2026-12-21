@@ -211,6 +211,7 @@ export default function Bezier() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">t</span>
           <input
+            aria-label="t"
             type="range"
             min={0}
             max={1}

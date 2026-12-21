@@ -174,6 +174,7 @@ export default function Metaballs() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">threshold</span>
           <input
+            aria-label="threshold"
             type="range"
             min={0.5}
             max={1.8}
@@ -192,6 +193,7 @@ export default function Metaballs() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={0.2}
             max={2.5}

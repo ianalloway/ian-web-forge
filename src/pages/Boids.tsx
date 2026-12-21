@@ -120,6 +120,7 @@ export default function Boids() {
           <div key={key} className="flex items-center gap-2">
             <span className="text-primary/40 text-xs w-16 text-right">{label}</span>
             <input
+              aria-label={label}
               type="range"
               min={0}
               max={1.5}

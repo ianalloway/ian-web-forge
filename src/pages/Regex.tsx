@@ -69,6 +69,7 @@ export default function Regex() {
         <label className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">pattern</span>
           <input
+            aria-label="pattern"
             value={pattern}
             spellCheck={false}
             onChange={(e) => setPattern(e.target.value)}
@@ -78,6 +79,7 @@ export default function Regex() {
         <label className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">input</span>
           <input
+            aria-label="input"
             value={input}
             spellCheck={false}
             onChange={(e) => setInput(e.target.value)}

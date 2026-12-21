@@ -147,6 +147,7 @@ export default function Lsystem() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">depth</span>
           <input
+            aria-label="depth"
             type="range"
             min={1}
             max={sys.maxIterations}
@@ -164,6 +165,7 @@ export default function Lsystem() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">angle</span>
           <input
+            aria-label="angle"
             type="range"
             min={5}
             max={140}

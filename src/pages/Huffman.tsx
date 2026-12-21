@@ -149,6 +149,7 @@ export default function Huffman() {
       {/* Input */}
       <div className="border-b border-primary/10 px-4 py-2">
         <textarea
+          aria-label="text to compress"
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={2}

@@ -77,6 +77,7 @@ export default function Morse() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={5}
             max={35}
@@ -91,6 +92,7 @@ export default function Morse() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">tone</span>
           <input
+            aria-label="tone"
             type="range"
             min={400}
             max={1000}
@@ -127,6 +129,7 @@ export default function Morse() {
             {isMorseInput ? "morse in" : "text in"}
           </span>
           <textarea
+            aria-label={isMorseInput ? "morse in" : "text in"}
             value={input}
             onChange={(e) => setInput(e.target.value.slice(0, 2000))}
             spellCheck={false}

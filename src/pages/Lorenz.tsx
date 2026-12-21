@@ -134,6 +134,7 @@ export default function Lorenz() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">ρ (rho)</span>
           <input
+            aria-label="ρ (rho)"
             type="range"
             min={14}
             max={45}

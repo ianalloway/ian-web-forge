@@ -134,6 +134,7 @@ export default function Dla() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">walkers/frame</span>
           <input
+            aria-label="walkers/frame"
             type="range"
             min={5}
             max={120}

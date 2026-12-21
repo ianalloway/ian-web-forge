@@ -163,6 +163,7 @@ export default function CyclicPage() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">threshold</span>
           <input
+            aria-label="threshold"
             type="range"
             min={1}
             max={5}
@@ -182,6 +183,7 @@ export default function CyclicPage() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={1}
             max={6}

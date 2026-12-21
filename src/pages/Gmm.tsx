@@ -269,6 +269,7 @@ export default function Gmm() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">components</span>
           <input
+            aria-label="components"
             type="range"
             min={2}
             max={6}

@@ -313,6 +313,7 @@ function Slider({
     <div className="flex items-center gap-2" title={title}>
       <span className="text-primary/40 text-xs">{label}</span>
       <input
+        aria-label={label}
         type="range"
         min={min}
         max={max}

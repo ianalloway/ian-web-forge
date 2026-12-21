@@ -112,6 +112,7 @@ export default function Poisson() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">radius</span>
           <input
+            aria-label="radius"
             type="range"
             min={8}
             max={42}
@@ -131,6 +132,7 @@ export default function Poisson() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={1}
             max={60}

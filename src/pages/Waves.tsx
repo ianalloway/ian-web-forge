@@ -168,6 +168,7 @@ export default function Waves() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">wavelength</span>
           <input
+            aria-label="wavelength"
             type="range"
             min={10}
             max={60}
@@ -185,6 +186,7 @@ export default function Waves() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={0}
             max={0.5}

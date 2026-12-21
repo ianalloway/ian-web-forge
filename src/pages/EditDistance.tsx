@@ -55,6 +55,7 @@ export default function EditDistance() {
         <label className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">from</span>
           <input
+            aria-label="from"
             value={a}
             spellCheck={false}
             onChange={(e) => setA(e.target.value)}
@@ -64,6 +65,7 @@ export default function EditDistance() {
         <label className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">to</span>
           <input
+            aria-label="to"
             value={b}
             spellCheck={false}
             onChange={(e) => setB(e.target.value)}

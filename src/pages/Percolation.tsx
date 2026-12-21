@@ -123,6 +123,7 @@ export default function Percolation() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">p</span>
           <input
+            aria-label="p"
             type="range"
             min={0.3}
             max={0.8}

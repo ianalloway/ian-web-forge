@@ -162,6 +162,7 @@ export default function Elo() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">K-factor</span>
           <input
+            aria-label="K-factor"
             type="range"
             min={4}
             max={64}

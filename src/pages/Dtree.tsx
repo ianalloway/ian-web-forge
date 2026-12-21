@@ -199,6 +199,7 @@ export default function Dtree() {
         <div className="flex items-center gap-2" title="maximum tree depth (overfits as it grows)">
           <span className="text-primary/40 text-xs">max depth</span>
           <input
+            aria-label="max depth"
             type="range"
             min={1}
             max={12}

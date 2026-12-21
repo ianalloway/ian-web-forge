@@ -166,6 +166,7 @@ export default function Epidemic() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">transmission</span>
           <input
+            aria-label="transmission"
             type="range"
             min={0.01}
             max={0.2}
@@ -184,6 +185,7 @@ export default function Epidemic() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">distancing</span>
           <input
+            aria-label="distancing"
             type="range"
             min={0}
             max={0.9}

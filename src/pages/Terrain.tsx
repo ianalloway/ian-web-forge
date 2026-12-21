@@ -152,6 +152,7 @@ export default function TerrainPage() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">roughness</span>
           <input
+            aria-label="roughness"
             type="range"
             min={0.35}
             max={0.75}
@@ -171,6 +172,7 @@ export default function TerrainPage() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">sea level</span>
           <input
+            aria-label="sea level"
             type="range"
             min={0}
             max={0.75}

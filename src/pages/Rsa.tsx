@@ -108,6 +108,7 @@ export default function Rsa() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">message</span>
           <input
+            aria-label="message"
             type="range"
             min={0}
             max={Math.max(1, maxMessage)}

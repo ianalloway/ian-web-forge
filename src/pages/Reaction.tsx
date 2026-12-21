@@ -145,6 +145,7 @@ export default function Reaction() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">feed</span>
           <input
+            aria-label="feed"
             type="range"
             min={0.01}
             max={0.09}
@@ -162,6 +163,7 @@ export default function Reaction() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">kill</span>
           <input
+            aria-label="kill"
             type="range"
             min={0.045}
             max={0.07}

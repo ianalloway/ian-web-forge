@@ -88,6 +88,7 @@ export default function Bloom() {
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex items-center gap-2">
           <input
+            aria-label="word to add or test"
             value={term}
             spellCheck={false}
             placeholder="a word…"
@@ -114,6 +115,7 @@ export default function Bloom() {
         <div className="flex items-center gap-2">
           <span className="text-primary/40 text-xs">k</span>
           <input
+            aria-label="k"
             type="range"
             min={1}
             max={10}
