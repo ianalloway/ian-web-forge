@@ -112,7 +112,7 @@ export default function Type() {
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
-          <span className="text-sm">typing speed test</span>
+          <h1 className="text-sm font-normal">typing speed test</h1>
         </div>
         {status !== "idle" && (
           <div className="flex items-center gap-4 text-xs text-primary/60">

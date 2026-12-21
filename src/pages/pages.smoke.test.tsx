@@ -91,7 +91,7 @@ const EXCLUDE = new Set(["./Monogram.tsx"]);
 
 const entries = Object.entries(modules).filter(([path]) => !EXCLUDE.has(path) && !path.endsWith(".test.tsx"));
 
-describe("every page mounts without throwing", () => {
+describe("every page mounts without throwing and has one <h1>", () => {
   it("discovered the page set", () => {
     expect(entries.length).toBeGreaterThan(100);
   });
@@ -100,13 +100,17 @@ describe("every page mounts without throwing", () => {
     const mod = await load();
     const Page = mod.default;
     expect(Page, `${_path} has no default export`).toBeTruthy();
-    const { unmount } = render(
+    const { container, unmount } = render(
       <HelmetProvider>
         <MemoryRouter>
           <Page />
         </MemoryRouter>
       </HelmetProvider>,
     );
+    // Exactly one top-level heading per route: screen readers jump to it and
+    // search engines read it as the page title. All experiment pages once
+    // shipped with their title in a <span> and no <h1> at all.
+    expect(container.querySelectorAll("h1").length, `${_path} should render exactly one <h1>`).toBe(1);
     unmount();
   });
 });

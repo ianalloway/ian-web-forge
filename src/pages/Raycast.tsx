@@ -183,12 +183,12 @@ export default function Raycast() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
-          <span className="text-sm">raycaster</span>
+          <h1 className="text-sm font-normal">raycaster</h1>
         </div>
         <div className="text-xs text-primary/40 tabular-nums">
           DDA · {fps} fps · fov {Math.round((fov * 180) / Math.PI)}°

@@ -249,12 +249,12 @@ export default function Ring() {
   return (
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
-          <span className="text-sm">consistent hashing</span>
+          <h1 className="text-sm font-normal">consistent hashing</h1>
         </div>
         <div className="text-xs text-primary/50 tabular-nums flex gap-3 flex-wrap">
           <span>{nodeCount} servers</span>

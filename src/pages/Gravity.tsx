@@ -215,7 +215,7 @@ export default function Gravity() {
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
-          <span className="text-sm">gravity sandbox</span>
+          <h1 className="text-sm font-normal">gravity sandbox</h1>
         </div>
         <div className="text-xs text-primary/40">
           bodies: {bodyCount}

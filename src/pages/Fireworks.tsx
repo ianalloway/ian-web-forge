@@ -123,7 +123,7 @@ export default function Fireworks() {
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
-          <span className="text-sm">fireworks</span>
+          <h1 className="text-sm font-normal">fireworks</h1>
         </div>
         <div className="flex items-center gap-4">
           <span className="text-xs text-primary/40 tabular-nums">{sparkCount} sparks</span>

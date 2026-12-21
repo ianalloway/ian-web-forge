@@ -102,7 +102,7 @@ export default function Game2048() {
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
-          <span className="text-sm">2048</span>
+          <h1 className="text-sm font-normal">2048</h1>
         </div>
         <div className="text-xs text-primary/60">
           score {score.toLocaleString()}

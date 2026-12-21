@@ -149,7 +149,7 @@ export default function Snake() {
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
-          <span className="text-sm">snake</span>
+          <h1 className="text-sm font-normal">snake</h1>
         </div>
         <div className="text-xs text-primary/60">
           score {score} <span className="text-primary/30 ml-2">best {hiScore}</span>
