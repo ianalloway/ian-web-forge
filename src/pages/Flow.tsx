@@ -109,7 +109,7 @@ export default function Flow() {
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
-          <span className="text-sm">flow field</span>
+          <h1 className="text-sm font-normal">flow field</h1>
         </div>
         <div className="text-xs text-primary/40">{count} particles · perlin noise</div>
       </div>

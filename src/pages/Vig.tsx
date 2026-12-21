@@ -324,7 +324,7 @@ export default function Vig() {
             kellysim
           </Link>
           <span className="text-primary/20">|</span>
-          <span className="text-sm">no-vig playground</span>
+          <h1 className="text-sm font-normal">no-vig playground</h1>
         </div>
         <div className="text-xs text-primary/40 tabular-nums">
           fair odds · overround · quarter kelly

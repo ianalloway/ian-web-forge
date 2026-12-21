@@ -200,7 +200,7 @@ export default function Pendulum() {
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
-          <span className="text-sm">double pendulum</span>
+          <h1 className="text-sm font-normal">double pendulum</h1>
         </div>
         <div className="text-xs text-primary/40 hidden sm:block">
           deterministic chaos, RK4 @ 960 Hz
