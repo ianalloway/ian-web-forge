@@ -106,7 +106,7 @@ function NowCard({ section }: { section: NowSection }) {
         <ul className="space-y-2">
           {section.items.map((item, i) => (
             <li key={i} className="flex gap-2 text-sm font-mono text-muted-foreground">
-              <span className="text-primary/40 mt-0.5 flex-shrink-0">&gt;</span>
+              <span className="text-primary/55 mt-0.5 flex-shrink-0">&gt;</span>
               <span className="leading-relaxed">{item}</span>
             </li>
           ))}

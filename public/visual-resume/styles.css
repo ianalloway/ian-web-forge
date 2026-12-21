@@ -282,7 +282,7 @@ p {
 .project-detail dt {
   font-size: 9px;
   font-weight: bold;
-  color: #638176;
+  color: var(--muted);
   letter-spacing: 1px;
   padding-top: 3px;
 }

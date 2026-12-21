@@ -142,7 +142,7 @@ export default function Crdt() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
@@ -159,7 +159,7 @@ export default function Crdt() {
 
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="text-primary/40 text-xs">
+        <span className="text-primary/55 text-xs">
           type in any box — take replicas offline first to force a conflict
         </span>
         <div className="flex gap-2 ml-auto">
@@ -168,7 +168,7 @@ export default function Crdt() {
             className={`px-2 py-1 text-xs border transition-colors ${
               showSpine
                 ? "border-primary bg-primary/10 text-primary"
-                : "border-primary/20 text-primary/50 hover:border-primary/50"
+                : "border-primary/20 text-primary/60 hover:border-primary/50"
             }`}
           >
             tombstones {showSpine ? "shown" : "hidden"}
@@ -222,7 +222,7 @@ export default function Crdt() {
               onChange={(e) => onEdit(i, e.target.value)}
               className="bg-black/40 border border-primary/15 focus:border-primary/60 outline-none text-primary/90 text-sm px-2 py-1.5 font-mono resize-none"
             />
-            <div className="text-[11px] text-primary/35 tabular-nums">
+            <div className="text-[11px] text-primary/55 tabular-nums">
               {r.text.length} chars ·{" "}
               {r.unsynced > 0 ? (
                 <span style={{ color: "#ffd24a" }}>{r.unsynced} op(s) not yet everywhere</span>
@@ -239,10 +239,10 @@ export default function Crdt() {
       {showSpine && view && (
         <div className="px-4 pb-4">
           <div className="flex items-baseline gap-3 mb-2 flex-wrap">
-            <h2 className="text-primary/50 text-xs uppercase tracking-wide">
+            <h2 className="text-primary/60 text-xs uppercase tracking-wide">
               what replica 0 actually stores
             </h2>
-            <span className="text-[11px] text-primary/35">
+            <span className="text-[11px] text-primary/55">
               every character keeps its own id and its author&apos;s colour · struck-through ones
               are tombstones — deleted, but still here so later edits keep their anchor ·{" "}
               {view.tombstones} of {view.spine.length}
@@ -265,7 +265,7 @@ export default function Crdt() {
               </span>
             ))}
             {view.spine.length === 0 && (
-              <span className="text-primary/30 text-xs">empty document</span>
+              <span className="text-primary/55 text-xs">empty document</span>
             )}
           </div>
         </div>
@@ -274,7 +274,7 @@ export default function Crdt() {
       {/* Explanation */}
       <div className="border-t border-primary/10 px-4 py-3 grid gap-4 md:grid-cols-2">
         <div>
-          <h2 className="text-primary/50 text-xs uppercase tracking-wide mb-2">
+          <h2 className="text-primary/60 text-xs uppercase tracking-wide mb-2">
             the guarantee, checked live
           </h2>
           {view?.divergence ? (
@@ -287,13 +287,13 @@ export default function Crdt() {
               <li>✓ and stores the same character order underneath</li>
             </ul>
           )}
-          <p className="text-[11px] text-primary/30 mt-2">
+          <p className="text-[11px] text-primary/55 mt-2">
             divergence here is not a bug — it is just replicas that have not talked yet. the claim
             is that they converge <em>whenever</em> they do, in any order, with no leader and no
             votes. take two offline, type over each other, and reconnect.
           </p>
         </div>
-        <div className="text-xs text-primary/45 leading-relaxed">
+        <div className="text-xs text-primary/55 leading-relaxed">
           <Link to="/raft" className="text-primary/70 hover:text-primary underline">
             raft
           </Link>{" "}

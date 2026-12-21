@@ -134,13 +134,13 @@ export default function Fourier() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">fourier epicycles</h1>
         </div>
-        <div className="text-xs text-primary/40 hidden sm:block">{WAVES[wave].formula}</div>
+        <div className="text-xs text-primary/55 hidden sm:block">{WAVES[wave].formula}</div>
       </div>
 
       {/* Controls */}
@@ -153,7 +153,7 @@ export default function Fourier() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 wave === w
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {WAVES[w].label}
@@ -162,7 +162,7 @@ export default function Fourier() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">harmonics</span>
+          <span className="text-primary/55 text-xs">harmonics</span>
           <input
             aria-label="harmonics"
             type="range"
@@ -181,7 +181,7 @@ export default function Fourier() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
             aria-label="speed"
             type="range"
@@ -211,7 +211,7 @@ export default function Fourier() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Watch rotating circles stack harmonics into square, sawtooth, and triangle waves — Fourier series drawn live, complete with Gibbs ringing at the corners." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none">
           rotating circles stack harmonics — more harmonics, sharper corners (and gibbs ringing)
         </div>
       </div>

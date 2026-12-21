@@ -281,7 +281,7 @@ const Toolkit = () => {
           <div className="flex flex-wrap items-center justify-center gap-1 md:gap-2 font-mono text-xs text-primary">
             {FLOW_STEPS.map((step, i) => (
               <span key={step.label} className="flex items-center gap-1 md:gap-2">
-                {i > 0 && <ArrowRight className="text-primary/40 w-3 h-3 md:w-4 md:h-4 shrink-0" />}
+                {i > 0 && <ArrowRight className="text-primary/55 w-3 h-3 md:w-4 md:h-4 shrink-0" />}
                 <a
                   href={step.href}
                   target="_blank"

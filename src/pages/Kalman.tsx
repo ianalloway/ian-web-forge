@@ -330,27 +330,27 @@ export default function Kalman() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">kalman filter</h1>
         </div>
-        <div className="text-xs text-primary/50 tabular-nums flex gap-3 flex-wrap">
+        <div className="text-xs text-primary/60 tabular-nums flex gap-3 flex-wrap">
           <span>t {(hud.steps * DT).toFixed(1)}s</span>
           <span className="text-[#ffbe3c]">sensor rmse {hud.rmseMeasure.toFixed(2)}</span>
           <span className="text-[#00cfff]">filter rmse {hud.rmseEstimate.toFixed(2)}</span>
-          <span className={gain > 1 ? "text-primary" : "text-primary/40"}>
+          <span className={gain > 1 ? "text-primary" : "text-primary/55"}>
             {gain > 0 ? `${gain.toFixed(1)}× sharper` : "—"}
           </span>
           <span>±{hud.sigma.toFixed(1)} 1σ</span>
-          {hud.dropped > 0 && <span className="text-primary/40">{hud.dropped} dropped</span>}
+          {hud.dropped > 0 && <span className="text-primary/55">{hud.dropped} dropped</span>}
         </div>
       </div>
 
       {/* Scenarios */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-2">
-        <span className="text-primary/30 text-xs mr-1">target</span>
+        <span className="text-primary/55 text-xs mr-1">target</span>
         {SCENARIOS.map((s) => (
           <button
             key={s.id}
@@ -368,7 +368,7 @@ export default function Kalman() {
             {s.label}
           </button>
         ))}
-        <span className="text-primary/30 text-xs hidden md:inline ml-1">{scenario.note}</span>
+        <span className="text-primary/55 text-xs hidden md:inline ml-1">{scenario.note}</span>
       </div>
 
       {/* Controls */}
@@ -461,7 +461,7 @@ export default function Kalman() {
           aria-label="Kalman filter tracking a moving target: the hidden truth, noisy measurements, and the filtered estimate with its 2σ uncertainty ellipse and inferred velocity."
           className="block w-full h-full"
         />
-        <div className="absolute bottom-2 left-4 right-4 text-xs text-primary/40 pointer-events-none">
+        <div className="absolute bottom-2 left-4 right-4 text-xs text-primary/55 pointer-events-none">
           green = truth (never observed) · orange = noisy fixes · cyan = estimate, its 2σ ellipse and
           its inferred velocity · low q lags hard turns, high q chases noise
         </div>
@@ -491,7 +491,7 @@ function Slider({
 }) {
   return (
     <div className="flex items-center gap-2" title={title}>
-      <span className="text-primary/40 text-xs">{label}</span>
+      <span className="text-primary/55 text-xs">{label}</span>
       <input
         aria-label={label}
         type="range"

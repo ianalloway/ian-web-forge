@@ -106,7 +106,7 @@ export default function Type() {
         <div className="flex items-center gap-3">
           <Link
             to="/lab"
-            className="text-primary/50 hover:text-primary text-sm transition-colors"
+            className="text-primary/60 hover:text-primary text-sm transition-colors"
             onClick={(e) => e.stopPropagation()}
           >
             ← lab
@@ -137,7 +137,7 @@ export default function Type() {
         {status === "finished" ? (
           /* Results */
           <div className="flex flex-col items-center gap-6 text-center">
-            <div className="text-primary/40 text-xs tracking-widest uppercase">results</div>
+            <div className="text-primary/55 text-xs tracking-widest uppercase">results</div>
             <div className="grid grid-cols-3 gap-8">
               {[
                 { label: "wpm", value: wpm },
@@ -146,11 +146,11 @@ export default function Type() {
               ].map(({ label, value }) => (
                 <div key={label} className="flex flex-col items-center gap-1">
                   <div className="text-4xl font-bold text-primary">{value}</div>
-                  <div className="text-xs text-primary/40">{label}</div>
+                  <div className="text-xs text-primary/55">{label}</div>
                 </div>
               ))}
             </div>
-            <div className="text-xs text-primary/30 italic max-w-xs">
+            <div className="text-xs text-primary/55 italic max-w-xs">
               &ldquo;{passage.text}&rdquo;
               <span className="block mt-1 text-primary/20">— {passage.source}</span>
             </div>
@@ -173,7 +173,7 @@ export default function Type() {
           /* Typing area */
           <>
             <div className="max-w-2xl w-full">
-              <div className="text-xs text-primary/30 mb-4 text-center">
+              <div className="text-xs text-primary/55 mb-4 text-center">
                 {status === "idle" ? "start typing to begin" : "keep going..."}
               </div>
               <p className="text-xl leading-relaxed tracking-wide select-none" aria-hidden>
@@ -187,7 +187,7 @@ export default function Type() {
                         ? "text-primary"
                         : c.state === "wrong"
                         ? "text-red-500 bg-red-500/10"
-                        : "text-primary/30"
+                        : "text-primary/55"
                     }
                   >
                     {c.char}
@@ -197,9 +197,9 @@ export default function Type() {
             </div>
 
             <div className="text-xs text-primary/20 text-center">
-              <kbd className="border border-primary/20 px-1.5 py-0.5 rounded text-primary/30">Tab</kbd>
+              <kbd className="border border-primary/20 px-1.5 py-0.5 rounded text-primary/55">Tab</kbd>
               {" "}or{" "}
-              <kbd className="border border-primary/20 px-1.5 py-0.5 rounded text-primary/30">Esc</kbd>
+              <kbd className="border border-primary/20 px-1.5 py-0.5 rounded text-primary/55">Esc</kbd>
               {" "}to reset
             </div>
           </>

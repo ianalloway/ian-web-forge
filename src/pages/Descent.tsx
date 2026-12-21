@@ -174,13 +174,13 @@ export default function Descent() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">gradient descent arena</h1>
         </div>
-        <div className="text-xs text-primary/40 flex gap-4 tabular-nums">
+        <div className="text-xs text-primary/55 flex gap-4 tabular-nums">
           <span>{steps} steps</span>
           {OPT_KEYS.map((id) => (
             <span key={id} style={{ color: OPTIMIZERS[id].color }}>
@@ -200,7 +200,7 @@ export default function Descent() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 surface === s
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {SURFACES[s].label}
@@ -209,7 +209,7 @@ export default function Descent() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">learning rate</span>
+          <span className="text-primary/55 text-xs">learning rate</span>
           <input
             aria-label="learning rate"
             type="range"
@@ -244,7 +244,7 @@ export default function Descent() {
           className="block w-full h-full cursor-crosshair"
           onClick={onClick}
         />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none">
           click to drop all three optimizers · bright = low loss · on ripples, watch SGD stall in local dips while momentum coasts through
         </div>
       </div>

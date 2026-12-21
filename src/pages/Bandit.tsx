@@ -146,13 +146,13 @@ export default function Bandit() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">multi-armed bandit</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">{pulls.toLocaleString()} pulls / arm-set</div>
+        <div className="text-xs text-primary/55 tabular-nums">{pulls.toLocaleString()} pulls / arm-set</div>
       </div>
 
       {/* Controls */}
@@ -160,7 +160,7 @@ export default function Bandit() {
         <div className="flex gap-3 flex-wrap text-xs tabular-nums">
           {STRATEGY_KEYS.map((s) => (
             <span key={s} style={{ color: STRATEGIES[s].color }} title={STRATEGIES[s].note}>
-              ● {STRATEGIES[s].label} <span className="text-primary/40">regret {Math.round(stats[s])}</span>
+              ● {STRATEGIES[s].label} <span className="text-primary/55">regret {Math.round(stats[s])}</span>
             </span>
           ))}
         </div>
@@ -189,12 +189,12 @@ export default function Bandit() {
 
       {/* Arm true-rate strip */}
       <div className="border-b border-primary/10 px-4 py-2 flex items-center gap-2 flex-wrap">
-        <span className="text-xs text-primary/30 mr-1">true win rates</span>
+        <span className="text-xs text-primary/55 mr-1">true win rates</span>
         {rates.map((r, i) => (
           <span
             key={i}
             className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs border tabular-nums ${
-              i === best ? "border-primary text-primary" : "border-primary/20 text-primary/40"
+              i === best ? "border-primary text-primary" : "border-primary/20 text-primary/55"
             }`}
           >
             arm {i}: {(r * 100).toFixed(0)}%{i === best && " ★"}
@@ -207,7 +207,7 @@ export default function Bandit() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Watch greedy, ε-greedy, UCB1, and Thompson sampling race to find the best arm, with cumulative regret plotted live — the math behind A/B testing and ad allocation." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           lower regret = smarter exploration. greedy locks onto a wrong arm; Thompson and UCB
           keep the flattest curves — the core tradeoff behind A/B testing and ad allocation.
         </div>

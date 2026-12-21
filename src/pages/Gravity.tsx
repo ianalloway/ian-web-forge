@@ -211,13 +211,13 @@ export default function Gravity() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">gravity sandbox</h1>
         </div>
-        <div className="text-xs text-primary/40">
+        <div className="text-xs text-primary/55">
           bodies: {bodyCount}
         </div>
       </div>
@@ -232,7 +232,7 @@ export default function Gravity() {
               className={`px-3 py-1 text-xs border transition-colors ${
                 preset === p.id
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/30 text-primary/50 hover:border-primary/60 hover:text-primary/80"
+                  : "border-primary/30 text-primary/60 hover:border-primary/60 hover:text-primary/80"
               }`}
             >
               {p.label}
@@ -274,7 +274,7 @@ export default function Gravity() {
           onPointerUp={onPointerUp}
           onPointerLeave={onPointerLeave}
         />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none">
           drag to launch a body · bodies merge on collision
         </div>
       </div>

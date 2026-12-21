@@ -156,22 +156,22 @@ export default function Hull() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">convex hull</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {count} points · monotone chain{done && count >= 3 ? " · done" : ""}
         </div>
       </div>
 
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
-        <span className="text-primary/30 text-xs hidden md:inline">click to add a point</span>
+        <span className="text-primary/55 text-xs hidden md:inline">click to add a point</span>
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
             aria-label="speed"
             type="range"
@@ -215,7 +215,7 @@ export default function Hull() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Click to drop points and watch Andrew's monotone chain algorithm wrap them in a convex hull step by step — sorting, sweeping, and popping points that would dent the boundary inward." onClick={onClick} className="block w-full h-full cursor-crosshair" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           sort by x, then sweep: keep a point only while the last turn stays left. a red ring marks a
           point being popped off because it would dent the hull inward.
         </div>

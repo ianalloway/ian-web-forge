@@ -90,13 +90,13 @@ export default function Cube() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">pocket cube solver</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {thinking
             ? "searching…"
             : solved
@@ -111,7 +111,7 @@ export default function Cube() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex items-center gap-1">
-          <span className="text-primary/40 text-xs mr-1">turn</span>
+          <span className="text-primary/55 text-xs mr-1">turn</span>
           {MOVES.map((m) => (
             <button
               key={m}
@@ -125,7 +125,7 @@ export default function Cube() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
             aria-label="speed"
             type="range"
@@ -211,7 +211,7 @@ export default function Cube() {
                     className={`px-2 py-0.5 text-xs border tabular-nums transition-colors ${
                       done
                         ? "border-primary/60 bg-primary/15 text-primary"
-                        : "border-primary/15 text-primary/40"
+                        : "border-primary/15 text-primary/55"
                     }`}
                   >
                     {m}
@@ -221,12 +221,12 @@ export default function Cube() {
             </div>
           )}
           {solution && solution.length === 0 && (
-            <p className="text-center text-xs text-primary/50">already solved — nothing to do.</p>
+            <p className="text-center text-xs text-primary/60">already solved — nothing to do.</p>
           )}
         </div>
       </div>
 
-      <div className="px-4 pb-4 text-xs text-primary/40 max-w-2xl">
+      <div className="px-4 pb-4 text-xs text-primary/55 max-w-2xl">
         the search runs from the scramble and from the solved state at once, meeting in the middle —
         so the answer it finds is the shortest one that exists. a 2×2 never needs more than 11 turns,
         no matter how badly you mix it.

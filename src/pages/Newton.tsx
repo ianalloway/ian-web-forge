@@ -97,13 +97,13 @@ export default function Newton() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">newton fractal</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {POLYS[poly].label} · {zoomLabel >= 1 ? `${zoomLabel.toFixed(1)}×` : `${zoomLabel.toFixed(2)}×`}
         </div>
       </div>
@@ -118,7 +118,7 @@ export default function Newton() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 poly === p
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {POLYS[p].label}
@@ -144,7 +144,7 @@ export default function Newton() {
           onWheel={onWheel}
           onClick={onClick}
         />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-lg">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-lg">
           each pixel is colored by which root Newton's method lands on — scroll or click to zoom into the fractal boundary between basins
         </div>
       </div>

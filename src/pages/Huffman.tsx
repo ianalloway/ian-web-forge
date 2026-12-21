@@ -134,13 +134,13 @@ export default function Huffman() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">huffman coding</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {stats.encodedBits}b vs {stats.originalBits}b · {savings.toFixed(0)}% smaller ·{" "}
           {stats.avgBitsPerChar.toFixed(2)} bits/char
         </div>
@@ -163,7 +163,7 @@ export default function Huffman() {
       <div className="flex-1 flex min-h-0">
         <div className="w-52 border-r border-primary/10 overflow-y-auto shrink-0">
           <table className="w-full text-xs tabular-nums">
-            <thead className="text-primary/40 sticky top-0 bg-background">
+            <thead className="text-primary/55 sticky top-0 bg-background">
               <tr>
                 <th className="text-left px-3 py-1 font-normal">ch</th>
                 <th className="text-right px-1 py-1 font-normal">freq</th>
@@ -174,7 +174,7 @@ export default function Huffman() {
               {rows.map((r) => (
                 <tr key={r.ch} className="border-t border-primary/5">
                   <td className="px-3 py-0.5 text-primary/80">{label(r.ch)}</td>
-                  <td className="px-1 py-0.5 text-right text-primary/50">{r.freq}</td>
+                  <td className="px-1 py-0.5 text-right text-primary/60">{r.freq}</td>
                   <td className="px-3 py-0.5 text-right text-primary/90">{r.code}</td>
                 </tr>
               ))}
@@ -186,7 +186,7 @@ export default function Huffman() {
           <canvas ref={canvasRef}
           role="img"
           aria-label="Type text and watch Huffman coding build the optimal prefix-free binary code: merge the two rarest symbols, repeat." className="block w-full h-full" />
-          <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-md">
+          <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-md">
             merge the two rarest symbols, repeat: common letters end up near the root with short codes,
             rare ones sink deep. left edge = 0, right = 1, and no code is a prefix of another.
           </div>

@@ -308,32 +308,32 @@ export default function Vig() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-3 flex-wrap">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
-          <Link to="/kelly" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/kelly" className="text-primary/60 hover:text-primary text-sm transition-colors">
             kelly
           </Link>
           <span className="text-primary/20">|</span>
-          <Link to="/clv" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/clv" className="text-primary/60 hover:text-primary text-sm transition-colors">
             clv
           </Link>
           <span className="text-primary/20">|</span>
-          <Link to="/kellysim" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/kellysim" className="text-primary/60 hover:text-primary text-sm transition-colors">
             kellysim
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">no-vig playground</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           fair odds · overround · quarter kelly
         </div>
       </div>
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex items-center gap-1.5">
-          <span className="text-primary/40 text-xs">format</span>
+          <span className="text-primary/55 text-xs">format</span>
           {FORMATS.map((f) => (
             <button
               key={f.id}
@@ -342,7 +342,7 @@ export default function Vig() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 format === f.id
                   ? "border-primary text-primary"
-                  : "border-primary/20 text-primary/50 hover:border-primary/50 hover:text-primary/80"
+                  : "border-primary/20 text-primary/60 hover:border-primary/50 hover:text-primary/80"
               }`}
             >
               {f.label}
@@ -351,7 +351,7 @@ export default function Vig() {
         </div>
 
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-primary/40 text-xs">method</span>
+          <span className="text-primary/55 text-xs">method</span>
           {METHODS.map((m) => (
             <button
               key={m.id}
@@ -361,7 +361,7 @@ export default function Vig() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 method === m.id
                   ? "border-primary text-primary"
-                  : "border-primary/20 text-primary/50 hover:border-primary/50 hover:text-primary/80"
+                  : "border-primary/20 text-primary/60 hover:border-primary/50 hover:text-primary/80"
               }`}
             >
               {m.label}
@@ -375,7 +375,7 @@ export default function Vig() {
               key={p.label}
               type="button"
               onClick={() => applyPreset(p)}
-              className="px-2 py-0.5 text-xs border border-primary/20 text-primary/50 hover:border-primary/50 hover:text-primary/80 transition-colors"
+              className="px-2 py-0.5 text-xs border border-primary/20 text-primary/60 hover:border-primary/50 hover:text-primary/80 transition-colors"
             >
               {p.label}
             </button>
@@ -386,27 +386,27 @@ export default function Vig() {
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap gap-x-6 gap-y-1 text-xs tabular-nums">
         {result ? (
           <>
-            <span className="text-primary/40">
+            <span className="text-primary/55">
               overround{" "}
               <span className="text-primary/90">{result.overroundPct.toFixed(2)}%</span>
             </span>
-            <span className="text-primary/40">
+            <span className="text-primary/55">
               hold{" "}
               <span className="text-primary/90">{result.holdPct.toFixed(2)}%</span>
             </span>
-            <span className="text-primary/40">
+            <span className="text-primary/55">
               Σ implied{" "}
               <span className="text-primary/90">
                 {(result.overround + 1).toFixed(4)}
               </span>
             </span>
-            <span className="text-primary/40">
+            <span className="text-primary/55">
               method{" "}
               <span className="text-primary/90">{result.method}</span>
             </span>
           </>
         ) : (
-          <span className="text-primary/40">waiting for a valid two-or-more-way market…</span>
+          <span className="text-primary/55">waiting for a valid two-or-more-way market…</span>
         )}
       </div>
 
@@ -439,7 +439,7 @@ export default function Vig() {
                     <button
                       type="button"
                       onClick={() => setSelected(idx)}
-                      className="text-[10px] uppercase tracking-wider text-primary/40 hover:text-primary"
+                      className="text-[10px] uppercase tracking-wider text-primary/55 hover:text-primary"
                       title="Select for edge / Kelly"
                     >
                       {active ? "● bet" : "○ bet"}
@@ -463,7 +463,7 @@ export default function Vig() {
                       <button
                         type="button"
                         onClick={() => removeOutcome(idx)}
-                        className="ml-auto text-primary/30 hover:text-red-400 transition-colors"
+                        className="ml-auto text-primary/55 hover:text-red-400 transition-colors"
                         aria-label={`Remove ${o.label}`}
                       >
                         ×
@@ -471,7 +471,7 @@ export default function Vig() {
                     )}
                   </div>
                   {fair && (
-                    <div className="text-[11px] text-primary/45 tabular-nums flex flex-wrap gap-x-3 gap-y-1">
+                    <div className="text-[11px] text-primary/55 tabular-nums flex flex-wrap gap-x-3 gap-y-1">
                       <span>
                         implied <span className="text-primary/80">{pct(fair.implied)}</span>
                       </span>
@@ -496,13 +496,13 @@ export default function Vig() {
           <div className="border border-primary/15 px-3 py-3 space-y-3">
             <div className="text-xs text-primary/70">
               my probability ·{" "}
-              <span className="text-primary/40">
+              <span className="text-primary/55">
                 edge vs fair on {result?.outcomes[Math.min(selected, (result?.outcomes.length ?? 1) - 1)]?.label ?? "selected"}
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <label className="flex items-center gap-2">
-                <span className="text-primary/40 text-xs">my %</span>
+                <span className="text-primary/55 text-xs">my %</span>
                 <input
                   type="text"
                   inputMode="decimal"
@@ -513,7 +513,7 @@ export default function Vig() {
                 />
               </label>
               <label className="flex items-center gap-2">
-                <span className="text-primary/40 text-xs">bankroll</span>
+                <span className="text-primary/55 text-xs">bankroll</span>
                 <input
                   type="text"
                   inputMode="decimal"
@@ -548,13 +548,13 @@ export default function Vig() {
                 />
               </div>
             ) : (
-              <div className="text-xs text-primary/40">
+              <div className="text-xs text-primary/55">
                 enter a win probability in (0, 100) to size the selected side
               </div>
             )}
           </div>
 
-          <p className="text-[11px] text-primary/35 leading-relaxed">
+          <p className="text-[11px] text-primary/55 leading-relaxed">
             hold = 1 − 1/Σπ (bookmaker&apos;s take if the market is efficient). fair odds strip
             that juice via the selected method; multiplicative is the common default.
             quarter-Kelly uses your probability at the <em>offered</em> price — never the fair
@@ -571,7 +571,7 @@ export default function Vig() {
               className="block w-full h-full"
             />
           </div>
-          <div className="border-t border-primary/15 px-4 py-2 text-[11px] text-primary/40 flex flex-wrap gap-x-4 gap-y-1">
+          <div className="border-t border-primary/15 px-4 py-2 text-[11px] text-primary/55 flex flex-wrap gap-x-4 gap-y-1">
             <span>click ○ bet to pick the side for edge / Kelly</span>
             <span>
               related:{" "}
@@ -611,7 +611,7 @@ function Stat({
     accent === "good" ? "text-green-400" : accent === "bad" ? "text-red-400" : "text-primary/90";
   return (
     <div className="rounded border border-primary/20 bg-background/60 px-2 py-1.5">
-      <div className="text-[10px] uppercase tracking-wider text-primary/40">{label}</div>
+      <div className="text-[10px] uppercase tracking-wider text-primary/55">{label}</div>
       <div className={`text-sm font-bold ${color}`}>{value}</div>
     </div>
   );

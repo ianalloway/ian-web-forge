@@ -127,13 +127,13 @@ export default function Spectrum() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">spectrogram</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {status === "running" && peak > 0 && `peak ~${Math.round(peak)} Hz`}
         </div>
       </div>
@@ -155,7 +155,7 @@ export default function Spectrum() {
             ⏹ stop
           </button>
         )}
-        <span className="text-xs text-primary/30">
+        <span className="text-xs text-primary/55">
           {status === "idle" && "grant mic access — whistle or hum to see the harmonics"}
           {status === "running" && "spectrogram scrolls left · bars show the live spectrum"}
           {status === "error" && <span className="text-red-400">{error}</span>}
@@ -172,7 +172,7 @@ export default function Spectrum() {
             <span className="text-primary/20 text-sm">microphone idle</span>
           </div>
         )}
-        <div className="absolute bottom-1 left-4 text-xs text-primary/30 pointer-events-none">
+        <div className="absolute bottom-1 left-4 text-xs text-primary/55 pointer-events-none">
           audio never leaves your device — the FFT runs entirely in the browser
         </div>
       </div>

@@ -137,13 +137,13 @@ export default function Galton() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">galton board</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {dropped.toLocaleString()} balls landed
         </div>
       </div>
@@ -151,7 +151,7 @@ export default function Galton() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-1">
-          <span className="text-primary/40 text-xs mr-1">rows</span>
+          <span className="text-primary/55 text-xs mr-1">rows</span>
           {ROW_OPTIONS.map((r) => (
             <button
               key={r}
@@ -159,7 +159,7 @@ export default function Galton() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 rows === r
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {r}
@@ -168,7 +168,7 @@ export default function Galton() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">bias p(right)</span>
+          <span className="text-primary/55 text-xs">bias p(right)</span>
           <input
             aria-label="bias p(right)"
             type="range"
@@ -210,7 +210,7 @@ export default function Galton() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Watch balls cascade through pegs into bins, piling up into the binomial distribution — with a bias slider to skew it and a live theoretical overlay." className="block w-full h-full" />
-        <div className="absolute bottom-1 left-4 text-xs text-primary/30 pointer-events-none">
+        <div className="absolute bottom-1 left-4 text-xs text-primary/55 pointer-events-none">
           each peg deflects right with probability p — bins fill toward the binomial (yellow)
         </div>
       </div>

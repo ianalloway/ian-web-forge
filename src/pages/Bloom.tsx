@@ -72,13 +72,13 @@ export default function Bloom() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">bloom filter</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {added.length} items · {bf.bitsSet}/{M} bits · predicted FPR{" "}
           {(bf.theoreticalFpr() * 100).toFixed(2)}%
         </div>
@@ -113,7 +113,7 @@ export default function Bloom() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">k</span>
+          <span className="text-primary/55 text-xs">k</span>
           <input
             aria-label="k"
             type="range"
@@ -160,7 +160,7 @@ export default function Bloom() {
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
         {/* Bit array */}
         <section>
-          <h2 className="text-primary/50 text-xs uppercase tracking-wide mb-2">
+          <h2 className="text-primary/60 text-xs uppercase tracking-wide mb-2">
             the bit array — that is the entire data structure
           </h2>
           <div
@@ -194,7 +194,7 @@ export default function Bloom() {
         {/* Probe result */}
         {probe && (
           <section>
-            <h2 className="text-primary/50 text-xs uppercase tracking-wide mb-1">
+            <h2 className="text-primary/60 text-xs uppercase tracking-wide mb-1">
               checking “{probe.term}”
             </h2>
             <p className="text-sm mb-1">
@@ -208,7 +208,7 @@ export default function Bloom() {
                 </span>
               )}
             </p>
-            <p className="text-xs text-primary/50 tabular-nums">
+            <p className="text-xs text-primary/60 tabular-nums">
               bits {probe.hits.map((h) => h.index).join(", ")} —{" "}
               {probe.hits.filter((h) => h.set).length}/{probe.hits.length} were already set
               {probe.verdict === "definitely-not" && " · one clear bit is proof of absence"}
@@ -219,14 +219,14 @@ export default function Bloom() {
         {/* Audit */}
         {audit && (
           <section>
-            <h2 className="text-primary/50 text-xs uppercase tracking-wide mb-1">measured</h2>
+            <h2 className="text-primary/60 text-xs uppercase tracking-wide mb-1">measured</h2>
             <p className="text-xs text-primary/70 tabular-nums">
               {audit.falsePositives} false positives out of {audit.tested.toLocaleString()} words
               never added ={" "}
               <span className="text-primary">
                 {((audit.falsePositives / audit.tested) * 100).toFixed(2)}%
               </span>
-              <span className="text-primary/40">
+              <span className="text-primary/55">
                 {" "}
                 · formula predicts {(bf.theoreticalFpr() * 100).toFixed(2)}%
               </span>
@@ -236,7 +236,7 @@ export default function Bloom() {
 
         {/* Members */}
         <section>
-          <h2 className="text-primary/50 text-xs uppercase tracking-wide mb-2">
+          <h2 className="text-primary/60 text-xs uppercase tracking-wide mb-2">
             actually added ({added.length})
           </h2>
           <div className="flex flex-wrap gap-1.5">
@@ -250,13 +250,13 @@ export default function Bloom() {
               </button>
             ))}
             {added.length === 0 && (
-              <span className="text-xs text-primary/35">nothing yet — add a word above.</span>
+              <span className="text-xs text-primary/55">nothing yet — add a word above.</span>
             )}
           </div>
         </section>
       </div>
 
-      <div className="px-4 pb-4 text-xs text-primary/40 max-w-2xl">
+      <div className="px-4 pb-4 text-xs text-primary/55 max-w-2xl">
         adding a word sets k bits; checking one reads the same k. a single clear bit proves the word
         was never added, so there are never false negatives — but enough other words can set all k
         by accident, and then the filter lies in the one direction it is allowed to.

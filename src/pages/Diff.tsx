@@ -224,13 +224,13 @@ export default function Diff() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">myers diff</h1>
         </div>
-        <div className="text-xs text-primary/50 tabular-nums flex gap-3 flex-wrap">
+        <div className="text-xs text-primary/60 tabular-nums flex gap-3 flex-wrap">
           <span>d = {hud.depth}</span>
           <span className="text-primary">+{hud.inserted}</span>
           <span className="text-red-400">−{hud.deleted}</span>
@@ -238,14 +238,14 @@ export default function Diff() {
           <span className={hud.edits === hud.minimum ? "text-primary" : "text-red-400"}>
             {hud.edits} edits {hud.edits === hud.minimum ? "(minimal)" : "(NOT minimal)"}
           </span>
-          <span className={hud.verified ? "text-primary/40" : "text-red-400"}>
+          <span className={hud.verified ? "text-primary/55" : "text-red-400"}>
             {hud.verified ? "◆ replays exactly" : "✕ replay mismatch"}
           </span>
         </div>
       </div>
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-2">
-        <span className="text-primary/30 text-xs mr-1">change</span>
+        <span className="text-primary/55 text-xs mr-1">change</span>
         {SAMPLES.map((s) => (
           <button
             key={s.id}
@@ -263,7 +263,7 @@ export default function Diff() {
             {s.label}
           </button>
         ))}
-        <span className="text-primary/30 text-xs hidden lg:inline ml-1">{sample.note}</span>
+        <span className="text-primary/55 text-xs hidden lg:inline ml-1">{sample.note}</span>
       </div>
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -322,7 +322,7 @@ export default function Diff() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="A diff is a shortest path." className="block w-full h-full" />
-        <div className="absolute bottom-1 left-4 right-4 text-xs text-primary/40 pointer-events-none">
+        <div className="absolute bottom-1 left-4 right-4 text-xs text-primary/55 pointer-events-none">
           cyan dots are everything reachable in d edits · green diagonals are lines both files share
           and cost nothing · the first wavefront to touch the far corner gives the fewest-edit diff,
           drawn in amber
@@ -353,7 +353,7 @@ function Slider({
 }) {
   return (
     <div className="flex items-center gap-2" title={title}>
-      <span className="text-primary/40 text-xs">{label}</span>
+      <span className="text-primary/55 text-xs">{label}</span>
       <input
         aria-label={label}
         type="range"

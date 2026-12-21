@@ -61,13 +61,13 @@ export default function Morse() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">morse code</h1>
         </div>
-        <div className="text-xs text-primary/40">
+        <div className="text-xs text-primary/55">
           {isMorseInput ? "morse → text" : "text → morse"} · auto-detected
         </div>
       </div>
@@ -75,7 +75,7 @@ export default function Morse() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
             aria-label="speed"
             type="range"
@@ -90,7 +90,7 @@ export default function Morse() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">tone</span>
+          <span className="text-primary/55 text-xs">tone</span>
           <input
             aria-label="tone"
             type="range"
@@ -125,7 +125,7 @@ export default function Morse() {
       {/* Panels */}
       <div className="flex-1 flex flex-col lg:flex-row gap-px bg-primary/10" style={{ minHeight: 0 }}>
         <div className="flex-1 flex flex-col bg-background p-4 gap-2">
-          <span className="text-xs text-primary/40">
+          <span className="text-xs text-primary/55">
             {isMorseInput ? "morse in" : "text in"}
           </span>
           <textarea
@@ -140,7 +140,7 @@ export default function Morse() {
         </div>
 
         <div className="flex-1 flex flex-col bg-background p-4 gap-2">
-          <span className="text-xs text-primary/40">
+          <span className="text-xs text-primary/55">
             {isMorseInput ? "text out" : "morse out"}
           </span>
           <div className="flex-1 min-h-40 border border-primary/10 bg-primary/[0.02] p-3 text-lg leading-loose tracking-wider whitespace-pre-wrap break-words overflow-auto select-all">
@@ -150,7 +150,7 @@ export default function Morse() {
       </div>
 
       {/* Footer */}
-      <div className="border-t border-primary/10 px-4 py-2 text-xs text-primary/30 text-center">
+      <div className="border-t border-primary/10 px-4 py-2 text-xs text-primary/55 text-center">
         dit = 1 unit · dah = 3 · letter gap 3 · word gap 7 — timing follows the PARIS standard (dit = 1.2s ÷ wpm)
       </div>
     </div>

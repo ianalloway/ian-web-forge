@@ -163,13 +163,13 @@ export default function Chaos() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">chaos game</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {plotted >= 1e6 ? `${(plotted / 1e6).toFixed(1)}M` : `${(plotted / 1e3) | 0}k`} points
         </div>
       </div>
@@ -177,7 +177,7 @@ export default function Chaos() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-primary/40 text-xs mr-1">attractor</span>
+          <span className="text-primary/55 text-xs mr-1">attractor</span>
           {PRESETS.map((p, i) => (
             <button
               key={p.name}
@@ -185,7 +185,7 @@ export default function Chaos() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 preset === i
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/50 hover:border-primary/50"
+                  : "border-primary/20 text-primary/60 hover:border-primary/50"
               }`}
             >
               {p.name}
@@ -195,7 +195,7 @@ export default function Chaos() {
 
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <span className="text-primary/40 text-xs">speed</span>
+            <span className="text-primary/55 text-xs">speed</span>
             <input
               aria-label="speed"
               type="range"
@@ -240,7 +240,7 @@ export default function Chaos() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Watch a single point hop under randomly chosen affine maps and converge to exact fractals — the Sierpiński triangle, Barnsley fern, Heighway dragon, Lévy C curve, and a fractal spiral." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           {PRESETS[preset].blurb}. a single point hops under randomly chosen maps — yet the cloud
           of where it lands is an exact fractal, brighter where the point visits most.
         </div>

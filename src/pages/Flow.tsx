@@ -105,13 +105,13 @@ export default function Flow() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">flow field</h1>
         </div>
-        <div className="text-xs text-primary/40">{count} particles · perlin noise</div>
+        <div className="text-xs text-primary/55">{count} particles · perlin noise</div>
       </div>
 
       {/* Controls */}
@@ -124,7 +124,7 @@ export default function Flow() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 palette === k
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {PALETTES[k].label}
@@ -140,7 +140,7 @@ export default function Flow() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 count === n
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {n}
@@ -149,7 +149,7 @@ export default function Flow() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">zoom</span>
+          <span className="text-primary/55 text-xs">zoom</span>
           <input
             aria-label="zoom"
             type="range"
@@ -167,7 +167,7 @@ export default function Flow() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
             aria-label="speed"
             type="range"
@@ -211,7 +211,7 @@ export default function Flow() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Thousands of particles trace an evolving Perlin-noise vector field into silky generative streams." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none">
           particles trace an evolving perlin vector field
         </div>
       </div>

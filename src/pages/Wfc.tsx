@@ -152,13 +152,13 @@ export default function Wfc() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">wave function collapse</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {status} · {pct}% · 12 tiles
         </div>
       </div>
@@ -166,7 +166,7 @@ export default function Wfc() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
             aria-label="speed"
             type="range"
@@ -192,7 +192,7 @@ export default function Wfc() {
           className={`px-2 py-0.5 text-xs border transition-colors ${
             loop
               ? "border-primary bg-primary/10 text-primary"
-              : "border-primary/20 text-primary/40 hover:border-primary/50"
+              : "border-primary/20 text-primary/55 hover:border-primary/50"
           }`}
         >
           auto-loop {loop ? "on" : "off"}
@@ -222,7 +222,7 @@ export default function Wfc() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Watch Wave Function Collapse solve a tiled circuit board from local adjacency rules alone: the lowest-entropy cell collapses, constraints propagate, and a coherent matrix-green pattern emerges from…" className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           each cell starts as every tile at once. the lowest-entropy cell collapses to one tile,
           then that choice propagates along matching edges — order assembled from local rules alone.
         </div>

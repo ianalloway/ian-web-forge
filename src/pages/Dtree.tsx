@@ -181,13 +181,13 @@ export default function Dtree() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">decision tree (CART)</h1>
         </div>
-        <div className="text-xs text-primary/40 flex gap-4 tabular-nums">
+        <div className="text-xs text-primary/55 flex gap-4 tabular-nums">
           <span>{stats.pts} pts</span>
           <span>depth {stats.depth}</span>
           <span>{stats.leaves} leaves</span>
@@ -197,7 +197,7 @@ export default function Dtree() {
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2" title="maximum tree depth (overfits as it grows)">
-          <span className="text-primary/40 text-xs">max depth</span>
+          <span className="text-primary/55 text-xs">max depth</span>
           <input
             aria-label="max depth"
             type="range"
@@ -218,7 +218,7 @@ export default function Dtree() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 id === dataset
                   ? "border-primary/60 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {DATASETS[id].label}
@@ -227,7 +227,7 @@ export default function Dtree() {
         </div>
 
         <div className="flex items-center gap-1" title="class painted when you click the canvas">
-          <span className="text-primary/40 text-xs mr-1">paint</span>
+          <span className="text-primary/55 text-xs mr-1">paint</span>
           {[0, 1].map((c) => (
             <button
               key={c}
@@ -278,7 +278,7 @@ export default function Dtree() {
           className="block w-full h-full cursor-crosshair"
           onClick={onClick}
         />
-        <div className="absolute bottom-3 right-4 text-xs text-primary/30 pointer-events-none max-w-md text-right">
+        <div className="absolute bottom-3 right-4 text-xs text-primary/55 pointer-events-none max-w-md text-right">
           axis-aligned splits → a staircase boundary · crank depth to watch it overfit · click to add points of the painted class
         </div>
       </div>

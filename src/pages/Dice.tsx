@@ -142,13 +142,13 @@ export default function Dice() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">dice & the bell curve</h1>
         </div>
-        <div className="text-xs text-primary/40 flex gap-4 tabular-nums">
+        <div className="text-xs text-primary/55 flex gap-4 tabular-nums">
           <span>{totalRolls.toLocaleString()} rolls</span>
           {totalRolls > 0 && (
             <span>
@@ -161,7 +161,7 @@ export default function Dice() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-1">
-          <span className="text-primary/40 text-xs mr-1">dice</span>
+          <span className="text-primary/55 text-xs mr-1">dice</span>
           {DICE_OPTIONS.map((n) => (
             <button
               key={n}
@@ -169,7 +169,7 @@ export default function Dice() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 diceCount === n
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {n}
@@ -178,7 +178,7 @@ export default function Dice() {
         </div>
 
         <div className="flex items-center gap-1">
-          <span className="text-primary/40 text-xs mr-1">d</span>
+          <span className="text-primary/55 text-xs mr-1">d</span>
           {SIDES_OPTIONS.map((n) => (
             <button
               key={n}
@@ -186,7 +186,7 @@ export default function Dice() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 sides === n
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               d{n}
@@ -229,7 +229,7 @@ export default function Dice() {
       {/* Last roll */}
       {lastRoll.length > 0 && (
         <div className="border-b border-primary/10 px-4 py-2 flex items-center gap-2 flex-wrap">
-          <span className="text-xs text-primary/30">last roll</span>
+          <span className="text-xs text-primary/55">last roll</span>
           {lastRoll.map((f, i) => (
             <span
               key={i}
@@ -238,7 +238,7 @@ export default function Dice() {
               {f}
             </span>
           ))}
-          <span className="text-xs text-primary/50 ml-1">
+          <span className="text-xs text-primary/60 ml-1">
             = {lastRoll.reduce((a, b) => a + b, 0)}
           </span>
         </div>
@@ -249,7 +249,7 @@ export default function Dice() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Roll handfuls of dice and watch the sum histogram converge to the normal curve — the central limit theorem live, with theoretical overlay and running mean." className="block w-full h-full" />
-        <div className="absolute bottom-1 left-4 text-xs text-primary/30 pointer-events-none">
+        <div className="absolute bottom-1 left-4 text-xs text-primary/55 pointer-events-none">
           σ = {sd.toFixed(2)} · yellow curve: normal approximation — more dice per roll → closer fit
         </div>
       </div>

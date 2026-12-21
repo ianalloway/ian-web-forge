@@ -145,14 +145,14 @@ export default function Snake() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">snake</h1>
         </div>
         <div className="text-xs text-primary/60">
-          score {score} <span className="text-primary/30 ml-2">best {hiScore}</span>
+          score {score} <span className="text-primary/55 ml-2">best {hiScore}</span>
         </div>
       </div>
 
@@ -172,7 +172,7 @@ export default function Snake() {
               {phase === "over" && (
                 <>
                   <div className="text-2xl text-primary">game over</div>
-                  <div className="text-sm text-primary/50">
+                  <div className="text-sm text-primary/60">
                     score {score}{score >= hiScore && score > 0 ? " — new best!" : ""}
                   </div>
                 </>
@@ -186,7 +186,7 @@ export default function Snake() {
               >
                 {phase === "over" ? "↺ play again" : "▶ start"}
               </button>
-              <div className="text-xs text-primary/30">
+              <div className="text-xs text-primary/55">
                 arrows / WASD to steer · space to start
               </div>
             </div>

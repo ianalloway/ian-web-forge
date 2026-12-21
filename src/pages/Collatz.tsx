@@ -91,13 +91,13 @@ export default function Collatz() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">collatz coral</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {drawn.toLocaleString()} / {count.toLocaleString()} trajectories
         </div>
       </div>
@@ -105,7 +105,7 @@ export default function Collatz() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">bend</span>
+          <span className="text-primary/55 text-xs">bend</span>
           <input
             aria-label="bend"
             type="range"
@@ -125,7 +125,7 @@ export default function Collatz() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">numbers</span>
+          <span className="text-primary/55 text-xs">numbers</span>
           <input
             aria-label="numbers"
             type="range"
@@ -157,7 +157,7 @@ export default function Collatz() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Draw thousands of Collatz (3n+1) trajectories from a shared root, bending one way at each even step and the other at each odd." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           every number's 3n+1 descent to 1, drawn from a shared root and bent one way at each even
           step, the other at each odd. the paths merge on their common tails — order growing like coral
           from a conjecture no one has proved.

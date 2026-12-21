@@ -90,13 +90,13 @@ export default function Turing() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">turing machine</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           state <span className="text-primary/80">{view.state}</span> · {view.steps} steps
           {view.halted ? " · halted" : view.stuck ? " · stuck (no rule)" : ""}
         </div>
@@ -105,7 +105,7 @@ export default function Turing() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-primary/40 text-xs mr-1">program</span>
+          <span className="text-primary/55 text-xs mr-1">program</span>
           {PROGRAMS.map((p, i) => (
             <button
               key={p.name}
@@ -117,7 +117,7 @@ export default function Turing() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 programIdx === i
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/50 hover:border-primary/50"
+                  : "border-primary/20 text-primary/60 hover:border-primary/50"
               }`}
             >
               {p.name}
@@ -126,7 +126,7 @@ export default function Turing() {
         </div>
 
         <label className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">tape</span>
+          <span className="text-primary/55 text-xs">tape</span>
           <input
             aria-label="tape"
             value={input}
@@ -140,7 +140,7 @@ export default function Turing() {
         </label>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
             aria-label="speed"
             type="range"
@@ -221,7 +221,7 @@ export default function Turing() {
         </div>
 
         {/* Last transition */}
-        <div className="text-xs text-primary/50 h-4 tabular-nums">
+        <div className="text-xs text-primary/60 h-4 tabular-nums">
           {view.lastRule
             ? `${view.lastRule.state} reads ${view.lastRule.read} → write ${view.lastRule.write}, move ${view.lastRule.move}, go to ${view.lastRule.next}`
             : done
@@ -240,7 +240,7 @@ export default function Turing() {
 
       {/* Rules */}
       <div className="border-t border-primary/10 px-4 py-3 max-h-[34vh] overflow-y-auto">
-        <p className="text-xs text-primary/40 mb-2">{program.blurb}</p>
+        <p className="text-xs text-primary/55 mb-2">{program.blurb}</p>
         <div className="flex flex-wrap gap-1.5">
           {program.rules.map((r, i) => {
             const active =
@@ -251,7 +251,7 @@ export default function Turing() {
                 className={`px-2 py-0.5 text-[11px] border tabular-nums transition-colors ${
                   active
                     ? "border-primary bg-primary/15 text-primary"
-                    : "border-primary/10 text-primary/45"
+                    : "border-primary/10 text-primary/55"
                 }`}
               >
                 {r.state},{r.read} → {r.write},{r.move},{r.next}

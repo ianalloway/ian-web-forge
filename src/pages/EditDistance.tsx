@@ -38,13 +38,13 @@ export default function EditDistance() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">edit distance</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           distance <span className="text-primary">{table.distance}</span> ·{" "}
           {table.rows * table.cols} cells
         </div>
@@ -53,7 +53,7 @@ export default function EditDistance() {
       {/* Inputs */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <label className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">from</span>
+          <span className="text-primary/55 text-xs">from</span>
           <input
             aria-label="from"
             value={a}
@@ -63,7 +63,7 @@ export default function EditDistance() {
           />
         </label>
         <label className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">to</span>
+          <span className="text-primary/55 text-xs">to</span>
           <input
             aria-label="to"
             value={b}
@@ -83,7 +83,7 @@ export default function EditDistance() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 a === x && b === y
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/50 hover:border-primary/50"
+                  : "border-primary/20 text-primary/60 hover:border-primary/50"
               }`}
             >
               {x}→{y}
@@ -97,7 +97,7 @@ export default function EditDistance() {
         <div className="space-y-6">
           {/* Edit script */}
           <section>
-            <h2 className="text-primary/50 text-xs uppercase tracking-wide mb-2">the edit script</h2>
+            <h2 className="text-primary/60 text-xs uppercase tracking-wide mb-2">the edit script</h2>
             <div className="flex flex-wrap gap-1">
               {steps.map((s, i) => (
                 <span
@@ -116,7 +116,7 @@ export default function EditDistance() {
                 </span>
               ))}
               {steps.length === 0 && (
-                <span className="text-xs text-primary/40">identical — nothing to do.</span>
+                <span className="text-xs text-primary/55">identical — nothing to do.</span>
               )}
             </div>
             <div className="flex flex-wrap gap-3 mt-2 text-[11px]">
@@ -130,7 +130,7 @@ export default function EditDistance() {
 
           {/* DP table */}
           <section>
-            <h2 className="text-primary/50 text-xs uppercase tracking-wide mb-2">
+            <h2 className="text-primary/60 text-xs uppercase tracking-wide mb-2">
               the table (each cell = cheapest way to reach that prefix pair)
             </h2>
             <div className="overflow-auto">
@@ -138,7 +138,7 @@ export default function EditDistance() {
                 <thead>
                   <tr>
                     <th className="w-7" />
-                    <th className="w-7 text-primary/30 font-normal">ε</th>
+                    <th className="w-7 text-primary/55 font-normal">ε</th>
                     {[...bv].map((c, j) => (
                       <th key={j} className="w-7 text-primary/70 font-normal">
                         {c}
@@ -150,7 +150,7 @@ export default function EditDistance() {
                   {Array.from({ length: table.rows }, (_, i) => (
                     <tr key={i}>
                       <th className="text-primary/70 font-normal pr-1">
-                        {i === 0 ? <span className="text-primary/30">ε</span> : av[i - 1]}
+                        {i === 0 ? <span className="text-primary/55">ε</span> : av[i - 1]}
                       </th>
                       {Array.from({ length: table.cols }, (_, j) => {
                         const onPath = pathSet.has(`${i},${j}`);
@@ -185,7 +185,7 @@ export default function EditDistance() {
         </div>
       </div>
 
-      <div className="px-4 pb-4 text-xs text-primary/40 max-w-2xl">
+      <div className="px-4 pb-4 text-xs text-primary/55 max-w-2xl">
         every cell asks the same question: is it cheaper to substitute, insert, or delete? each
         answer only needs the three neighbours already computed, so filling the grid once solves a
         problem that would take exponential time to search naively. the highlighted path is the

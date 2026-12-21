@@ -41,14 +41,14 @@ export default function Ascii() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">ascii art generator</h1>
         </div>
         {output && (
-          <div className="text-xs text-primary/40">
+          <div className="text-xs text-primary/55">
             {lineCount} rows · {charCount} chars
           </div>
         )}
@@ -56,7 +56,7 @@ export default function Ascii() {
 
       {/* Input */}
       <div className="border-b border-primary/10 px-4 py-3 flex items-center gap-2">
-        <span className="text-primary/40 text-sm select-none">›</span>
+        <span className="text-primary/55 text-sm select-none">›</span>
         <input
           aria-label="text to render as ASCII art"
           ref={inputRef}
@@ -76,7 +76,7 @@ export default function Ascii() {
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         {/* Char set */}
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">charset</span>
+          <span className="text-primary/55 text-xs">charset</span>
           <div className="flex gap-1">
             {CHAR_SET_KEYS.map((cs) => (
               <button
@@ -85,7 +85,7 @@ export default function Ascii() {
                 className={`px-2 py-0.5 text-xs border transition-colors ${
                   charSet === cs
                     ? "border-primary bg-primary/10 text-primary"
-                    : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                    : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
                 }`}
               >
                 {CHAR_SETS[cs].label}
@@ -96,7 +96,7 @@ export default function Ascii() {
 
         {/* Cols */}
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">cols</span>
+          <span className="text-primary/55 text-xs">cols</span>
           <input
             aria-label="cols"
             type="range"
@@ -112,7 +112,7 @@ export default function Ascii() {
 
         {/* Font size */}
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">size</span>
+          <span className="text-primary/55 text-xs">size</span>
           <input
             aria-label="size"
             type="range"
@@ -132,7 +132,7 @@ export default function Ascii() {
           className={`px-2 py-0.5 text-xs border transition-colors ${
             inverted
               ? "border-primary bg-primary/10 text-primary"
-              : "border-primary/20 text-primary/40 hover:border-primary/50"
+              : "border-primary/20 text-primary/55 hover:border-primary/50"
           }`}
         >
           invert

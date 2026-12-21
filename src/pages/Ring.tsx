@@ -250,13 +250,13 @@ export default function Ring() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">consistent hashing</h1>
         </div>
-        <div className="text-xs text-primary/50 tabular-nums flex gap-3 flex-wrap">
+        <div className="text-xs text-primary/60 tabular-nums flex gap-3 flex-wrap">
           <span>{nodeCount} servers</span>
           <span>{keyCount.toLocaleString()} keys</span>
           <span>spread {hud.spread}</span>
@@ -266,7 +266,7 @@ export default function Ring() {
           {lastChange && (
             <span>
               <span className="text-primary">{(lastChange.consistent * 100).toFixed(0)}%</span>
-              <span className="text-primary/40"> moved vs </span>
+              <span className="text-primary/55"> moved vs </span>
               <span className="text-red-400">{(lastChange.naive * 100).toFixed(0)}%</span>
             </span>
           )}
@@ -325,7 +325,7 @@ export default function Ring() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="`hash(key) % n` works until n changes: add a fifth server and four fifths of the cache is suddenly in the wrong place." className="block w-full h-full" />
-        <div className="absolute bottom-1 left-4 right-4 text-xs text-primary/40 pointer-events-none">
+        <div className="absolute bottom-1 left-4 right-4 text-xs text-primary/55 pointer-events-none">
           each key belongs to the first server clockwise from it · add a server and only the keys
           that turn white move — one arc per virtual node, so at 120 replicas that is 120 slivers
           spread around the ring rather than one block · drop replicas to 1 to see the single arc,
@@ -357,7 +357,7 @@ function Slider({
 }) {
   return (
     <div className="flex items-center gap-2" title={title}>
-      <span className="text-primary/40 text-xs">{label}</span>
+      <span className="text-primary/55 text-xs">{label}</span>
       <input
         aria-label={label}
         type="range"

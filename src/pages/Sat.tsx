@@ -258,13 +258,13 @@ export default function Sat() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">dpll sat solver</h1>
         </div>
-        <div className="text-xs text-primary/50 tabular-nums flex gap-3 flex-wrap">
+        <div className="text-xs text-primary/60 tabular-nums flex gap-3 flex-wrap">
           <span>
             {formula.variables} vars · {formula.clauses.length} clauses
           </span>
@@ -285,7 +285,7 @@ export default function Sat() {
       </div>
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-2">
-        <span className="text-primary/30 text-xs mr-1">formula</span>
+        <span className="text-primary/55 text-xs mr-1">formula</span>
         {PRESETS.map((p) => (
           <button
             key={p.id}
@@ -303,7 +303,7 @@ export default function Sat() {
             {p.label}
           </button>
         ))}
-        <span className="text-primary/30 text-xs hidden lg:inline ml-1">{preset.note}</span>
+        <span className="text-primary/55 text-xs hidden lg:inline ml-1">{preset.note}</span>
       </div>
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -352,7 +352,7 @@ export default function Sat() {
           }}
           title="a clause with one literal left has only one way to be true — that is an implication, not a guess"
           className={`px-3 py-1 text-xs border transition-colors ${
-            useUnit ? "border-primary bg-primary/15 text-primary" : "border-primary/25 text-primary/50"
+            useUnit ? "border-primary bg-primary/15 text-primary" : "border-primary/25 text-primary/60"
           }`}
         >
           {useUnit ? "◆ unit propagation" : "◇ unit propagation"}
@@ -364,7 +364,7 @@ export default function Sat() {
           }}
           title="a variable appearing with only one polarity can be set that way with no risk"
           className={`px-3 py-1 text-xs border transition-colors ${
-            usePure ? "border-[#5cf0e0]/60 text-[#5cf0e0]" : "border-primary/25 text-primary/50"
+            usePure ? "border-[#5cf0e0]/60 text-[#5cf0e0]" : "border-primary/25 text-primary/60"
           }`}
         >
           {usePure ? "◆ pure literals" : "◇ pure literals"}
@@ -389,7 +389,7 @@ export default function Sat() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="SAT is NP-complete, so in the worst case nothing beats trying all 2^n assignments." className="block w-full h-full" />
-        <div className="absolute bottom-1 left-4 right-4 text-xs text-primary/40 pointer-events-none">
+        <div className="absolute bottom-1 left-4 right-4 text-xs text-primary/55 pointer-events-none">
           amber bars are guesses, green are forced — on structured formulas almost all the work is
           forced, which is why SAT solvers are useful at all · a SAT answer carries a witness you
           can check in one pass, while UNSAT is a claim about all 2^n assignments, so the pigeonhole
@@ -421,7 +421,7 @@ function Slider({
 }) {
   return (
     <div className="flex items-center gap-2" title={title}>
-      <span className="text-primary/40 text-xs">{label}</span>
+      <span className="text-primary/55 text-xs">{label}</span>
       <input
         aria-label={label}
         type="range"

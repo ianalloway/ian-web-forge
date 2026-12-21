@@ -104,13 +104,13 @@ export default function Dla() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">diffusion-limited aggregation</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">{count.toLocaleString()} particles</div>
+        <div className="text-xs text-primary/55 tabular-nums">{count.toLocaleString()} particles</div>
       </div>
 
       {/* Controls */}
@@ -123,7 +123,7 @@ export default function Dla() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 mode === m
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {m === "center" ? "seed: center" : "seed: floor"}
@@ -132,7 +132,7 @@ export default function Dla() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">walkers/frame</span>
+          <span className="text-primary/55 text-xs">walkers/frame</span>
           <input
             aria-label="walkers/frame"
             type="range"
@@ -171,7 +171,7 @@ export default function Dla() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Random-walking particles freeze on contact to grow dendritic fractals — the process behind frost, coral, mineral deposits, and lightning." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none max-w-lg">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-lg">
           random-walking particles freeze on contact with the cluster — the same process behind
           frost, coral, and lightning. tips (newer) glow brighter than the core.
         </div>
