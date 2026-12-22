@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { computeScoreline, ScorelineResult } from "../features/scoreline/scoreline";
+import { numberParam, useUrlState } from "../lib/urlState";
+import ShareLink from "../components/ShareLink";
 
 const PRESETS: { label: string; home: number; away: number }[] = [
   { label: "tight", home: 1.1, away: 1.0 },
@@ -15,9 +17,9 @@ function pct(p: number): string {
 
 export default function Scoreline() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [lambdaHome, setLambdaHome] = useState(1.45);
-  const [lambdaAway, setLambdaAway] = useState(1.15);
-  const [maxGoals, setMaxGoals] = useState(6);
+  const [lambdaHome, setLambdaHome] = useUrlState("home", 1.45, numberParam(0.2, 3.5, 2));
+  const [lambdaAway, setLambdaAway] = useUrlState("away", 1.15, numberParam(0.2, 3.5, 2));
+  const [maxGoals, setMaxGoals] = useUrlState("goals", 6, numberParam(4, 8, 0));
   const [hover, setHover] = useState<{ home: number; away: number } | null>(null);
 
   const result: ScorelineResult = useMemo(
@@ -178,6 +180,7 @@ export default function Scoreline() {
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">poisson scoreline heatmap</h1>
+          <ShareLink />
           <span className="text-primary/20 hidden sm:inline">|</span>
           <Link
             to="/kelly"

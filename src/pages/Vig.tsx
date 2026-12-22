@@ -10,6 +10,8 @@ import {
   toImplied,
   devig,
 } from "../features/vig/vig";
+import { enumParam, textParam, useUrlState } from "../lib/urlState";
+import ShareLink from "../components/ShareLink";
 
 type OutcomeDraft = { label: string; raw: string };
 
@@ -88,15 +90,15 @@ const OUTCOME_COLORS = ["#00ff41", "#5ad4ff", "#ffd166", "#ff6a6a", "#c792ea", "
 
 export default function Vig() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [format, setFormat] = useState<OddsFormat>("american");
-  const [method, setMethod] = useState<DevigMethod>("multiplicative");
+  const [format, setFormat] = useUrlState<OddsFormat>("format", "american", enumParam(["american", "decimal", "probability"] as const));
+  const [method, setMethod] = useUrlState<DevigMethod>("method", "multiplicative", enumParam(["multiplicative", "additive", "power", "shin"] as const));
   const [outcomes, setOutcomes] = useState<OutcomeDraft[]>([
     { label: "side a", raw: "-110" },
     { label: "side b", raw: "-110" },
   ]);
   const [selected, setSelected] = useState(0);
-  const [myProbRaw, setMyProbRaw] = useState("55");
-  const [bankrollRaw, setBankrollRaw] = useState("1000");
+  const [myProbRaw, setMyProbRaw] = useUrlState("my", "55", textParam(10));
+  const [bankrollRaw, setBankrollRaw] = useUrlState("bank", "1000", textParam(14));
 
   const parsed = useMemo(() => {
     return outcomes.map((o) => ({
@@ -325,6 +327,7 @@ export default function Vig() {
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">no-vig playground</h1>
+          <ShareLink />
         </div>
         <div className="text-xs text-primary/55 tabular-nums">
           fair odds · overround · quarter kelly
