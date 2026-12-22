@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { fitCanvas } from "../lib/canvas";
 import { SimResult, kellyFraction, makeRng, simulate } from "../features/kellysim/kellysim";
+import { numberParam, useUrlState } from "../lib/urlState";
+import ShareLink from "../components/ShareLink";
 
 const FRACTIONS: { label: string; value: number }[] = [
   { label: "¼ kelly", value: 0.25 },
@@ -15,11 +17,11 @@ const PATHS = 220;
 export default function KellySim() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sizeRef = useRef({ w: 0, h: 0 });
-  const [winProb, setWinProb] = useState(0.55);
-  const [odds, setOdds] = useState(2);
-  const [fraction, setFraction] = useState(0.5);
-  const [bets, setBets] = useState(300);
-  const [seed, setSeed] = useState(1);
+  const [winProb, setWinProb] = useUrlState("p", 0.55, numberParam(0.35, 0.75, 2));
+  const [odds, setOdds] = useUrlState("odds", 2, numberParam(1.2, 4, 2));
+  const [fraction, setFraction] = useUrlState("f", 0.5, numberParam(0, 1, 3));
+  const [bets, setBets] = useUrlState("n", 300, numberParam(50, 800, 0));
+  const [seed, setSeed] = useUrlState("seed", 1, numberParam(1, 1_000_000_000, 0));
 
   const result: SimResult = useMemo(() => {
     // Deterministic per (inputs, seed) so the chart is stable across repaints.
@@ -132,6 +134,7 @@ export default function KellySim() {
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">kelly bankroll simulator</h1>
+          <ShareLink />
         </div>
         <div className="text-xs text-primary/55 tabular-nums">
           f*={(kf * 100).toFixed(1)}% · staking {(result.stake * 100).toFixed(1)}% · edge{" "}

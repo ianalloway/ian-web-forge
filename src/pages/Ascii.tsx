@@ -69,7 +69,7 @@ export default function Ascii() {
           spellCheck={false}
           autoComplete="off"
         />
-        <span className="text-primary/20 text-xs">{input.length}/40</span>
+        <span className="text-primary/60 text-xs">{input.length}/40</span>
       </div>
 
       {/* Controls */}
@@ -158,7 +158,7 @@ export default function Ascii() {
             {output}
           </pre>
         ) : (
-          <div className="h-full flex items-center justify-center text-primary/20 text-sm">
+          <div className="h-full flex items-center justify-center text-primary/60 text-sm">
             start typing above
           </div>
         )}

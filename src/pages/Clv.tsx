@@ -9,6 +9,8 @@ import {
   impliedProb,
   summarizeClv,
 } from "../features/clv/clv";
+import { textParam, useUrlState } from "../lib/urlState";
+import ShareLink from "../components/ShareLink";
 
 const PRESETS: { label: string; entry: number; close: number }[] = [
   { label: "beat +150→+120", entry: 150, close: 120 },
@@ -49,8 +51,8 @@ function verdictColor(v: ClvVerdict): string {
 
 export default function Clv() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [entryRaw, setEntryRaw] = useState("-110");
-  const [closeRaw, setCloseRaw] = useState("-125");
+  const [entryRaw, setEntryRaw] = useUrlState("entry", "-110", textParam(10));
+  const [closeRaw, setCloseRaw] = useUrlState("close", "-125", textParam(10));
   const [log, setLog] = useState<ClvBet[]>(SAMPLE_LOG);
   const [draftLabel, setDraftLabel] = useState("");
 
@@ -224,6 +226,7 @@ export default function Clv() {
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">clv playground</h1>
+          <ShareLink />
         </div>
         <div className="text-xs text-primary/55 tabular-nums">
           beat the close · probability points

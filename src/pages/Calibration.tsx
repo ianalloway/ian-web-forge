@@ -14,6 +14,8 @@ import {
   reliability,
   sigmoid,
 } from "../features/calibration/calibration";
+import { numberParam, useUrlState } from "../lib/urlState";
+import ShareLink from "../components/ShareLink";
 
 const N = 1500;
 const SPREAD = 1.6;
@@ -27,8 +29,8 @@ export default function Calibration() {
   const sizeRef = useRef({ w: 0, h: 0 });
   const [seed, setSeed] = useState(1);
   const [samples, setSamples] = useState<Sample[]>(() => makeDataset(N, SPREAD, makeRng(1)));
-  const [confidence, setConfidence] = useState(1.8);
-  const [bias, setBias] = useState(0);
+  const [confidence, setConfidence] = useUrlState("conf", 1.8, numberParam(0.3, 3, 2));
+  const [bias, setBias] = useUrlState("bias", 0, numberParam(-2, 2, 2));
   const [calibrated, setCalibrated] = useState(false);
 
   const model = useMemo(() => {
@@ -189,6 +191,7 @@ export default function Calibration() {
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">calibration — reliability diagram</h1>
+          <ShareLink />
         </div>
         <div className="text-xs text-primary/60 tabular-nums flex gap-4">
           <span>ECE {model.ece.toFixed(3)}</span>

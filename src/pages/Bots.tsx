@@ -143,7 +143,7 @@ function BotSection({ bot }: { bot: BotGuide }) {
           }`}
         >
           {bot.name}
-          <span className="text-muted-foreground font-normal text-base md:text-lg"> — {bot.tagline}</span>
+          <span className="text-primary/75 font-normal text-base md:text-lg"> — {bot.tagline}</span>
         </h2>
       </div>
 

@@ -19,6 +19,8 @@ import {
   rocCurve,
   sampleScores,
 } from "../features/roc/roc";
+import { numberParam, useUrlState } from "../lib/urlState";
+import ShareLink from "../components/ShareLink";
 
 const NEG = "#00cfff"; // negatives (cyan)
 const POS = "#ff4da6"; // positives (pink)
@@ -38,8 +40,8 @@ export default function Roc() {
   const rangeRef = useRef({ min: -4, max: 7 });
   const thresholdRef = useRef(1);
 
-  const [separation, setSeparation] = useState(2.2);
-  const [prevalence, setPrevalence] = useState(0.4);
+  const [separation, setSeparation] = useUrlState("sep", 2.2, numberParam(0, 4, 2));
+  const [prevalence, setPrevalence] = useUrlState("prev", 0.4, numberParam(0.1, 0.9, 2));
   const [threshold, setThresholdState] = useState(1);
   const [range, setRange] = useState({ min: -4, max: 7 });
   const [aucv, setAucv] = useState(0);
@@ -381,6 +383,7 @@ export default function Roc() {
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">ROC &amp; PR explorer</h1>
+          <ShareLink />
         </div>
         <div className="text-xs text-primary/60 tabular-nums flex gap-4">
           <span>AUC {aucv.toFixed(3)}</span>

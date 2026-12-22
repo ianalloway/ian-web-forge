@@ -1,9 +1,12 @@
 import { Suspense, lazy, type ComponentProps, type ElementType } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import ExperimentFooter, { RENDERS_OWN_FOOTER } from "./components/ExperimentFooter";
 import SEO from "./components/SEO";
+import TourBar from "./components/TourBar";
 import Index from "./pages/Index";
-import { EXPERIMENTS, experimentSeo } from "./lib/experiments";
+import { experimentSeo, isExperiment } from "./lib/experiments";
+import { PAGE_SEO } from "./lib/pageSeo";
 
 const Now = lazy(() => import("./pages/Now"));
 const Lab = lazy(() => import("./pages/Lab"));
@@ -133,13 +136,13 @@ type RouteConfig = {
 
 const routes = [
   { path: "/", Component: Index },
-  { path: "/now", Component: Now, seo: { title: "Now" } },
-  { path: "/hireme", Component: HireMe, seo: { title: "Hire Me" } },
-  { path: "/monogram", Component: Monogram, seo: { title: "Monogram — ASCII landing page", description: "Ian Alloway’s portfolio as a terminal: a 3D monogram rendered live as shape-aware ASCII, with work, lab sketches and a contact prompt." } },
-  { path: "/toolkit", Component: Toolkit, seo: { title: "Toolkit — Sports analytics & OSS", description: "Public index of Ian Alloway’s sports ML stack, odds utilities, reporting tools, and GitHub repos — solvent-agent, ai-advantage, nba-ratings, kelly-js, juryrig, and more." } },
-  { path: "/demos", Component: Demos, seo: { title: "Live Demos — SOLVENT, Juryrig, sports ML", description: "Explore Ian Alloway’s Hugging Face Spaces for SOLVENT, Juryrig, browser agent benchmarks, and NBA predictions, alongside the Kelly calculator and AI Advantage." } },
-  { path: "/bots", Component: Bots, seo: { title: "How to Start the Bots — SOLVENT, juryrig, OpenClaw skills", description: "Copy-paste commands to run SOLVENT, juryrig, and OpenClaw agent skills locally. No API keys needed for the SOLVENT demo." } },
-  { path: "/lab", Component: Lab, seo: { title: `Lab — ${EXPERIMENTS.length} interactive experiments`, description: "Every interactive experiment on ianalloway.xyz in one index: an LLM-judge audit, Kelly and CLV tools, ML and statistics you can watch converge, algorithms, systems internals, physics simulations and generative systems. All client-side, all from scratch." } },
+  { path: "/now", Component: Now, seo: PAGE_SEO["/now"] },
+  { path: "/hireme", Component: HireMe, seo: PAGE_SEO["/hireme"] },
+  { path: "/monogram", Component: Monogram, seo: PAGE_SEO["/monogram"] },
+  { path: "/toolkit", Component: Toolkit, seo: PAGE_SEO["/toolkit"] },
+  { path: "/demos", Component: Demos, seo: PAGE_SEO["/demos"] },
+  { path: "/bots", Component: Bots, seo: PAGE_SEO["/bots"] },
+  { path: "/lab", Component: Lab, seo: PAGE_SEO["/lab"] },
   { path: "/judge", Component: Judge, seo: experimentSeo("/judge") },
   { path: "/roc", Component: Roc, seo: experimentSeo("/roc") },
   { path: "/calibration", Component: Calibration, seo: experimentSeo("/calibration") },
@@ -261,6 +264,8 @@ function RoutedPage({ path, Component, seo }: RouteConfig) {
     <>
       <SEO path={path === "*" ? "" : path} {...seo} />
       <Component />
+      {isExperiment(path) && !RENDERS_OWN_FOOTER.has(path) && <ExperimentFooter path={path} />}
+      <TourBar key={path} path={path} />
     </>
   );
 }

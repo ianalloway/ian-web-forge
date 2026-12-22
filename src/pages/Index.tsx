@@ -10,6 +10,7 @@ import { useForecasts, type Forecasts } from "@/features/forecast/useForecasts";
 import "@/features/forecast/home.css";
 import { DEFAULT_MATCHUP, PRESETS, THRESHOLDS, runAudit } from "@/features/judge/audit";
 import { EXPERIMENTS } from "@/lib/experiments";
+import { TOUR_START } from "@/lib/tour";
 
 type ProjectVisual = "spendaudit" | "solvent" | "sports" | "juryrig";
 
@@ -563,9 +564,14 @@ export default function Index() {
               audit, Kelly and closing-line tools, samplers and optimisers you can watch converge, and the systems
               internals behind caches and compressors. All from scratch, all in the browser.
             </p>
-            <Link className="rd-index-link rd-mono" to="/lab" onClick={() => mark("lab")}>
-              Enter the lab <span aria-hidden="true">→</span>
-            </Link>
+            <div className="rd-lab-teaser-links">
+              <Link className="rd-index-link rd-mono" to="/lab" onClick={() => mark("lab")}>
+                Enter the lab <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="rd-index-link rd-mono" to={TOUR_START}>
+                Hiring? Take the 4-step tour <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </section>
 

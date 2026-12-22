@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from "react";
 import { Link } from 'react-router-dom';
 import {
   Terminal,
@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import MatrixRain from '@/components/MatrixRain';
 import { kelly } from '@/lib/kelly';
+import { numberParam, useUrlState } from "../lib/urlState";
+import ShareLink from "../components/ShareLink";
 
 /**
  * Standalone Kelly Criterion calculator route at /kelly.
@@ -87,10 +89,10 @@ function Stat({
 }
 
 const Kelly = () => {
-  const [winProb, setWinProb] = useState(55);
-  const [decimalOdds, setDecimalOdds] = useState(1.91);
-  const [bankroll, setBankroll] = useState(1000);
-  const [fractionMode, setFractionMode] = useState<number>(0.5);
+  const [winProb, setWinProb] = useUrlState("p", 55, numberParam(0, 100, 2));
+  const [decimalOdds, setDecimalOdds] = useUrlState("odds", 1.91, numberParam(1.01, 1000, 3));
+  const [bankroll, setBankroll] = useUrlState("bank", 1000, numberParam(0, 1_000_000_000, 2));
+  const [fractionMode, setFractionMode] = useUrlState("f", 0.5, numberParam(0, 1, 2));
 
   // ESM import of the shared kelly-js helper (co-located in @/lib/kelly).
 
@@ -163,7 +165,7 @@ const Kelly = () => {
         <header className="mb-10">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-primary/70 hover:text-primary mb-4"
+            className="flex w-fit items-center gap-1.5 text-xs font-mono text-primary/70 hover:text-primary mb-4"
           >
             <ArrowLeft size={14} /> back to home
           </Link>
@@ -188,6 +190,9 @@ const Kelly = () => {
             </a>
             .
           </p>
+          <div className="mt-3">
+            <ShareLink />
+          </div>
         </header>
 
         <section id="calc" className="mb-14 scroll-mt-24">
@@ -388,7 +393,7 @@ const Kelly = () => {
 
         <footer className="text-center text-xs font-mono text-muted-foreground space-y-3">
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span className="text-muted-foreground/70">Related playgrounds</span>
+            <span className="text-muted-foreground">Related playgrounds</span>
             <Link to="/scoreline" className="text-primary/80 hover:text-primary">
               [/scoreline]
             </Link>

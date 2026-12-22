@@ -9,6 +9,23 @@ export default defineConfig({
     port: 8080,
   },
   plugins: [react()],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            // The framework every route needs. It changes far less often than
+            // the site, so a content deploy no longer invalidates it in
+            // visitors' caches along with the entry chunk.
+            {
+              name: "vendor",
+              test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler|react-helmet-async|react-fast-compare|invariant|shallowequal)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),

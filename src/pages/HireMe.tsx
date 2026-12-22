@@ -275,7 +275,7 @@ const HireMe = () => {
                   <div className="flex items-start justify-between gap-4 mb-4">
                     <div>
                       <h3 className="text-xl font-bold text-white mb-2">{project.name}</h3>
-                      <p className="text-sm text-green-400/60">{project.stack}</p>
+                      <p className="text-sm text-green-400/75">{project.stack}</p>
                     </div>
                     <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.name} source on GitHub`} className="text-green-300 hover:text-green-200 transition-colors shrink-0">
                       <ExternalLink size={18} />
@@ -316,7 +316,7 @@ const HireMe = () => {
                         <div>
                           <h3 className="text-white font-bold">{item.title}</h3>
                           <p className="text-sm text-green-400/75">{item.sub}</p>
-                          <p className="text-sm text-green-400/55">{item.meta}</p>
+                          <p className="text-sm text-green-400/75">{item.meta}</p>
                         </div>
                       </div>
                     </div>

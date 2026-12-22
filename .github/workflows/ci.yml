@@ -41,6 +41,19 @@ jobs:
       - name: Check Netlify form wiring
         run: npm run check:forms
 
+      # Link unfurlers do not run JavaScript, so a missing per-route head or
+      # share card makes every shared link preview as the home page.
+      - name: Check prerendered routes and share cards
+        run: npm run check:prerender
+
+      # Loads every route in Chromium at phone and desktop widths: runtime
+      # errors, one <h1> per page, no horizontal overflow, axe WCAG A/AA.
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Check every route in a browser
+        run: npm run check:browser
+
       - name: Upload build artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

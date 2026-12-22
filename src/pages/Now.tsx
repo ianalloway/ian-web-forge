@@ -162,7 +162,7 @@ export default function Now() {
             </a>
             .
           </p>
-          <p className="text-muted-foreground/50 font-mono text-xs mt-1">
+          <p className="text-muted-foreground font-mono text-xs mt-1">
             Last updated: {LAST_UPDATED}
           </p>
         </div>
@@ -176,7 +176,7 @@ export default function Now() {
 
         {/* Footer note */}
         <div className="mt-10 p-4 terminal-border text-center">
-          <p className="text-muted-foreground/60 font-mono text-xs">
+          <p className="text-muted-foreground font-mono text-xs">
             &gt; This page is updated manually when life changes significantly.
             <br />
             &gt; Have a question about something above?{' '}
