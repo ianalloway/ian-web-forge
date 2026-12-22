@@ -1,8 +1,9 @@
 import { Suspense, lazy, type ComponentProps, type ElementType } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import ExperimentFooter from "./components/ExperimentFooter";
+import ExperimentFooter, { RENDERS_OWN_FOOTER } from "./components/ExperimentFooter";
 import SEO from "./components/SEO";
+import TourBar from "./components/TourBar";
 import Index from "./pages/Index";
 import { experimentSeo, isExperiment } from "./lib/experiments";
 import { PAGE_SEO } from "./lib/pageSeo";
@@ -263,7 +264,8 @@ function RoutedPage({ path, Component, seo }: RouteConfig) {
     <>
       <SEO path={path === "*" ? "" : path} {...seo} />
       <Component />
-      {isExperiment(path) && <ExperimentFooter path={path} />}
+      {isExperiment(path) && !RENDERS_OWN_FOOTER.has(path) && <ExperimentFooter path={path} />}
+      <TourBar key={path} path={path} />
     </>
   );
 }

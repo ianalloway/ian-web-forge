@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
  * The research-desk frame (nav + footer) the homepage uses, for inner pages
  * that should feel like part of the same site rather than a separate demo.
  */
-export default function ResearchShell({ children }: { children: ReactNode }) {
+export default function ResearchShell({ children, beforeFooter }: { children: ReactNode; beforeFooter?: ReactNode }) {
   useEffect(() => {
     document.body.classList.add("home-redesign");
     return () => document.body.classList.remove("home-redesign");
@@ -31,6 +31,7 @@ export default function ResearchShell({ children }: { children: ReactNode }) {
         </a>
       </nav>
       <main id="content">{children}</main>
+      {beforeFooter}
       <footer className="rd-footer rd-mono">
         <span>© 2026 Alloway LLC</span>
         <div>

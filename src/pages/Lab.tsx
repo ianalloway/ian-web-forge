@@ -1,5 +1,6 @@
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import ResearchShell from "@/components/ResearchShell";
+import { TOUR_START } from "@/lib/tour";
 import { CATEGORIES, type ExperimentCategory } from "@/lib/experimentCategories";
 import { EXPERIMENTS, featuredExperiment, randomExperiment, type Experiment } from "@/lib/experiments";
 
@@ -53,6 +54,11 @@ export default function Lab() {
           Every experiment here runs in your browser and is written from scratch — no library doing the
           interesting part. If you&rsquo;re here for evaluation work, start with the judge audit. If you&rsquo;re
           here to poke at things, wander.
+        </p>
+        <p className="rl-lede">
+          <Link to={TOUR_START} className="rl-tour rd-mono">
+            Hiring? Take the 4-step evaluation tour →
+          </Link>
         </p>
       </section>
 

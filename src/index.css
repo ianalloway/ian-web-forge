@@ -2899,6 +2899,69 @@ body.home-redesign {
   }
 }
 
+.rl-related-wrap {
+  box-sizing: content-box;
+  padding-left: 5.5vw;
+  padding-right: 5.5vw;
+}
+
+.rl-related-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rl-related-head button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.rl-related {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--rd-line);
+  background: var(--rd-line);
+}
+
+@media (max-width: 760px) {
+  .rl-related {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The tour bar follows the research-desk palette on pages framed by
+   ResearchShell. It renders outside .rd-site, so the --rd-* variables are
+   not in scope here: the values are the palette's own. */
+body.home-redesign .tour-bar {
+  border-top-color: rgba(243, 241, 232, 0.14);
+  background: rgba(11, 12, 10, 0.94);
+  color: #f3f1e8;
+}
+
+body.home-redesign .tour-bar p:first-child {
+  color: #d7ff5f;
+}
+
+body.home-redesign .tour-bar p {
+  color: #f3f1e8;
+}
+
+body.home-redesign .tour-bar a {
+  background: #d7ff5f;
+  color: #0b0c0a;
+}
+
+body.home-redesign .tour-bar button {
+  border-color: rgba(243, 241, 232, 0.3);
+  color: #f3f1e8;
+}
+
 .rl-filters {
   display: flex;
   flex-direction: column;
@@ -3054,6 +3117,27 @@ body.home-redesign {
   margin: 0;
   color: var(--rd-muted);
   line-height: 1.7;
+}
+
+.rd-lab-teaser-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.rl-tour {
+  color: var(--rd-signal);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(215, 255, 95, 0.4);
+}
+
+.rl-tour:hover {
+  text-decoration-color: var(--rd-signal);
 }
 
 .rd-lab-teaser strong {

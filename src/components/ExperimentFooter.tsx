@@ -8,16 +8,53 @@ function split(title: string) {
 }
 
 /**
+ * Experiment pages framed by ResearchShell render this footer themselves,
+ * above the shell's site footer and in its style, so App.tsx skips them.
+ */
+export const RENDERS_OWN_FOOTER: ReadonlySet<string> = new Set(["/judge"]);
+
+/**
  * "Keep exploring" strip under every experiment: three neighbours from the
  * same category, a random jump and a way back to the full index. Rendered by
  * App.tsx for every route in the experiment catalog, so pages need no change.
  */
-export default function ExperimentFooter({ path }: { path: string }) {
+export default function ExperimentFooter({
+  path,
+  variant = "terminal",
+}: {
+  path: string;
+  variant?: "terminal" | "research";
+}) {
   const navigate = useNavigate();
   const current = findExperiment(path);
   if (!current) return null;
   const related = relatedExperiments(path);
   const category = CATEGORIES.find((c) => c.id === current.category);
+
+  if (variant === "research") {
+    return (
+      <nav aria-label="More experiments" className="rl-start rl-related-wrap">
+        <div className="rl-related-head">
+          <h2 className="rl-h2 rd-mono">MORE IN {category?.label.toUpperCase() ?? "THE LAB"}</h2>
+          <button type="button" className="rl-tour rd-mono" onClick={() => navigate(randomExperiment(path).path)}>
+            Random experiment ↻
+          </button>
+        </div>
+        <div className="rl-related">
+          {related.map((e) => {
+            const { name, tagline } = split(e.title);
+            return (
+              <Link to={e.path} className="rl-pick" key={e.path}>
+                <strong>{name}</strong>
+                {tagline && <em>{tagline}</em>}
+                <span aria-hidden="true">→</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    );
+  }
 
   return (
     <nav

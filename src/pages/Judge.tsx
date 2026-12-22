@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import ExperimentFooter from "@/components/ExperimentFooter";
 import ResearchShell from "@/components/ResearchShell";
 import {
   DEFAULT_MATCHUP,
@@ -31,7 +32,7 @@ export default function Judge() {
     setMatchup((m) => ({ ...m, [key]: v }));
 
   return (
-    <ResearchShell>
+    <ResearchShell beforeFooter={<ExperimentFooter path="/judge" variant="research" />}>
       <section className="rj-head">
         <p className="rd-section-label rd-mono">LAB / EVALUATION · JURYRIG, INTERACTIVE</p>
         <h1>
