@@ -165,7 +165,7 @@ const Kelly = () => {
         <header className="mb-10">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-primary/70 hover:text-primary mb-4"
+            className="flex w-fit items-center gap-1.5 text-xs font-mono text-primary/70 hover:text-primary mb-4"
           >
             <ArrowLeft size={14} /> back to home
           </Link>

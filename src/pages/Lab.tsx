@@ -1,7 +1,7 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import ResearchShell from "@/components/ResearchShell";
 import { CATEGORIES, type ExperimentCategory } from "@/lib/experimentCategories";
-import { EXPERIMENTS, type Experiment } from "@/lib/experiments";
+import { EXPERIMENTS, featuredExperiment, randomExperiment, type Experiment } from "@/lib/experiments";
 
 const START_HERE = ["/judge", "/kellysim", "/bandit", "/descent", "/mcmc", "/gp", "/hyperloglog"];
 
@@ -15,6 +15,7 @@ function split(title: string) {
 
 export default function Lab() {
   const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
   const query = params.get("q") ?? "";
   const category = CATEGORIES.find((c) => c.id === params.get("category"))?.id ?? "all";
 
@@ -38,6 +39,8 @@ export default function Lab() {
   });
 
   const [lead, ...rest] = picks;
+  const featured = featuredExperiment(new Date(), START_HERE);
+  const featuredTitle = split(featured.title);
 
   return (
     <ResearchShell>
@@ -79,6 +82,23 @@ export default function Lab() {
           </div>
         </section>
       )}
+
+      <section className="rl-start" aria-labelledby="week-h">
+        <h2 id="week-h" className="rl-h2 rd-mono">
+          THIS WEEK
+        </h2>
+        <div className="rl-week">
+          <Link to={featured.path} className="rl-pick rl-week-card">
+            <strong>{featuredTitle.name}</strong>
+            {featuredTitle.tagline && <em>{featuredTitle.tagline}</em>}
+            <p>{featured.description}</p>
+            <span aria-hidden="true">→</span>
+          </Link>
+          <button type="button" className="rl-random rd-mono" onClick={() => navigate(randomExperiment().path)}>
+            Surprise me ↻
+          </button>
+        </div>
+      </section>
 
       <section className="rl-index" aria-labelledby="index-h">
         <h2 id="index-h" className="rl-h2 rd-mono">

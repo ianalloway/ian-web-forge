@@ -1,9 +1,10 @@
 import { Suspense, lazy, type ComponentProps, type ElementType } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import ExperimentFooter from "./components/ExperimentFooter";
 import SEO from "./components/SEO";
 import Index from "./pages/Index";
-import { experimentSeo } from "./lib/experiments";
+import { experimentSeo, isExperiment } from "./lib/experiments";
 import { PAGE_SEO } from "./lib/pageSeo";
 
 const Now = lazy(() => import("./pages/Now"));
@@ -262,6 +263,7 @@ function RoutedPage({ path, Component, seo }: RouteConfig) {
     <>
       <SEO path={path === "*" ? "" : path} {...seo} />
       <Component />
+      {isExperiment(path) && <ExperimentFooter path={path} />}
     </>
   );
 }

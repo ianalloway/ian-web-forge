@@ -682,3 +682,57 @@ export function experimentSeo(path: string): {
     imageAlt: `Share card for ${e.title}, an interactive experiment on ianalloway.xyz`,
   };
 }
+
+export function isExperiment(path: string): boolean {
+  return BY_PATH.has(path);
+}
+
+export function findExperiment(path: string): Experiment | undefined {
+  return BY_PATH.get(path);
+}
+
+/**
+ * The `count` experiments that follow `path` in its category, in catalog
+ * order and wrapping around, so every page links onward and the links are
+ * the same on every visit.
+ */
+export function relatedExperiments(path: string, count = 3): Experiment[] {
+  const e = BY_PATH.get(path);
+  if (!e) return [];
+  const peers = EXPERIMENTS.filter((x) => x.category === e.category);
+  const at = peers.indexOf(e);
+  const out: Experiment[] = [];
+  for (let i = 1; i < peers.length && out.length < count; i++) out.push(peers[(at + i) % peers.length]);
+  return out;
+}
+
+/** A random experiment other than `exclude`. `random` is injectable for tests. */
+export function randomExperiment(exclude?: string, random: () => number = Math.random): Experiment {
+  const pool = EXPERIMENTS.filter((e) => e.path !== exclude);
+  return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
+}
+
+/** ISO-8601 week number of `date` together with its ISO year, as year * 100 + week. */
+export function isoWeekKey(date: Date): number {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const day = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - day); // Thursday decides the ISO year.
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const week = Math.ceil(((d.getTime() - yearStart.getTime()) / 86_400_000 + 1) / 7);
+  return d.getUTCFullYear() * 100 + week;
+}
+
+/**
+ * The experiment of the week: steps through the catalog one experiment per
+ * ISO week, skipping `exclude` (the ones /lab already features), so every
+ * visitor sees the same pick and it changes on Mondays.
+ */
+export function featuredExperiment(date: Date, exclude: readonly string[] = []): Experiment {
+  const pool = EXPERIMENTS.filter((e) => !exclude.includes(e.path));
+  const key = isoWeekKey(date);
+  const weeks = Math.floor(key / 100) * 53 + (key % 100);
+  // A fixed stride coprime with the pool size visits every experiment
+  // before repeating, but hops between categories week to week.
+  const stride = 37;
+  return pool[(weeks * stride) % pool.length];
+}

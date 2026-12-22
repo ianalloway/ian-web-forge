@@ -2858,6 +2858,47 @@ body.home-redesign {
   transform: translateX(3px);
 }
 
+.rl-week {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1px;
+  border: 1px solid var(--rd-line);
+  background: var(--rd-line);
+}
+
+.rl-week-card p {
+  max-width: 640px;
+  margin: 6px 0 0;
+  color: var(--rd-faint);
+  line-height: 1.6;
+}
+
+.rl-random {
+  padding: 0 32px;
+  border: 0;
+  background: var(--rd-paper);
+  color: var(--rd-signal);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.rl-random:hover {
+  background: var(--rd-panel);
+}
+
+@media (max-width: 640px) {
+  .rl-week {
+    grid-template-columns: 1fr;
+  }
+
+  .rl-random {
+    padding: 18px;
+  }
+}
+
 .rl-filters {
   display: flex;
   flex-direction: column;
