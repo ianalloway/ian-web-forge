@@ -26,17 +26,20 @@ npm run test:unit # vitest only
 npm run preview   # preview a production build
 npm run check:forms  # verify the Netlify form wiring (needs a build first)
 npm run check:prerender  # verify per-route HTML, rewrites and share cards (needs a build first)
+npm run check:browser    # load every route in Chromium: errors, one <h1>, overflow, axe (needs a build first)
 ```
 
 `npm run typecheck` checks both referenced TypeScript projects explicitly; a root `tsc --noEmit`
 does not traverse the references. `package-lock.json` is committed for repeatable installs. Unit tests are vitest,
-colocated with the code as `src/**/*.test.ts`, configured in `vite.config.ts`. There is no
-browser/smoke test harness.
+colocated with the code as `src/**/*.test.ts`, configured in `vite.config.ts`.
+`scripts/check-browser.mjs` is the browser check: it serves `dist/`, loads every sitemap route plus
+a 404 at 390px and 1366px, and fails on page errors, a page without exactly one `<h1>`, horizontal
+overflow, or any axe WCAG 2 A/AA violation (colour contrast included). New pages must pass it.
 
 ## CI
 
 - `.github/workflows/ci.yml` — checkout → `npm ci` → lint → typecheck → unit tests → build →
-  form check → prerender check. Runs on every push/PR against `main`.
+  form check → prerender check → browser check (Playwright Chromium + axe). Runs on every push/PR against `main`.
 - `.github/workflows/codeql.yml` — GitHub CodeQL security scanning (scheduled + push/PR).
 - `.github/workflows/form-check.yml` — probes the **live** Netlify form wiring. The read-only probe
   is safe to run anytime; the live submission is opt-in (`workflow_dispatch` with `submit: true`,
