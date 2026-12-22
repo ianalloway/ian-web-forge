@@ -41,6 +41,11 @@ jobs:
       - name: Check Netlify form wiring
         run: npm run check:forms
 
+      # Link unfurlers do not run JavaScript, so a missing per-route head or
+      # share card makes every shared link preview as the home page.
+      - name: Check prerendered routes and share cards
+        run: npm run check:prerender
+
       - name: Upload build artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

@@ -5,6 +5,7 @@ interface SEOProps {
   description?: string;
   path?: string;
   image?: string;
+  imageAlt?: string;
   noIndex?: boolean;
 }
 
@@ -17,11 +18,12 @@ const defaults = {
   siteName: 'Ian Alloway',
 };
 
-export default function SEO({ title, description, path = '', image, noIndex = false }: SEOProps) {
+export default function SEO({ title, description, path = '', image, imageAlt, noIndex = false }: SEOProps) {
   const pageTitle = title ? `${title} | Ian Alloway` : defaults.title;
   const pageDescription = description || defaults.description;
   const pageUrl = `${defaults.url}${path}`;
   const pageImage = image || `${defaults.url}${defaults.image}`;
+  const pageImageAlt = image ? imageAlt || pageTitle : defaults.imageAlt;
 
   return (
     <Helmet>
@@ -39,7 +41,7 @@ export default function SEO({ title, description, path = '', image, noIndex = fa
       <meta property="og:image:type" content="image/png" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={defaults.imageAlt} />
+      <meta property="og:image:alt" content={pageImageAlt} />
       <meta property="og:site_name" content={defaults.siteName} />
 
       {/* Twitter */}
@@ -47,7 +49,7 @@ export default function SEO({ title, description, path = '', image, noIndex = fa
       <meta name="twitter:title" content={pageTitle} />
       <meta name="twitter:description" content={pageDescription} />
       <meta name="twitter:image" content={pageImage} />
-      <meta name="twitter:image:alt" content={defaults.imageAlt} />
+      <meta name="twitter:image:alt" content={pageImageAlt} />
 
       {/* Structured Data */}
       <script type="application/ld+json">

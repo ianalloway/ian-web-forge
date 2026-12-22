@@ -662,8 +662,23 @@ export const EXPERIMENTS: Experiment[] = [
 const BY_PATH = new Map(EXPERIMENTS.map((e) => [e.path, e]));
 
 /** SEO props for an experiment route. Throws at startup if the path is not catalogued. */
-export function experimentSeo(path: string): { title: string; description: string } {
+/** Where the build writes an experiment's 1200×630 share card (scripts/prerender.mjs). */
+export function ogImagePath(path: string): string {
+  return `/og/${path.replace(/^\//, "")}.png`;
+}
+
+export function experimentSeo(path: string): {
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+} {
   const e = BY_PATH.get(path);
   if (!e) throw new Error(`Experiment ${path} is routed but missing from src/lib/experiments.ts`);
-  return { title: e.title, description: e.description };
+  return {
+    title: e.title,
+    description: e.description,
+    image: `https://ianalloway.xyz${ogImagePath(path)}`,
+    imageAlt: `Share card for ${e.title}, an interactive experiment on ianalloway.xyz`,
+  };
 }
