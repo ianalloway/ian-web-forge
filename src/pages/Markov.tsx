@@ -101,7 +101,7 @@ export default function Markov() {
         <div className="flex-1 flex flex-col bg-background p-4 gap-2">
           <div className="flex items-center justify-between">
             <span className="text-xs text-primary/55">training corpus</span>
-            <span className="text-xs text-primary/20">{corpus.length.toLocaleString()}/{MAX_CORPUS.toLocaleString()}</span>
+            <span className="text-xs text-primary/60">{corpus.length.toLocaleString()}/{MAX_CORPUS.toLocaleString()}</span>
           </div>
           <textarea
             aria-label="training corpus"
@@ -120,7 +120,7 @@ export default function Markov() {
         <div className="flex-1 flex flex-col bg-background p-4 gap-2 overflow-auto">
           <span className="text-xs text-primary/55">generated ({outputs.length})</span>
           {outputs.length === 0 ? (
-            <div className="flex-1 flex items-center justify-center text-primary/20 text-sm">
+            <div className="flex-1 flex items-center justify-center text-primary/60 text-sm">
               press generate
             </div>
           ) : (

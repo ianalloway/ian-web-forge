@@ -108,7 +108,7 @@ export default function Eca() {
           <h1 className="text-sm font-normal">elementary cellular automata</h1>
         </div>
         <div className="text-xs text-primary/55">
-          Rule {rule}{note && <span className="text-primary/25"> · {note}</span>}
+          Rule {rule}{note && <span className="text-primary/60"> · {note}</span>}
         </div>
       </div>
 

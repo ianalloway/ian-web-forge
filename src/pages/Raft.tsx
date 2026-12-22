@@ -28,7 +28,7 @@ interface View {
 }
 
 const ROLE_COLOR: Record<Role, string> = {
-  follower: "rgba(0,255,65,0.45)",
+  follower: "rgba(0,255,65,0.6)",
   candidate: "#ffd24a",
   leader: "#00ff41",
 };

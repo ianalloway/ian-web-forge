@@ -393,7 +393,7 @@ const Kelly = () => {
 
         <footer className="text-center text-xs font-mono text-muted-foreground space-y-3">
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span className="text-muted-foreground/70">Related playgrounds</span>
+            <span className="text-muted-foreground">Related playgrounds</span>
             <Link to="/scoreline" className="text-primary/80 hover:text-primary">
               [/scoreline]
             </Link>

@@ -251,7 +251,7 @@ const Toolkit = () => {
             </a>{' '}
             (see profile README for the same story).
           </p>
-          <p className="text-muted-foreground/80 font-mono text-xs max-w-xl mx-auto mb-6">
+          <p className="text-muted-foreground font-mono text-xs max-w-xl mx-auto mb-6">
             MIT-licensed OSS unless noted; README + CI where applicable.
           </p>
         </header>
