@@ -106,6 +106,7 @@ function KellyCalculator() {
         <label className="block">
           <span className="text-xs font-mono text-primary/80">American odds offered</span>
           <input
+            aria-label="American odds offered"
             type="number"
             step={5}
             value={odds}
@@ -119,6 +120,7 @@ function KellyCalculator() {
         <label className="block">
           <span className="text-xs font-mono text-primary/80">Bankroll ($)</span>
           <input
+            aria-label="Bankroll ($)"
             type="number"
             step={100}
             min={0}
@@ -169,6 +171,7 @@ function ArbChecker() {
         <label className="block">
           <span className="text-[11px] font-mono text-muted-foreground">Book 1 — side A</span>
           <input
+            aria-label="Book 1 — side A"
             type="number"
             step={5}
             value={oddsA}
@@ -179,6 +182,7 @@ function ArbChecker() {
         <label className="block">
           <span className="text-[11px] font-mono text-muted-foreground">Book 2 — side B</span>
           <input
+            aria-label="Book 2 — side B"
             type="number"
             step={5}
             value={oddsB}
@@ -321,11 +325,10 @@ const Demos = () => {
                   href={`https://huggingface.co/spaces/ianalloway/${slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-labelledby={`space-${slug}`}
                   className="block h-full rounded-md border border-primary/30 bg-card/60 p-4 hover:border-primary focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   <span className="flex items-center justify-between gap-3 font-mono font-bold text-primary">
-                    <span id={`space-${slug}`}>{title}</span>
+                    <span>{title}</span>
                     <ExternalLink size={15} aria-hidden="true" />
                   </span>
                   <span className="mt-1 block text-sm text-muted-foreground">{description}</span>

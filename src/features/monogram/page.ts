@@ -61,7 +61,11 @@ export function initMonogramPage(root: HTMLElement): () => void {
   let timer = 0;
   let typeObserver: IntersectionObserver | null = null;
   if (!reduced) {
-    typed.setAttribute('aria-label', copy);
+    // Screen readers get the whole paragraph at once from a hidden copy; the
+    // animated spans are aria-hidden. (aria-label is not allowed on a <p>.)
+    const spoken = document.createElement('span');
+    spoken.className = 'visually-hidden';
+    spoken.textContent = copy;
     const done = document.createElement('span');
     const caret = document.createElement('span');
     const rest = document.createElement('span');
@@ -69,7 +73,7 @@ export function initMonogramPage(root: HTMLElement): () => void {
     rest.className = 'rest';
     rest.textContent = copy;
     for (const span of [done, caret, rest]) span.setAttribute('aria-hidden', 'true');
-    typed.replaceChildren(done, caret, rest);
+    typed.replaceChildren(spoken, done, caret, rest);
 
     let count = 0;
     const finish = () => {
@@ -119,7 +123,6 @@ export function initMonogramPage(root: HTMLElement): () => void {
     typeObserver?.disconnect();
     disposeLab();
     ascii?.dispose();
-    typed.removeAttribute('aria-label');
     typed.textContent = copy;
   };
 }

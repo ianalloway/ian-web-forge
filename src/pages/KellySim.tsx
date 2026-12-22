@@ -115,25 +115,25 @@ export default function KellySim() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
-          <Link to="/kelly" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/kelly" className="text-primary/60 hover:text-primary text-sm transition-colors">
             kelly
           </Link>
           <span className="text-primary/20">|</span>
-          <Link to="/clv" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/clv" className="text-primary/60 hover:text-primary text-sm transition-colors">
             clv
           </Link>
           <span className="text-primary/20">|</span>
-          <Link to="/vig" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/vig" className="text-primary/60 hover:text-primary text-sm transition-colors">
             vig
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">kelly bankroll simulator</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           f*={(kf * 100).toFixed(1)}% · staking {(result.stake * 100).toFixed(1)}% · edge{" "}
           {edge.toFixed(1)}%
         </div>
@@ -142,8 +142,9 @@ export default function KellySim() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">win prob</span>
+          <span className="text-primary/55 text-xs">win prob</span>
           <input
+            aria-label="win prob"
             type="range"
             min={0.35}
             max={0.75}
@@ -156,8 +157,9 @@ export default function KellySim() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">odds</span>
+          <span className="text-primary/55 text-xs">odds</span>
           <input
+            aria-label="odds"
             type="range"
             min={1.2}
             max={4}
@@ -170,8 +172,9 @@ export default function KellySim() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">bets</span>
+          <span className="text-primary/55 text-xs">bets</span>
           <input
+            aria-label="bets"
             type="range"
             min={50}
             max={800}
@@ -191,7 +194,7 @@ export default function KellySim() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 fraction === f.value
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/50 hover:border-primary/50"
+                  : "border-primary/20 text-primary/60 hover:border-primary/50"
               }`}
             >
               {f.label}
@@ -209,25 +212,25 @@ export default function KellySim() {
 
       {/* Stats */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap gap-x-6 gap-y-1 text-xs tabular-nums">
-        <span className="text-primary/40">
+        <span className="text-primary/55">
           median <span className="text-primary/90">{fmt(result.median)}×</span>
         </span>
-        <span className="text-primary/40">
+        <span className="text-primary/55">
           mean <span className="text-primary/90">{fmt(result.mean)}×</span>
         </span>
-        <span className="text-primary/40">
+        <span className="text-primary/55">
           5th pct <span className="text-primary/90">{fmt(result.p5)}×</span>
         </span>
-        <span className="text-primary/40">
+        <span className="text-primary/55">
           95th pct <span className="text-primary/90">{fmt(result.p95)}×</span>
         </span>
-        <span className="text-primary/40">
+        <span className="text-primary/55">
           below ¼ bankroll{" "}
           <span style={{ color: result.ruinRate > 0.1 ? "#ff6a6a" : undefined }}>
             {(result.ruinRate * 100).toFixed(1)}%
           </span>
         </span>
-        <span className="text-primary/40">
+        <span className="text-primary/55">
           worst drawdown <span className="text-primary/90">{(result.maxDrawdown * 100).toFixed(0)}%</span>
         </span>
       </div>
@@ -237,7 +240,7 @@ export default function KellySim() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Monte Carlo hundreds of bankrolls betting the same edge at quarter, half, full, and double Kelly." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           {PATHS} bankrolls betting the same edge, log scale, bright line = median. full kelly grows
           fastest in theory and still routinely halves your money; overbet it and the median collapses
           even though the mean looks fine.

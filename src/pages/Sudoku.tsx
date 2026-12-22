@@ -127,13 +127,13 @@ export default function Sudoku() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">sudoku solver</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {status} · {meta.steps.toLocaleString()} steps · {meta.backtracks.toLocaleString()} backtracks
         </div>
       </div>
@@ -165,7 +165,7 @@ export default function Sudoku() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-1.5">
-          <span className="text-primary/40 text-xs mr-1">new</span>
+          <span className="text-primary/55 text-xs mr-1">new</span>
           {DIFFICULTY.map((d) => (
             <button
               key={d.label}
@@ -173,7 +173,7 @@ export default function Sudoku() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 holes === d.holes
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/50 hover:border-primary/50"
+                  : "border-primary/20 text-primary/60 hover:border-primary/50"
               }`}
             >
               {d.label}
@@ -182,8 +182,9 @@ export default function Sudoku() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={1}
             max={300}

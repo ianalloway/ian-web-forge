@@ -350,17 +350,17 @@ export default function QLearning() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">q-learning gridworld</h1>
         </div>
-        <div className="text-xs text-primary/50 tabular-nums flex gap-3 flex-wrap">
+        <div className="text-xs text-primary/60 tabular-nums flex gap-3 flex-wrap">
           <span>ep {hud.episode.toLocaleString()}</span>
           <span>success {Math.round(hud.success * 100)}%</span>
           {hud.avgSteps > 0 && <span>~{hud.avgSteps.toFixed(0)} steps</span>}
-          <span className={hud.solved ? "text-primary" : "text-primary/40"}>
+          <span className={hud.solved ? "text-primary" : "text-primary/55"}>
             {hud.solved ? "◆ policy solved" : "◇ exploring"}
           </span>
         </div>
@@ -368,7 +368,7 @@ export default function QLearning() {
 
       {/* Environment presets */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-2">
-        <span className="text-primary/30 text-xs mr-1">environment</span>
+        <span className="text-primary/55 text-xs mr-1">environment</span>
         {PRESETS.map((p) => (
           <button
             key={p.id}
@@ -383,7 +383,7 @@ export default function QLearning() {
             {p.label}
           </button>
         ))}
-        <span className="text-primary/30 text-xs hidden md:inline ml-1">{preset.note}</span>
+        <span className="text-primary/55 text-xs hidden md:inline ml-1">{preset.note}</span>
       </div>
 
       {/* Controls */}
@@ -489,7 +489,7 @@ export default function QLearning() {
           aria-label="Grid-world Q-learning agent showing per-cell state-action values as colours and the learned policy as arrows, with the greedy route from the start."
           className="block w-full h-full"
         />
-        <div className="absolute bottom-2 left-4 right-4 text-xs text-primary/40 pointer-events-none">
+        <div className="absolute bottom-2 left-4 right-4 text-xs text-primary/55 pointer-events-none">
           green = high value, red = danger · arrows = learned policy · cyan = greedy route from start ·
           it learns only from reward, no map given
         </div>
@@ -519,8 +519,9 @@ function Slider({
 }) {
   return (
     <div className="flex items-center gap-2" title={title}>
-      <span className="text-primary/40 text-xs">{label}</span>
+      <span className="text-primary/55 text-xs">{label}</span>
       <input
+        aria-label={label}
         type="range"
         min={min}
         max={max}

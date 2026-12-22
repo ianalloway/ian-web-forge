@@ -185,13 +185,13 @@ export default function Maze() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">maze carver</h1>
         </div>
-        <div className="text-xs text-primary/40">
+        <div className="text-xs text-primary/55">
           {phase === "carving" && "carving..."}
           {phase === "carved" && "ready to solve"}
           {phase === "solving" && "solving..."}
@@ -202,8 +202,9 @@ export default function Maze() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={1}
             max={30}
@@ -239,7 +240,7 @@ export default function Maze() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="A recursive backtracker carves a perfect maze live on canvas, then BFS floods it to find the shortest path from entrance to exit." className="block" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none flex gap-4">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none flex gap-4">
           <span><span className="text-cyan-400">■</span> start</span>
           <span><span className="text-pink-400">■</span> goal</span>
           <span>recursive backtracker carve · BFS solve</span>

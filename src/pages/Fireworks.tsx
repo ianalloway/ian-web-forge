@@ -119,14 +119,14 @@ export default function Fireworks() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">fireworks</h1>
         </div>
         <div className="flex items-center gap-4">
-          <span className="text-xs text-primary/40 tabular-nums">{sparkCount} sparks</span>
+          <span className="text-xs text-primary/55 tabular-nums">{sparkCount} sparks</span>
           <button
             onClick={() => {
               autoRef.current = !auto;
@@ -135,7 +135,7 @@ export default function Fireworks() {
             className={`px-2 py-0.5 text-xs border transition-colors ${
               auto
                 ? "border-primary bg-primary/10 text-primary"
-                : "border-primary/20 text-primary/40 hover:border-primary/50"
+                : "border-primary/20 text-primary/55 hover:border-primary/50"
             }`}
           >
             auto show {auto ? "on" : "off"}
@@ -152,7 +152,7 @@ export default function Fireworks() {
           className="block w-full h-full cursor-pointer"
           onClick={onClick}
         />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none">
           click anywhere to launch a rocket to that height
         </div>
       </div>

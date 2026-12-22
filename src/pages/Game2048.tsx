@@ -98,7 +98,7 @@ export default function Game2048() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
@@ -106,7 +106,7 @@ export default function Game2048() {
         </div>
         <div className="text-xs text-primary/60">
           score {score.toLocaleString()}
-          <span className="text-primary/30 ml-2">best {best.toLocaleString()}</span>
+          <span className="text-primary/55 ml-2">best {best.toLocaleString()}</span>
         </div>
       </div>
 
@@ -127,7 +127,7 @@ export default function Game2048() {
           {(over || won) && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/75">
               <div className="text-2xl text-primary">{won && !over ? "2048!" : "game over"}</div>
-              <div className="text-sm text-primary/50">score {score.toLocaleString()}</div>
+              <div className="text-sm text-primary/60">score {score.toLocaleString()}</div>
               <div className="flex gap-3">
                 {won && !over && (
                   <button
@@ -150,7 +150,7 @@ export default function Game2048() {
       </div>
 
       {/* Footer */}
-      <div className="border-t border-primary/10 px-4 py-2 text-xs text-primary/30 text-center">
+      <div className="border-t border-primary/10 px-4 py-2 text-xs text-primary/55 text-center">
         arrows / WASD to slide · swipe on mobile · merge to 2048
       </div>
     </div>

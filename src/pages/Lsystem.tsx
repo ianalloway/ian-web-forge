@@ -115,13 +115,13 @@ export default function Lsystem() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">l-system garden</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {segmentCount.toLocaleString()} segments
         </div>
       </div>
@@ -136,7 +136,7 @@ export default function Lsystem() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 preset === pr
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {PRESETS[pr].label}
@@ -145,8 +145,9 @@ export default function Lsystem() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">depth</span>
+          <span className="text-primary/55 text-xs">depth</span>
           <input
+            aria-label="depth"
             type="range"
             min={1}
             max={sys.maxIterations}
@@ -162,8 +163,9 @@ export default function Lsystem() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">angle</span>
+          <span className="text-primary/55 text-xs">angle</span>
           <input
+            aria-label="angle"
             type="range"
             min={5}
             max={140}
@@ -192,7 +194,7 @@ export default function Lsystem() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Grow ferns, dragon curves, and Koch snowflakes from L-system rewrite rules with turtle graphics — tune depth and branching angle live." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none">
           {sys.axiom} → {Object.entries(sys.rules).map(([k, v]) => `${k}:${v}`).join("  ")} · drag the angle off its natural value and watch the form mutate
         </div>
       </div>

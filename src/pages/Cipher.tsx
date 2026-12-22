@@ -50,13 +50,13 @@ export default function Cipher() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">cipher playground</h1>
         </div>
-        <div className="text-xs text-primary/40">{meta.note}</div>
+        <div className="text-xs text-primary/55">{meta.note}</div>
       </div>
 
       {/* Controls */}
@@ -69,7 +69,7 @@ export default function Cipher() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 cipher === id
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {CIPHERS[id].label}
@@ -79,8 +79,9 @@ export default function Cipher() {
 
         {meta.needsShift && (
           <div className="flex items-center gap-2">
-            <span className="text-primary/40 text-xs">shift</span>
+            <span className="text-primary/55 text-xs">shift</span>
             <input
+              aria-label="shift"
               type="range"
               min={1}
               max={25}
@@ -94,8 +95,9 @@ export default function Cipher() {
 
         {meta.needsKey && (
           <div className="flex items-center gap-2">
-            <span className="text-primary/40 text-xs">key</span>
+            <span className="text-primary/55 text-xs">key</span>
             <input
+              aria-label="key"
               type="text"
               value={key}
               onChange={(e) => setKey(e.target.value.slice(0, 24))}
@@ -113,7 +115,7 @@ export default function Cipher() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 !decode
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50"
               }`}
             >
               encode
@@ -123,7 +125,7 @@ export default function Cipher() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 decode
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50"
               }`}
             >
               decode
@@ -136,10 +138,11 @@ export default function Cipher() {
       <div className="flex-1 flex flex-col lg:flex-row gap-px bg-primary/10" style={{ minHeight: 0 }}>
         {/* Input */}
         <div className="flex-1 flex flex-col bg-background p-4 gap-2">
-          <div className="text-xs text-primary/40">
+          <div className="text-xs text-primary/55">
             {decode && showDecode ? "ciphertext in" : "plaintext in"}
           </div>
           <textarea
+            aria-label={decode && showDecode ? "ciphertext in" : "plaintext in"}
             value={input}
             onChange={(e) => setInput(e.target.value.slice(0, 4000))}
             spellCheck={false}
@@ -151,21 +154,21 @@ export default function Cipher() {
         {/* Output */}
         <div className="flex-1 flex flex-col bg-background p-4 gap-2">
           <div className="flex items-center justify-between">
-            <div className="text-xs text-primary/40">
+            <div className="text-xs text-primary/55">
               {decode && showDecode ? "plaintext out" : "ciphertext out"}
             </div>
             <div className="flex gap-2">
               <button
                 onClick={handleSwap}
                 title="use output as input (flips encode/decode)"
-                className="px-2 py-0.5 text-xs border border-primary/20 hover:border-primary/60 text-primary/50 hover:text-primary transition-colors"
+                className="px-2 py-0.5 text-xs border border-primary/20 hover:border-primary/60 text-primary/60 hover:text-primary transition-colors"
               >
                 ⇄ swap
               </button>
               <button
                 onClick={handleCopy}
                 disabled={!output}
-                className="px-2 py-0.5 text-xs border border-primary/20 hover:border-primary/60 text-primary/50 hover:text-primary transition-colors disabled:opacity-30"
+                className="px-2 py-0.5 text-xs border border-primary/20 hover:border-primary/60 text-primary/60 hover:text-primary transition-colors disabled:opacity-30"
               >
                 {copied ? "✓ copied" : "copy"}
               </button>
@@ -179,7 +182,7 @@ export default function Cipher() {
 
       {/* Frequency histogram */}
       <div className="border-t border-primary/10 px-4 py-3">
-        <div className="text-xs text-primary/30 mb-2">output letter frequency</div>
+        <div className="text-xs text-primary/55 mb-2">output letter frequency</div>
         <div className="flex items-end gap-1 h-14">
           {ALPHABET.map((ch, i) => (
             <div key={ch} className="flex-1 flex flex-col items-center gap-1 min-w-0">
@@ -187,7 +190,7 @@ export default function Cipher() {
                 className="w-full bg-primary/60"
                 style={{ height: `${(freq[i] / maxFreq) * 40}px` }}
               />
-              <span className="text-[9px] text-primary/30">{ch}</span>
+              <span className="text-[9px] text-primary/55">{ch}</span>
             </div>
           ))}
         </div>

@@ -175,13 +175,13 @@ export default function Raft() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">raft consensus</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           term {maxTerm} ·{" "}
           {view?.leaderId !== null && view?.leaderId !== undefined
             ? `leader n${view.leaderId}`
@@ -193,8 +193,9 @@ export default function Raft() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={0.25}
             max={6}
@@ -244,7 +245,7 @@ export default function Raft() {
 
       {/* Fault injection */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="text-primary/40 text-xs">faults</span>
+        <span className="text-primary/55 text-xs">faults</span>
         {view?.nodes.map((n) => {
           const isolated = view.isolated.includes(n.id);
           return (
@@ -260,7 +261,7 @@ export default function Raft() {
                 title={n.alive ? "crash this node" : "restart this node"}
                 className={`px-1.5 py-0.5 text-[11px] border transition-colors ${
                   n.alive
-                    ? "border-primary/20 text-primary/50 hover:border-primary/60"
+                    ? "border-primary/20 text-primary/60 hover:border-primary/60"
                     : "border-red-400/60 bg-red-500/20 text-red-300"
                 }`}
               >
@@ -272,7 +273,7 @@ export default function Raft() {
                 className={`px-1.5 py-0.5 text-[11px] border transition-colors ${
                   isolated
                     ? "border-yellow-400/70 bg-yellow-400/15 text-yellow-200"
-                    : "border-primary/20 text-primary/50 hover:border-primary/60"
+                    : "border-primary/20 text-primary/60 hover:border-primary/60"
                 }`}
               >
                 ⇹ split
@@ -298,7 +299,7 @@ export default function Raft() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Five nodes, one log, no shared clock." className="block w-full h-full" />
-        <div className="absolute bottom-2 left-4 text-[11px] text-primary/35 pointer-events-none max-w-md">
+        <div className="absolute bottom-2 left-4 text-[11px] text-primary/55 pointer-events-none max-w-md">
           green = leader, amber = candidate, dim = follower. dots are messages in flight; dashed red
           links are cut by the split.
         </div>
@@ -307,8 +308,8 @@ export default function Raft() {
       {/* Logs */}
       <div className="border-t border-primary/10 px-4 py-3 overflow-x-auto">
         <div className="flex items-baseline gap-3 mb-2">
-          <h2 className="text-primary/50 text-xs uppercase tracking-wide">the replicated logs</h2>
-          <span className="text-[11px] text-primary/35">
+          <h2 className="text-primary/60 text-xs uppercase tracking-wide">the replicated logs</h2>
+          <span className="text-[11px] text-primary/55">
             filled = committed, hollow = accepted but not yet safe · colour = the term that wrote it
           </span>
         </div>
@@ -360,7 +361,7 @@ export default function Raft() {
       {/* Invariants + event feed */}
       <div className="border-t border-primary/10 px-4 py-3 grid gap-4 md:grid-cols-2">
         <div>
-          <h2 className="text-primary/50 text-xs uppercase tracking-wide mb-2">
+          <h2 className="text-primary/60 text-xs uppercase tracking-wide mb-2">
             safety invariants, checked live
           </h2>
           {view?.violation ? (
@@ -374,15 +375,15 @@ export default function Raft() {
               <li>✓ state machine safety — no two nodes applied different commands</li>
             </ul>
           )}
-          <p className="text-[11px] text-primary/30 mt-2">
+          <p className="text-[11px] text-primary/55 mt-2">
             these are the real Raft invariants, recomputed from the live cluster every few frames.
             kill nodes and cut the network as hard as you like — progress stops without a majority,
             but none of the three will break.
           </p>
         </div>
         <div>
-          <h2 className="text-primary/50 text-xs uppercase tracking-wide mb-2">log</h2>
-          <div className="text-[11px] text-primary/50 space-y-0.5 tabular-nums">
+          <h2 className="text-primary/60 text-xs uppercase tracking-wide mb-2">log</h2>
+          <div className="text-[11px] text-primary/60 space-y-0.5 tabular-nums">
             {view?.events.map((e, i) => (
               <div key={`${e.at}-${i}`}>
                 <span className="text-primary/25">{e.at}</span> {e.text}
@@ -392,7 +393,7 @@ export default function Raft() {
         </div>
       </div>
 
-      <div className="px-4 pb-4 text-xs text-primary/40 max-w-3xl">
+      <div className="px-4 pb-4 text-xs text-primary/55 max-w-3xl">
         every node keeps its own log and its own idea of the current term. a node that stops hearing
         from a leader campaigns for the next term; a candidate that collects a majority of votes
         becomes leader, and only then may it append. an entry is <em>committed</em> only once it sits

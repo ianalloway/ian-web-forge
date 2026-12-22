@@ -96,13 +96,13 @@ export default function Poisson() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">poisson-disk sampling</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {count.toLocaleString()} points{done ? " · complete" : " · filling"}
         </div>
       </div>
@@ -110,8 +110,9 @@ export default function Poisson() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">radius</span>
+          <span className="text-primary/55 text-xs">radius</span>
           <input
+            aria-label="radius"
             type="range"
             min={8}
             max={42}
@@ -129,8 +130,9 @@ export default function Poisson() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={1}
             max={60}
@@ -169,7 +171,7 @@ export default function Poisson() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Watch Bridson's algorithm fill space with blue noise: points placed so none are closer than a set radius, yet with no large gaps — the even spacing behind stippling and dithering." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           from each new point, throw darts into the ring around it; keep the first that lands far
           enough from every neighbor. a background grid makes that test instant — the result is "blue
           noise": evenly spaced, never clumped.

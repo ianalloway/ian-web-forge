@@ -283,13 +283,13 @@ export default function Ecc() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">elliptic curves</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {mode === "geometry"
             ? `y² = x³ ${ra < 0 ? "−" : "+"} ${Math.abs(ra)}x ${rb < 0 ? "−" : "+"} ${Math.abs(rb)}`
             : `${field.order} points · G has order ${field.n}`}
@@ -305,13 +305,13 @@ export default function Ecc() {
             className={`px-3 py-1 text-xs border transition-colors ${
               mode === m
                 ? "border-primary bg-primary/10 text-primary"
-                : "border-primary/20 text-primary/50 hover:border-primary/50"
+                : "border-primary/20 text-primary/60 hover:border-primary/50"
             }`}
           >
             {m === "geometry" ? "over the reals" : "over a prime field"}
           </button>
         ))}
-        <span className="text-[11px] text-primary/35 ml-2">
+        <span className="text-[11px] text-primary/55 ml-2">
           {mode === "geometry"
             ? "the group law is a picture: a line through two points meets the curve once more"
             : "same algebra, no picture left — and that is where the hardness lives"}
@@ -339,7 +339,7 @@ export default function Ecc() {
               aria-label="An elliptic curve over the real numbers with two points P and Q, the chord drawn through them, the third place that line crosses the curve, and its reflection over the x-axis giving the sum P plus Q."
             />
           </div>
-          <div className="px-4 py-3 text-xs text-primary/45 max-w-3xl leading-relaxed">
+          <div className="px-4 py-3 text-xs text-primary/55 max-w-3xl leading-relaxed">
             to add P and Q, draw the line through them. a cubic meets a line three times, so there
             is exactly one more crossing — reflect it over the x-axis and that is P+Q. when P and Q
             coincide the line is the tangent, which is how doubling works. the reflection is what
@@ -351,7 +351,7 @@ export default function Ecc() {
         <>
           <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-primary/40 text-xs mr-1">curve</span>
+              <span className="text-primary/55 text-xs mr-1">curve</span>
               {PRESETS.map((p, i) => (
                 <button
                   key={p.name}
@@ -363,7 +363,7 @@ export default function Ecc() {
                   className={`px-2 py-0.5 text-[11px] border transition-colors ${
                     presetIdx === i
                       ? "border-primary bg-primary/10 text-primary"
-                      : "border-primary/20 text-primary/50 hover:border-primary/50"
+                      : "border-primary/20 text-primary/60 hover:border-primary/50"
                   }`}
                 >
                   {p.name}
@@ -393,30 +393,30 @@ export default function Ecc() {
             </div>
             <div className="text-xs space-y-3 md:w-72">
               <div>
-                <div className="text-primary/50 uppercase tracking-wide text-[11px] mb-1">
+                <div className="text-primary/60 uppercase tracking-wide text-[11px] mb-1">
                   this curve
                 </div>
-                <p className="text-primary/40 text-[11px] mb-1">{preset.blurb}</p>
+                <p className="text-primary/55 text-[11px] mb-1">{preset.blurb}</p>
                 <div className="text-primary/60 tabular-nums space-y-0.5">
                   <div>#E = {field.order} points (infinity included)</div>
-                  <div className="text-primary/35">
+                  <div className="text-primary/55">
                     Hasse says {field.hasse.low}–{field.hasse.high} ✓
                   </div>
                   <div>G = ({String(field.G?.x)}, {String(field.G?.y)})</div>
                   <div>order of G = {field.n}</div>
-                  <div className="text-primary/35">
+                  <div className="text-primary/55">
                     {field.order % field.n === 0 ? "divides #E ✓ (Lagrange)" : ""}
                   </div>
                 </div>
               </div>
               <div>
-                <div className="text-primary/50 uppercase tracking-wide text-[11px] mb-1">
+                <div className="text-primary/60 uppercase tracking-wide text-[11px] mb-1">
                   {k % field.n}·G
                 </div>
                 <div className="text-primary/70 tabular-nums">
                   {field.kG ? `(${field.kG.x}, ${field.kG.y})` : "point at infinity"}
                 </div>
-                <p className="text-primary/30 text-[11px] mt-1">
+                <p className="text-primary/55 text-[11px] mt-1">
                   walking k forward lands anywhere in the subgroup with no pattern you can read
                   off — going backwards from the point to k is the discrete log problem.
                 </p>
@@ -427,7 +427,7 @@ export default function Ecc() {
           {/* ECDH */}
           {dh && (
             <div className="border-t border-primary/10 px-4 py-3">
-              <div className="text-primary/50 uppercase tracking-wide text-[11px] mb-2">
+              <div className="text-primary/60 uppercase tracking-wide text-[11px] mb-2">
                 key agreement, on this curve
               </div>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-2">
@@ -454,7 +454,7 @@ export default function Ecc() {
 
           {/* secp256k1 */}
           <div className="border-t border-primary/10 px-4 py-3">
-            <div className="text-primary/50 uppercase tracking-wide text-[11px] mb-2">
+            <div className="text-primary/60 uppercase tracking-wide text-[11px] mb-2">
               the same code, at real size (secp256k1)
             </div>
             <div className="text-xs text-primary/60 tabular-nums space-y-0.5 max-w-3xl">
@@ -463,11 +463,11 @@ export default function Ecc() {
               <div>
                 k = {String(real.k256)} → k·G.x = {real.P ? hex(real.P.x) : "∞"}
               </div>
-              <div className="text-primary/40">
+              <div className="text-primary/55">
                 that took {real.steps.doublings} doublings and {real.steps.additions} additions
               </div>
             </div>
-            <p className="text-[11px] text-primary/35 mt-2 max-w-3xl">
+            <p className="text-[11px] text-primary/55 mt-2 max-w-3xl">
               the group here has about 2²⁵⁶ elements, and a 256-bit scalar costs{" "}
               {real.naive.doublings} doublings to multiply — the whole scheme is that gap between
               walking forward and searching backwards. the arithmetic is the same function you just
@@ -501,7 +501,7 @@ function Slider({
 }) {
   return (
     <label className="flex items-center gap-2">
-      <span className="text-primary/40 text-xs">{label}</span>
+      <span className="text-primary/55 text-xs">{label}</span>
       <input
         type="range"
         min={min}

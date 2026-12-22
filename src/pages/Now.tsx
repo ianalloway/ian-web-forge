@@ -106,7 +106,7 @@ function NowCard({ section }: { section: NowSection }) {
         <ul className="space-y-2">
           {section.items.map((item, i) => (
             <li key={i} className="flex gap-2 text-sm font-mono text-muted-foreground">
-              <span className="text-primary/40 mt-0.5 flex-shrink-0">&gt;</span>
+              <span className="text-primary/55 mt-0.5 flex-shrink-0">&gt;</span>
               <span className="leading-relaxed">{item}</span>
             </li>
           ))}
@@ -156,7 +156,7 @@ export default function Now() {
               href="https://nownownow.com/about"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline"
+              className="text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary"
             >
               Derek Sivers' /now pages
             </a>
@@ -180,7 +180,7 @@ export default function Now() {
             &gt; This page is updated manually when life changes significantly.
             <br />
             &gt; Have a question about something above?{' '}
-            <a href="mailto:ian@allowayllc.com" className="text-primary hover:underline">
+            <a href="mailto:ian@allowayllc.com" className="text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary">
               ian@allowayllc.com
             </a>
           </p>

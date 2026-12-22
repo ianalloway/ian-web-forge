@@ -159,13 +159,13 @@ export default function NeuralNet() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">neural net — decision boundary</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           epoch {epoch} · loss {loss.toFixed(3)} · acc {(acc * 100).toFixed(1)}%
         </div>
       </div>
@@ -173,7 +173,7 @@ export default function NeuralNet() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-1.5">
-          <span className="text-primary/40 text-xs mr-1">data</span>
+          <span className="text-primary/55 text-xs mr-1">data</span>
           {DATASETS.map((d) => (
             <button
               key={d.kind}
@@ -181,7 +181,7 @@ export default function NeuralNet() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 dataset === d.kind
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/50 hover:border-primary/50"
+                  : "border-primary/20 text-primary/60 hover:border-primary/50"
               }`}
             >
               {d.label}
@@ -190,8 +190,9 @@ export default function NeuralNet() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">learn rate</span>
+          <span className="text-primary/55 text-xs">learn rate</span>
           <input
+            aria-label="learn rate"
             type="range"
             min={0.05}
             max={1.5}
@@ -208,7 +209,7 @@ export default function NeuralNet() {
         </div>
 
         <div className="flex gap-2 ml-auto">
-          <span className="text-primary/30 text-xs self-center hidden md:inline">net 2·8·8·1</span>
+          <span className="text-primary/55 text-xs self-center hidden md:inline">net 2·8·8·1</span>
           <button
             onClick={() => {
               runningRef.current = !running;
@@ -232,7 +233,7 @@ export default function NeuralNet() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="A tiny 2·8·8·1 neural network trains by backpropagation on 2D toy datasets — blobs, circles, XOR, and spirals." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           a 2·8·8·1 network learns by backpropagation. the background is what it predicts everywhere;
           watch the boundary bend to fit the dots as gradient descent lowers the loss.
         </div>

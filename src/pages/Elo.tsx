@@ -144,13 +144,13 @@ export default function Elo() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">elo simulator</h1>
         </div>
-        <div className="text-xs text-primary/40 flex gap-4 tabular-nums">
+        <div className="text-xs text-primary/55 flex gap-4 tabular-nums">
           <span>round {rounds}</span>
           <span>rank agreement {(agreement * 100).toFixed(0)}%</span>
           <span>MAE {mae.toFixed(0)}</span>
@@ -160,8 +160,9 @@ export default function Elo() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">K-factor</span>
+          <span className="text-primary/55 text-xs">K-factor</span>
           <input
+            aria-label="K-factor"
             type="range"
             min={4}
             max={64}
@@ -175,7 +176,7 @@ export default function Elo() {
             className="w-28 accent-primary"
           />
           <span className="text-primary/60 text-xs w-6">{k}</span>
-          <span className="text-primary/30 text-xs hidden md:inline">
+          <span className="text-primary/55 text-xs hidden md:inline">
             {k <= 12 ? "slow & steady" : k <= 32 ? "balanced" : "fast & noisy"}
           </span>
         </div>
@@ -202,16 +203,16 @@ export default function Elo() {
           <canvas ref={canvasRef}
           role="img"
           aria-label="A simulated league where Elo ratings chase hidden true skill: tune the K-factor and watch the convergence/noise tradeoff, with rank agreement and error metrics." className="block w-full h-full absolute inset-0" />
-          <div className="absolute bottom-2 left-4 text-xs text-primary/30 pointer-events-none">
+          <div className="absolute bottom-2 left-4 text-xs text-primary/55 pointer-events-none">
             solid lines: elo estimates · dotted stubs: hidden true skill
           </div>
         </div>
 
         <div className="lg:w-72 bg-background p-4 overflow-auto">
-          <div className="text-xs text-primary/40 mb-2">standings (by elo)</div>
+          <div className="text-xs text-primary/55 mb-2">standings (by elo)</div>
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-primary/30 text-left">
+              <tr className="text-primary/55 text-left">
                 <th className="pb-1 font-normal">team</th>
                 <th className="pb-1 font-normal text-right">elo</th>
                 <th className="pb-1 font-normal text-right">w-l</th>
@@ -231,10 +232,10 @@ export default function Elo() {
                     <td className="py-1 text-right tabular-nums text-primary/70">
                       {Math.round(t.elo)}
                     </td>
-                    <td className="py-1 text-right tabular-nums text-primary/50">
+                    <td className="py-1 text-right tabular-nums text-primary/60">
                       {t.wins}-{t.losses}
                     </td>
-                    <td className={`py-1 text-right tabular-nums ${misranked ? "text-yellow-300/80" : "text-primary/40"}`}>
+                    <td className={`py-1 text-right tabular-nums ${misranked ? "text-yellow-300/80" : "text-primary/55"}`}>
                       {tr}
                     </td>
                   </tr>
@@ -242,7 +243,7 @@ export default function Elo() {
               })}
             </tbody>
           </table>
-          <div className="text-xs text-primary/30 mt-3 leading-relaxed">
+          <div className="text-xs text-primary/55 mt-3 leading-relaxed">
             Teams play round-robin; results are random draws from hidden true
             skill. Watch elo chase the dotted targets — low K converges slowly
             but smoothly, high K reacts fast but never settles.

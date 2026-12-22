@@ -147,7 +147,7 @@ export default function Epidemic() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
@@ -164,8 +164,9 @@ export default function Epidemic() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">transmission</span>
+          <span className="text-primary/55 text-xs">transmission</span>
           <input
+            aria-label="transmission"
             type="range"
             min={0.01}
             max={0.2}
@@ -182,8 +183,9 @@ export default function Epidemic() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">distancing</span>
+          <span className="text-primary/55 text-xs">distancing</span>
           <input
+            aria-label="distancing"
             type="range"
             min={0}
             max={0.9}
@@ -197,7 +199,7 @@ export default function Epidemic() {
             className="w-28 accent-primary"
           />
           <span className="text-primary/60 text-xs w-10">{Math.round(distancing * 100)}%</span>
-          <span className="text-primary/30 text-xs hidden md:inline">(applies on restart)</span>
+          <span className="text-primary/55 text-xs hidden md:inline">(applies on restart)</span>
         </div>
 
         <button
@@ -213,7 +215,7 @@ export default function Epidemic() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Watch an outbreak spread through a wandering population: tune transmission and social distancing, flatten the curve, and read the live S/I/R chart." className="block w-full h-full" />
-        <div className="absolute bottom-1 left-4 text-xs text-primary/40 pointer-events-none">
+        <div className="absolute bottom-1 left-4 text-xs text-primary/55 pointer-events-none">
           peak infected {peakI} · white rings = distanced (immobile) · flatten the curve with the distancing slider
         </div>
       </div>

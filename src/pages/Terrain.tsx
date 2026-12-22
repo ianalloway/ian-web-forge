@@ -138,20 +138,21 @@ export default function TerrainPage() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">fractal terrain</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">diamond-square · {(1 << N) + 1}²</div>
+        <div className="text-xs text-primary/55 tabular-nums">diamond-square · {(1 << N) + 1}²</div>
       </div>
 
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">roughness</span>
+          <span className="text-primary/55 text-xs">roughness</span>
           <input
+            aria-label="roughness"
             type="range"
             min={0.35}
             max={0.75}
@@ -169,8 +170,9 @@ export default function TerrainPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">sea level</span>
+          <span className="text-primary/55 text-xs">sea level</span>
           <input
+            aria-label="sea level"
             type="range"
             min={0}
             max={0.75}
@@ -203,7 +205,7 @@ export default function TerrainPage() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Generate procedural terrain with the diamond-square algorithm: seed four corners, set each midpoint to its neighbors' average plus a shrinking random nudge, repeat." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           seed four corners, set each midpoint to its neighbors' average plus a shrinking random
           nudge, repeat. that one recursive rule carves coastlines, ridgelines, and peaks — hill-shaded
           from the upper-left.

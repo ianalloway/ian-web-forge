@@ -103,26 +103,27 @@ export default function Percolation() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">percolation</h1>
         </div>
         <div className="text-xs tabular-nums flex gap-4">
-          <span className={percolates ? "text-primary" : "text-primary/40"}>
+          <span className={percolates ? "text-primary" : "text-primary/55"}>
             {percolates ? "⚡ percolates" : "· disconnected"}
           </span>
-          <span className="text-primary/40">fill {fillPct.toFixed(1)}%</span>
-          <span className="text-primary/40">largest {largestPct.toFixed(1)}%</span>
+          <span className="text-primary/55">fill {fillPct.toFixed(1)}%</span>
+          <span className="text-primary/55">largest {largestPct.toFixed(1)}%</span>
         </div>
       </div>
 
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">p</span>
+          <span className="text-primary/55 text-xs">p</span>
           <input
+            aria-label="p"
             type="range"
             min={0.3}
             max={0.8}
@@ -132,7 +133,7 @@ export default function Percolation() {
             className="w-48 accent-primary"
           />
           <span className="text-primary/70 text-xs w-12 tabular-nums">{p.toFixed(3)}</span>
-          <span className={`text-xs tabular-nums ${Math.abs(distFromCritical) < 0.02 ? "text-yellow-300" : "text-primary/30"}`}>
+          <span className={`text-xs tabular-nums ${Math.abs(distFromCritical) < 0.02 ? "text-yellow-300" : "text-primary/55"}`}>
             p_c ≈ {CRITICAL_P} ({distFromCritical >= 0 ? "+" : ""}{distFromCritical.toFixed(3)})
           </span>
         </div>
@@ -170,7 +171,7 @@ export default function Percolation() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Sweep site probability across the percolation threshold and watch a spanning cluster snap into existence — a phase transition on a random lattice." className="block" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           sites open with probability p over a fixed random field — bright green marks the cluster
           connecting top to bottom. it appears abruptly near p_c: a phase transition.
         </div>

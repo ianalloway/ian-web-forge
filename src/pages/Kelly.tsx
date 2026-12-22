@@ -182,7 +182,7 @@ const Kelly = () => {
               href={KELLY_REPO}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline"
+              className="text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary"
             >
               kelly-js
             </a>
@@ -223,6 +223,7 @@ const Kelly = () => {
                 <label className="block">
                   <span className="text-xs font-mono text-primary/80">Decimal odds</span>
                   <input
+                    aria-label="Decimal odds"
                     type="number"
                     min={1.01}
                     step={0.01}

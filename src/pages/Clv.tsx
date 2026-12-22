@@ -207,32 +207,32 @@ export default function Clv() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
-          <Link to="/kelly" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/kelly" className="text-primary/60 hover:text-primary text-sm transition-colors">
             kelly
           </Link>
           <span className="text-primary/20">|</span>
-          <Link to="/kellysim" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/kellysim" className="text-primary/60 hover:text-primary text-sm transition-colors">
             kellysim
           </Link>
           <span className="text-primary/20">|</span>
-          <Link to="/vig" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/vig" className="text-primary/60 hover:text-primary text-sm transition-colors">
             vig
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">clv playground</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           beat the close · probability points
         </div>
       </div>
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <label className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">entry</span>
+          <span className="text-primary/55 text-xs">entry</span>
           <input
             type="text"
             inputMode="numeric"
@@ -244,7 +244,7 @@ export default function Clv() {
         </label>
 
         <label className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">close</span>
+          <span className="text-primary/55 text-xs">close</span>
           <input
             type="text"
             inputMode="numeric"
@@ -264,7 +264,7 @@ export default function Clv() {
                 setEntryRaw(String(p.entry));
                 setCloseRaw(String(p.close));
               }}
-              className="px-2 py-0.5 text-xs border border-primary/20 text-primary/50 hover:border-primary/50 hover:text-primary/80 transition-colors"
+              className="px-2 py-0.5 text-xs border border-primary/20 text-primary/60 hover:border-primary/50 hover:text-primary/80 transition-colors"
             >
               {p.label}
             </button>
@@ -294,26 +294,26 @@ export default function Clv() {
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap gap-x-6 gap-y-1 text-xs tabular-nums">
         {live ? (
           <>
-            <span className="text-primary/40">
+            <span className="text-primary/55">
               clv{" "}
               <span style={{ color: verdictColor(live.verdict) }}>
                 {live.pts > 0 ? "+" : ""}
                 {live.pts.toFixed(2)} pts
               </span>
             </span>
-            <span className="text-primary/40">
+            <span className="text-primary/55">
               verdict{" "}
               <span style={{ color: verdictColor(live.verdict) }}>{live.verdict}</span>
             </span>
-            <span className="text-primary/40">
+            <span className="text-primary/55">
               entry implied{" "}
               <span className="text-primary/90">{(live.entryImplied * 100).toFixed(2)}%</span>
             </span>
-            <span className="text-primary/40">
+            <span className="text-primary/55">
               close implied{" "}
               <span className="text-primary/90">{(live.closeImplied * 100).toFixed(2)}%</span>
             </span>
-            <span className="text-primary/40">
+            <span className="text-primary/55">
               Δ{" "}
               <span className="text-primary/90">
                 {((live.closeImplied - live.entryImplied) * 100).toFixed(2)} pp
@@ -321,7 +321,7 @@ export default function Clv() {
             </span>
           </>
         ) : (
-          <span className="text-primary/40">waiting for valid american odds (nonzero)…</span>
+          <span className="text-primary/55">waiting for valid american odds (nonzero)…</span>
         )}
       </div>
 
@@ -332,7 +332,7 @@ export default function Clv() {
           aria-label="Line chart tracing the implied-probability move from your entry odds to the closing odds, with a zero push baseline and a callout of closing line value in probability points; above zero means the line shortened and you beat the close."
           className="block w-full h-full"
         />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           clv pts = (implied(close) − implied(entry)) × 100. positive means the close shortened —
           you beat the market&apos;s last number.
         </div>
@@ -341,7 +341,7 @@ export default function Clv() {
       <div className="border-t border-primary/20 px-4 py-3">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <span className="text-xs text-primary/70">bet log</span>
-          <div className="text-xs text-primary/40 tabular-nums flex flex-wrap gap-x-4 gap-y-1">
+          <div className="text-xs text-primary/55 tabular-nums flex flex-wrap gap-x-4 gap-y-1">
             <span>
               n <span className="text-primary/80">{summary.n}</span>
             </span>
@@ -359,7 +359,7 @@ export default function Clv() {
             <button
               type="button"
               onClick={() => setLog([])}
-              className="text-primary/40 hover:text-primary/80 transition-colors"
+              className="text-primary/55 hover:text-primary/80 transition-colors"
             >
               clear
             </button>
@@ -369,7 +369,7 @@ export default function Clv() {
         <div className="overflow-x-auto max-h-48 overflow-y-auto border border-primary/15">
           <table className="w-full text-left text-xs">
             <thead className="sticky top-0 bg-background">
-              <tr className="border-b border-primary/20 text-primary/50">
+              <tr className="border-b border-primary/20 text-primary/60">
                 <th className="px-2 py-1.5 font-normal">label</th>
                 <th className="px-2 py-1.5 font-normal">entry</th>
                 <th className="px-2 py-1.5 font-normal">close</th>
@@ -380,7 +380,7 @@ export default function Clv() {
             <tbody>
               {log.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-2 py-3 text-primary/35">
+                  <td colSpan={5} className="px-2 py-3 text-primary/55">
                     empty — log the live line or edit rows below
                   </td>
                 </tr>
@@ -399,6 +399,7 @@ export default function Clv() {
                     <tr key={idx} className="border-b border-primary/10 last:border-0">
                       <td className="px-2 py-1">
                         <input
+                          aria-label={`Bet ${idx + 1} label`}
                           type="text"
                           value={bet.label ?? ""}
                           onChange={(e) => updateBet(idx, { label: e.target.value })}
@@ -407,6 +408,7 @@ export default function Clv() {
                       </td>
                       <td className="px-2 py-1">
                         <input
+                          aria-label={`Bet ${idx + 1} entry odds`}
                           type="text"
                           inputMode="numeric"
                           value={String(bet.entryAmerican)}
@@ -419,6 +421,7 @@ export default function Clv() {
                       </td>
                       <td className="px-2 py-1">
                         <input
+                          aria-label={`Bet ${idx + 1} closing odds`}
                           type="text"
                           inputMode="numeric"
                           value={String(bet.closeAmerican)}
@@ -431,7 +434,7 @@ export default function Clv() {
                       </td>
                       <td className="px-2 py-1 tabular-nums">
                         {pts === null || verdict === null ? (
-                          <span className="text-primary/30">—</span>
+                          <span className="text-primary/55">—</span>
                         ) : (
                           <span style={{ color: verdictColor(verdict) }}>
                             {pts > 0 ? "+" : ""}
@@ -443,7 +446,7 @@ export default function Clv() {
                         <button
                           type="button"
                           onClick={() => removeAt(idx)}
-                          className="text-primary/30 hover:text-red-400 transition-colors"
+                          className="text-primary/55 hover:text-red-400 transition-colors"
                           aria-label={`Remove ${bet.label ?? `bet ${idx + 1}`}`}
                         >
                           ×

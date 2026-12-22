@@ -123,13 +123,13 @@ export default function Mst() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">minimum spanning tree</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {algo} · {placed}/{total} edges
         </div>
       </div>
@@ -137,7 +137,7 @@ export default function Mst() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-1.5">
-          <span className="text-primary/40 text-xs mr-1">algorithm</span>
+          <span className="text-primary/55 text-xs mr-1">algorithm</span>
           {(["prim", "kruskal"] as Algo[]).map((a) => (
             <button
               key={a}
@@ -150,7 +150,7 @@ export default function Mst() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 algo === a
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/50 hover:border-primary/50"
+                  : "border-primary/20 text-primary/60 hover:border-primary/50"
               }`}
             >
               {a}
@@ -159,7 +159,7 @@ export default function Mst() {
         </div>
 
         <div className="flex items-center gap-1.5">
-          <span className="text-primary/40 text-xs mr-1">nodes</span>
+          <span className="text-primary/55 text-xs mr-1">nodes</span>
           {[30, 60, 100, 160].map((n) => (
             <button
               key={n}
@@ -170,7 +170,7 @@ export default function Mst() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 nodes === n
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/50 hover:border-primary/50"
+                  : "border-primary/20 text-primary/60 hover:border-primary/50"
               }`}
             >
               {n}
@@ -179,8 +179,9 @@ export default function Mst() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={0.1}
             max={4}
@@ -217,7 +218,7 @@ export default function Mst() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Watch Prim's and Kruskal's algorithms build the minimum spanning tree — the cheapest cycle-free web connecting every point." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           the cheapest web of edges connecting every point with no cycles. prim grows one tree from a
           seed; kruskal glues the globally-shortest edges across a scattered forest — different paths to
           the exact same tree.

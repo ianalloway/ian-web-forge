@@ -51,13 +51,13 @@ export default function Regex() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">regex engine</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {error
             ? "parse error"
             : `${nfa?.edges.length ?? 0} NFA states → ${dfa?.members.length ?? 0} DFA states`}
@@ -67,8 +67,9 @@ export default function Regex() {
       {/* Inputs */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <label className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">pattern</span>
+          <span className="text-primary/55 text-xs">pattern</span>
           <input
+            aria-label="pattern"
             value={pattern}
             spellCheck={false}
             onChange={(e) => setPattern(e.target.value)}
@@ -76,8 +77,9 @@ export default function Regex() {
           />
         </label>
         <label className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">input</span>
+          <span className="text-primary/55 text-xs">input</span>
           <input
+            aria-label="input"
             value={input}
             spellCheck={false}
             onChange={(e) => setInput(e.target.value)}
@@ -95,7 +97,7 @@ export default function Regex() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 pattern === ex.pattern
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/50 hover:border-primary/50"
+                  : "border-primary/20 text-primary/60 hover:border-primary/50"
               }`}
             >
               {ex.pattern}
@@ -113,7 +115,7 @@ export default function Regex() {
             {/* Verdict + walk */}
             <section>
               <div className="flex items-baseline gap-3 mb-2">
-                <h2 className="text-primary/50 text-xs uppercase tracking-wide">the walk</h2>
+                <h2 className="text-primary/60 text-xs uppercase tracking-wide">the walk</h2>
                 <span
                   className="text-xs"
                   style={{ color: result?.accepted ? "#00ff41" : "#ff6a6a" }}
@@ -127,7 +129,7 @@ export default function Regex() {
                 </span>
                 {result?.steps.map((s, i) => (
                   <span key={i} className="flex items-center gap-1">
-                    <span className="text-primary/40">
+                    <span className="text-primary/55">
                       —{s.ch === " " ? "␣" : s.ch}→
                     </span>
                     <span
@@ -145,7 +147,7 @@ export default function Regex() {
                   </span>
                 ))}
               </div>
-              <p className="text-xs text-primary/35 mt-2">
+              <p className="text-xs text-primary/55 mt-2">
                 double-bordered states accept. one transition per character, never any
                 backtracking — that is why this runs in linear time.
               </p>
@@ -153,12 +155,12 @@ export default function Regex() {
 
             {/* DFA table */}
             <section>
-              <h2 className="text-primary/50 text-xs uppercase tracking-wide mb-2">
+              <h2 className="text-primary/60 text-xs uppercase tracking-wide mb-2">
                 the DFA (each row is a set of NFA states)
               </h2>
               <div className="overflow-x-auto">
                 <table className="text-xs tabular-nums">
-                  <thead className="text-primary/40">
+                  <thead className="text-primary/55">
                     <tr>
                       <th className="text-left pr-4 font-normal">state</th>
                       <th className="text-left pr-4 font-normal">NFA states</th>
@@ -190,7 +192,7 @@ export default function Regex() {
                               {dfa.accepting.has(i) ? " ✓" : ""}
                             </span>
                           </td>
-                          <td className="pr-4 py-0.5 text-primary/35">{`{${members.join(",")}}`}</td>
+                          <td className="pr-4 py-0.5 text-primary/55">{`{${members.join(",")}}`}</td>
                           {compiled.alphabet.map((a) => (
                             <td key={a} className="pr-4 py-0.5 text-primary/70">
                               {dfa.transitions[i]?.get(a) !== undefined
@@ -212,7 +214,7 @@ export default function Regex() {
         )}
       </div>
 
-      <div className="px-4 pb-4 text-xs text-primary/40 max-w-2xl">
+      <div className="px-4 pb-4 text-xs text-primary/55 max-w-2xl">
         the pattern becomes a syntax tree, the tree becomes an NFA by Thompson's construction, and
         the NFA becomes a DFA by tracking which <em>sets</em> of NFA states you could be in at once.
         supports literals, <code>|</code>, <code>*</code>, <code>+</code>, <code>?</code>,{" "}

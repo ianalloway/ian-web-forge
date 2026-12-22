@@ -141,13 +141,13 @@ export default function Metaballs() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">metaballs · marching squares</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           {count} balls · iso {iso.toFixed(2)}
         </div>
       </div>
@@ -155,7 +155,7 @@ export default function Metaballs() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-1.5">
-          <span className="text-primary/40 text-xs mr-1">balls</span>
+          <span className="text-primary/55 text-xs mr-1">balls</span>
           {[2, 3, 5, 7, 9].map((n) => (
             <button
               key={n}
@@ -163,7 +163,7 @@ export default function Metaballs() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 count === n
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/50 hover:border-primary/50"
+                  : "border-primary/20 text-primary/60 hover:border-primary/50"
               }`}
             >
               {n}
@@ -172,8 +172,9 @@ export default function Metaballs() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">threshold</span>
+          <span className="text-primary/55 text-xs">threshold</span>
           <input
+            aria-label="threshold"
             type="range"
             min={0.5}
             max={1.8}
@@ -190,8 +191,9 @@ export default function Metaballs() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={0.2}
             max={2.5}
@@ -220,7 +222,7 @@ export default function Metaballs() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Watch organic blobs merge and split as marching squares traces the iso-contour of their combined inverse-square field." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           each blob radiates an inverse-square field; the bright line is where the sum crosses a
           threshold, traced cell by cell with marching squares. drop the threshold and separate blobs
           reach out and fuse.

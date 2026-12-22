@@ -173,7 +173,7 @@ export default function Scoreline() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
@@ -181,19 +181,19 @@ export default function Scoreline() {
           <span className="text-primary/20 hidden sm:inline">|</span>
           <Link
             to="/kelly"
-            className="text-primary/40 hover:text-primary text-xs hidden sm:inline transition-colors"
+            className="text-primary/55 hover:text-primary text-xs hidden sm:inline transition-colors"
           >
             sports math hub
           </Link>
           <span className="text-primary/20 hidden sm:inline">|</span>
           <Link
             to="/vig"
-            className="text-primary/40 hover:text-primary text-xs hidden sm:inline transition-colors"
+            className="text-primary/55 hover:text-primary text-xs hidden sm:inline transition-colors"
           >
             no-vig
           </Link>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           mode {mode.home}–{mode.away} · {pct(mode.probability)} · grid covers{" "}
           {(result.covered * 100).toFixed(1)}%
         </div>
@@ -201,8 +201,9 @@ export default function Scoreline() {
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">λ home</span>
+          <span className="text-primary/55 text-xs">λ home</span>
           <input
+            aria-label="λ home"
             type="range"
             min={0.2}
             max={3.5}
@@ -215,8 +216,9 @@ export default function Scoreline() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">λ away</span>
+          <span className="text-primary/55 text-xs">λ away</span>
           <input
+            aria-label="λ away"
             type="range"
             min={0.2}
             max={3.5}
@@ -229,8 +231,9 @@ export default function Scoreline() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">max goals</span>
+          <span className="text-primary/55 text-xs">max goals</span>
           <input
+            aria-label="max goals"
             type="range"
             min={4}
             max={8}
@@ -253,7 +256,7 @@ export default function Scoreline() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 lambdaHome === p.home && lambdaAway === p.away
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/50 hover:border-primary/50"
+                  : "border-primary/20 text-primary/60 hover:border-primary/50"
               }`}
             >
               {p.label}
@@ -263,26 +266,26 @@ export default function Scoreline() {
       </div>
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap gap-x-6 gap-y-1 text-xs tabular-nums">
-        <span className="text-primary/40">
+        <span className="text-primary/55">
           home win <span className="text-primary/90">{pct(result.homeWin)}</span>
         </span>
-        <span className="text-primary/40">
+        <span className="text-primary/55">
           draw <span className="text-primary/90">{pct(result.draw)}</span>
         </span>
-        <span className="text-primary/40">
+        <span className="text-primary/55">
           away win <span className="text-primary/90">{pct(result.awayWin)}</span>
         </span>
-        <span className="text-primary/40">
+        <span className="text-primary/55">
           over 2.5 <span className="text-primary/90">{pct(result.over25)}</span>
         </span>
-        <span className="text-primary/40">
+        <span className="text-primary/55">
           under 2.5 <span className="text-primary/90">{pct(result.under25)}</span>
         </span>
-        <span className="text-primary/40">
+        <span className="text-primary/55">
           E[total] <span className="text-primary/90">{result.expectedTotal.toFixed(2)}</span>
         </span>
         {hover && hoverP != null && (
-          <span className="text-primary/40">
+          <span className="text-primary/55">
             hover{" "}
             <span className="text-primary/90">
               {hover.home}–{hover.away} {pct(hoverP)}
@@ -291,19 +294,21 @@ export default function Scoreline() {
         )}
       </div>
 
-      <div className="flex-1 relative overflow-hidden" style={{ minHeight: 0 }}>
-        <canvas
-          ref={canvasRef}
-          role="img"
-          aria-label="Interactive sports scoreline model: tune independent Poisson λ for home and away goals, see the full P(i,j) heatmap, the mode scoreline, 1X2 probabilities, and over/under 2.5."
-          className="block w-full h-full cursor-crosshair"
-          onPointerMove={onPointer}
-          onPointerLeave={() => setHover(null)}
-        />
-        <div className="absolute bottom-3 left-4 right-4 text-xs text-primary/40 pointer-events-none max-w-2xl">
+      <div className="flex-1 flex flex-col relative overflow-hidden" style={{ minHeight: 0 }}>
+        <div className="relative flex-1 min-h-0">
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label="Interactive sports scoreline model: tune independent Poisson λ for home and away goals, see the full P(i,j) heatmap, the mode scoreline, 1X2 probabilities, and over/under 2.5."
+            className="block w-full h-full cursor-crosshair"
+            onPointerMove={onPointer}
+            onPointerLeave={() => setHover(null)}
+          />
+        </div>
+        <div className="shrink-0 px-4 pb-3 pt-1 text-xs text-primary/55 max-w-2xl">
           Independent Poisson goals: P(i,j) = Pois(i|λ_h)·Pois(j|λ_a). Bright cell = mode.
           Markets renormalized over the truncated grid — not Bridson sampling (
-          <Link to="/poisson" className="pointer-events-auto text-primary/60 hover:text-primary underline">
+          <Link to="/poisson" className="text-primary/60 hover:text-primary underline">
             /poisson
           </Link>
           ).

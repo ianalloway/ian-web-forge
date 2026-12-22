@@ -270,13 +270,13 @@ export default function Mcmc() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">metropolis-hastings</h1>
         </div>
-        <div className="text-xs text-primary/50 tabular-nums flex gap-3 flex-wrap">
+        <div className="text-xs text-primary/60 tabular-nums flex gap-3 flex-wrap">
           <span>{hud.samples.toLocaleString()} draws</span>
           <span className={hud.accept > 0.6 || hud.accept < 0.1 ? "text-[#ffbe3c]" : "text-primary"}>
             accept {Math.round(hud.accept * 100)}%
@@ -287,7 +287,7 @@ export default function Mcmc() {
       </div>
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-2">
-        <span className="text-primary/30 text-xs mr-1">target</span>
+        <span className="text-primary/55 text-xs mr-1">target</span>
         {TARGETS.map((t) => (
           <button
             key={t.id}
@@ -306,7 +306,7 @@ export default function Mcmc() {
             {t.label}
           </button>
         ))}
-        <span className="text-primary/30 text-xs hidden md:inline ml-1">{target.note}</span>
+        <span className="text-primary/55 text-xs hidden md:inline ml-1">{target.note}</span>
       </div>
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -381,7 +381,7 @@ export default function Mcmc() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Watch a Markov chain sample a distribution it can never solve: propose a nearby point, accept it in proportion to how much better it is, repeat." className="block w-full h-full" />
-        <div className="absolute bottom-1 left-4 right-4 text-xs text-primary/40 pointer-events-none">
+        <div className="absolute bottom-1 left-4 right-4 text-xs text-primary/55 pointer-events-none">
           green field = the density being sampled · dashed circle = one proposal&apos;s reach · red ✕ =
           a rejected move · a rejection still counts as a draw, which is why tiny σ looks busy and
           learns nothing
@@ -412,8 +412,9 @@ function Slider({
 }) {
   return (
     <div className="flex items-center gap-2" title={title}>
-      <span className="text-primary/40 text-xs">{label}</span>
+      <span className="text-primary/55 text-xs">{label}</span>
       <input
+        aria-label={label}
         type="range"
         min={min}
         max={max}

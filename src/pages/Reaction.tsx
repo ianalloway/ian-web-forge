@@ -113,13 +113,13 @@ export default function Reaction() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">reaction-diffusion</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           gray-scott · f={feed.toFixed(4)} k={kill.toFixed(4)}
         </div>
       </div>
@@ -134,7 +134,7 @@ export default function Reaction() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 preset === p
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {PRESETS[p].label}
@@ -143,8 +143,9 @@ export default function Reaction() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">feed</span>
+          <span className="text-primary/55 text-xs">feed</span>
           <input
+            aria-label="feed"
             type="range"
             min={0.01}
             max={0.09}
@@ -160,8 +161,9 @@ export default function Reaction() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">kill</span>
+          <span className="text-primary/55 text-xs">kill</span>
           <input
+            aria-label="kill"
             type="range"
             min={0.045}
             max={0.07}
@@ -208,7 +210,7 @@ export default function Reaction() {
           onPointerCancel={() => { paintRef.current = false; }}
           onPointerMove={(e) => { if (paintRef.current) paintAt(e); }}
         />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none max-w-lg">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-lg">
           two chemicals react and diffuse — the same equations Turing proposed for
           how a leopard gets its spots. drag to inject chemical B.
         </div>

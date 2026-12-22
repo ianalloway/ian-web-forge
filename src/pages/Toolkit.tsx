@@ -245,7 +245,7 @@ const Toolkit = () => {
               href="https://github.com/ianalloway/oss-archive"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline"
+              className="text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary"
             >
               oss-archive
             </a>{' '}
@@ -281,7 +281,7 @@ const Toolkit = () => {
           <div className="flex flex-wrap items-center justify-center gap-1 md:gap-2 font-mono text-xs text-primary">
             {FLOW_STEPS.map((step, i) => (
               <span key={step.label} className="flex items-center gap-1 md:gap-2">
-                {i > 0 && <ArrowRight className="text-primary/40 w-3 h-3 md:w-4 md:h-4 shrink-0" />}
+                {i > 0 && <ArrowRight className="text-primary/55 w-3 h-3 md:w-4 md:h-4 shrink-0" />}
                 <a
                   href={step.href}
                   target="_blank"
@@ -314,7 +314,7 @@ const Toolkit = () => {
               href="https://github.com/ianalloway/oss-archive"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline"
+              className="text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary"
             >
               ianalloway/oss-archive
             </a>{' '}

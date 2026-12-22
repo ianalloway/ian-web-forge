@@ -165,16 +165,16 @@ export default function WatorPage() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">wa-tor — predator &amp; prey</h1>
         </div>
         <div className="text-xs tabular-nums">
-          <span className="text-primary/40">chronon {stat.chronon} · </span>
+          <span className="text-primary/55">chronon {stat.chronon} · </span>
           <span style={{ color: "#00dc5a" }}>{stat.fish} fish</span>
-          <span className="text-primary/40"> · </span>
+          <span className="text-primary/55"> · </span>
           <span style={{ color: "#ff781e" }}>{stat.sharks} sharks</span>
         </div>
       </div>
@@ -183,8 +183,9 @@ export default function WatorPage() {
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         {sliders.map((s) => (
           <div key={s.key} className="flex items-center gap-1.5">
-            <span className="text-primary/40 text-xs">{s.label}</span>
+            <span className="text-primary/55 text-xs">{s.label}</span>
             <input
+              aria-label={s.label}
               type="range"
               min={s.min}
               max={s.max}
@@ -198,8 +199,9 @@ export default function WatorPage() {
         ))}
 
         <div className="flex items-center gap-1.5">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={1}
             max={6}
@@ -238,7 +240,7 @@ export default function WatorPage() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="The classic Wa-Tor simulation: fish wander and breed while sharks hunt, breed, and starve without food." className="block w-full h-full" />
-        <div className="absolute top-3 left-4 text-xs text-primary/40 pointer-events-none max-w-md">
+        <div className="absolute top-3 left-4 text-xs text-primary/55 pointer-events-none max-w-md">
           fish wander and breed; sharks hunt, breed, and starve without food. neither is steered —
           the green and orange curves chase each other in endless predator-prey cycles.
         </div>

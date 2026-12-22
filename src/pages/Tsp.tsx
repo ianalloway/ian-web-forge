@@ -174,13 +174,13 @@ export default function Tsp() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">traveling salesman</h1>
         </div>
-        <div className="text-xs text-primary/40 flex gap-4 tabular-nums">
+        <div className="text-xs text-primary/55 flex gap-4 tabular-nums">
           <span>tour {length > 0 ? Math.round(length).toLocaleString() : "—"}</span>
           {phase === "done" && nnLength > 0 && (
             <span className="text-primary">2-opt saved {improvementPct.toFixed(1)}%</span>
@@ -196,7 +196,7 @@ export default function Tsp() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-1">
-          <span className="text-primary/40 text-xs mr-1">cities</span>
+          <span className="text-primary/55 text-xs mr-1">cities</span>
           {CITY_COUNTS.map((n) => (
             <button
               key={n}
@@ -204,7 +204,7 @@ export default function Tsp() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 cityCount === n
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {n}
@@ -213,8 +213,9 @@ export default function Tsp() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={1}
             max={20}
@@ -254,7 +255,7 @@ export default function Tsp() {
           className="block w-full h-full cursor-crosshair"
           onClick={onClick}
         />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none">
           click to add cities · greedy nearest-neighbor first, then 2-opt removes the crossings
         </div>
       </div>

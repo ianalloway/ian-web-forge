@@ -290,15 +290,15 @@ export default function PageRank() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">pagerank</h1>
         </div>
-        <div className="text-xs text-primary/50 tabular-nums flex gap-3 flex-wrap">
+        <div className="text-xs text-primary/60 tabular-nums flex gap-3 flex-wrap">
           <span>sweep {hud.iter}</span>
-          <span className={converged ? "text-primary" : "text-primary/40"}>
+          <span className={converged ? "text-primary" : "text-primary/55"}>
             {converged ? "◆ converged" : `Δ ${hud.delta.toExponential(1)}`}
           </span>
           <span>top #{hud.top} at {(hud.topShare * 100).toFixed(1)}%</span>
@@ -311,7 +311,7 @@ export default function PageRank() {
       </div>
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-2">
-        <span className="text-primary/30 text-xs mr-1">graph</span>
+        <span className="text-primary/55 text-xs mr-1">graph</span>
         {TOPOLOGIES.map((t) => (
           <button
             key={t.id}
@@ -329,7 +329,7 @@ export default function PageRank() {
             {t.label}
           </button>
         ))}
-        <span className="text-primary/30 text-xs hidden md:inline ml-1">{topology.note}</span>
+        <span className="text-primary/55 text-xs hidden md:inline ml-1">{topology.note}</span>
       </div>
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -416,7 +416,7 @@ export default function PageRank() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="PageRank computed two ways at once: power iteration on the link graph, and a random surfer whose visit counts drift onto the same numbers." className="block w-full h-full" />
-        <div className="absolute bottom-1 left-4 right-4 text-xs text-primary/40 pointer-events-none">
+        <div className="absolute bottom-1 left-4 right-4 text-xs text-primary/55 pointer-events-none">
           node size = rank · amber ring = a dead end that links nowhere · the cyan surfer walks at
           random and its visit counts drift onto the same answer the algebra computes
         </div>
@@ -446,8 +446,9 @@ function Slider({
 }) {
   return (
     <div className="flex items-center gap-2" title={title}>
-      <span className="text-primary/40 text-xs">{label}</span>
+      <span className="text-primary/55 text-xs">{label}</span>
       <input
+        aria-label={label}
         type="range"
         min={min}
         max={max}

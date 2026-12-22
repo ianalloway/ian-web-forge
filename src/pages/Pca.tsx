@@ -176,13 +176,13 @@ export default function Pca() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">principal components</h1>
         </div>
-        <div className="text-xs text-primary/40 flex gap-4 tabular-nums">
+        <div className="text-xs text-primary/55 flex gap-4 tabular-nums">
           <span>{stats.count} pts</span>
           <span>PC1 keeps {(stats.varExp * 100).toFixed(1)}%</span>
         </div>
@@ -197,7 +197,7 @@ export default function Pca() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 id === dataset
                   ? "border-primary/60 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {DATASETS[id]}
@@ -233,7 +233,7 @@ export default function Pca() {
           className="block w-full h-full cursor-crosshair"
           onClick={onClick}
         />
-        <div className="absolute bottom-3 right-4 text-xs text-primary/30 pointer-events-none max-w-md text-right">
+        <div className="absolute bottom-3 right-4 text-xs text-primary/55 pointer-events-none max-w-md text-right">
           green = PC1 (max variance), cyan = PC2 ⟂ · click to add points · project to see the 1-D reduction
         </div>
       </div>

@@ -143,13 +143,13 @@ export default function Regress() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">regression playground</h1>
         </div>
-        <div className="text-xs text-primary/40 flex gap-4">
+        <div className="text-xs text-primary/55 flex gap-4">
           <span>{pointCount} pts</span>
           {stats && (
             <>
@@ -164,8 +164,9 @@ export default function Regress() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">degree</span>
+          <span className="text-primary/55 text-xs">degree</span>
           <input
+            aria-label="degree"
             type="range"
             min={1}
             max={9}
@@ -174,7 +175,7 @@ export default function Regress() {
             className="w-32 accent-primary"
           />
           <span className="text-primary/60 text-xs w-4">{degree}</span>
-          <span className="text-primary/30 text-xs hidden sm:inline">
+          <span className="text-primary/55 text-xs hidden sm:inline">
             {degree === 1 ? "line" : degree <= 3 ? "gentle curve" : degree <= 6 ? "flexible" : "overfit territory"}
           </span>
         </div>
@@ -184,7 +185,7 @@ export default function Regress() {
             <button
               key={id}
               onClick={() => handlePreset(id)}
-              className="px-2 py-0.5 text-xs border border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70 transition-colors"
+              className="px-2 py-0.5 text-xs border border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70 transition-colors"
             >
               {PRESETS[id]}
             </button>
@@ -208,7 +209,7 @@ export default function Regress() {
           className="block w-full h-full cursor-crosshair"
           onClick={onClick}
         />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none flex gap-4">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none flex gap-4">
           <span>click to add a point · click a point to remove it</span>
           <span><span className="text-yellow-300">|</span> residuals</span>
         </div>

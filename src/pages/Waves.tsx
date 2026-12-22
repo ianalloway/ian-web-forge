@@ -152,13 +152,13 @@ export default function Waves() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">wave interference</h1>
         </div>
-        <div className="text-xs text-primary/40">
+        <div className="text-xs text-primary/55">
           {sourceCount}/{MAX_SOURCES} sources
         </div>
       </div>
@@ -166,8 +166,9 @@ export default function Waves() {
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">wavelength</span>
+          <span className="text-primary/55 text-xs">wavelength</span>
           <input
+            aria-label="wavelength"
             type="range"
             min={10}
             max={60}
@@ -183,8 +184,9 @@ export default function Waves() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={0}
             max={0.5}
@@ -208,7 +210,7 @@ export default function Waves() {
           className={`px-2 py-0.5 text-xs border transition-colors ${
             attenuate
               ? "border-primary bg-primary/10 text-primary"
-              : "border-primary/20 text-primary/40 hover:border-primary/50"
+              : "border-primary/20 text-primary/55 hover:border-primary/50"
           }`}
         >
           falloff {attenuate ? "on" : "off"}
@@ -246,7 +248,7 @@ export default function Waves() {
           onPointerLeave={onMouseUp}
           onDoubleClick={onDoubleClick}
         />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none">
           click to add a source · drag to move · double-click to remove
         </div>
       </div>

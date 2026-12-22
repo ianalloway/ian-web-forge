@@ -273,13 +273,13 @@ export default function Avl() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">avl vs plain bst</h1>
         </div>
-        <div className="text-xs text-primary/50 tabular-nums flex gap-3 flex-wrap">
+        <div className="text-xs text-primary/60 tabular-nums flex gap-3 flex-wrap">
           <span>{hud.n} keys</span>
           <span className="text-primary">avl height {hud.avlH}</span>
           <span className="text-[#ff8a3d]">bst height {hud.bstH}</span>
@@ -293,7 +293,7 @@ export default function Avl() {
       </div>
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-2">
-        <span className="text-primary/30 text-xs mr-1">insert order</span>
+        <span className="text-primary/55 text-xs mr-1">insert order</span>
         {SEQUENCES.map((s) => (
           <button
             key={s.id}
@@ -311,7 +311,7 @@ export default function Avl() {
             {s.label}
           </button>
         ))}
-        <span className="text-primary/30 text-xs hidden md:inline ml-1">{seq.note}</span>
+        <span className="text-primary/55 text-xs hidden md:inline ml-1">{seq.note}</span>
       </div>
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -351,7 +351,7 @@ export default function Avl() {
         >
           ↺ clear
         </button>
-        <span className="text-primary/30 text-xs">{hud.remaining} left</span>
+        <span className="text-primary/55 text-xs">{hud.remaining} left</span>
 
         <Slider
           label="pace"
@@ -372,7 +372,7 @@ export default function Avl() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="An AVL tree and a plain binary search tree receive the same keys in the same order." className="block w-full h-full" />
-        <div className="absolute bottom-1 left-4 right-4 text-xs text-primary/40 pointer-events-none">
+        <div className="absolute bottom-1 left-4 right-4 text-xs text-primary/55 pointer-events-none">
           both trees receive the same keys in the same order · amber = the nodes a rotation just
           moved · white = the key that went in last · with sorted input the plain BST is a linked
           list, and a lookup has to walk all of it
@@ -403,8 +403,9 @@ function Slider({
 }) {
   return (
     <div className="flex items-center gap-2" title={title}>
-      <span className="text-primary/40 text-xs">{label}</span>
+      <span className="text-primary/55 text-xs">{label}</span>
       <input
+        aria-label={label}
         type="range"
         min={min}
         max={max}

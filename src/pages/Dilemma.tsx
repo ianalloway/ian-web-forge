@@ -209,13 +209,13 @@ export default function Dilemma() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">prisoner&apos;s dilemma</h1>
         </div>
-        <div className="text-xs text-primary/50 tabular-nums flex gap-3 flex-wrap">
+        <div className="text-xs text-primary/60 tabular-nums flex gap-3 flex-wrap">
           <span>gen {generation}</span>
           <span>{survivors} alive</span>
           <span>nice {Math.round(cooperating * 100)}%</span>
@@ -273,24 +273,24 @@ export default function Dilemma() {
           <canvas ref={canvasRef}
           role="img"
           aria-label="Ten strategies play a round-robin iterated prisoner’s dilemma, then a population evolves under replicator dynamics." className="block w-full h-full" />
-          <div className="absolute bottom-1 left-10 right-3 text-[10px] text-primary/40 pointer-events-none">
+          <div className="absolute bottom-1 left-10 right-3 text-[10px] text-primary/55 pointer-events-none">
             each band is a strategy&apos;s share of the population, reproducing in proportion to what
             it scores against everyone else
           </div>
         </div>
 
         <aside className="p-3 text-xs">
-          <div className="text-primary/40 mb-2">
+          <div className="text-primary/55 mb-2">
             round-robin standings — mean points per round, {rounds} rounds a match
           </div>
           <ol className="space-y-1">
             {tournament.order.map((i, rank) => (
               <li key={STRATEGIES[i].id} title={STRATEGIES[i].note} className="flex items-center gap-2">
-                <span className="text-primary/30 w-4 tabular-nums">{rank + 1}</span>
+                <span className="text-primary/55 w-4 tabular-nums">{rank + 1}</span>
                 <span className="w-2 h-2 shrink-0" style={{ background: COLORS[i] }} />
                 <span className="flex-1 truncate" style={{ color: shares[i] > 0 ? undefined : "rgba(120,160,130,0.45)" }}>
                   {STRATEGIES[i].label}
-                  {STRATEGIES[i].nice && <span className="text-primary/30"> ·nice</span>}
+                  {STRATEGIES[i].nice && <span className="text-primary/55"> ·nice</span>}
                 </span>
                 <span className="tabular-nums text-primary/60 w-10 text-right">
                   {tournament.totals[i].toFixed(2)}
@@ -304,7 +304,7 @@ export default function Dilemma() {
               </li>
             ))}
           </ol>
-          <p className="text-primary/35 mt-3 leading-relaxed">
+          <p className="text-primary/55 mt-3 leading-relaxed">
             Defection wins any single round and loses the long game: the strategies that finish on top
             are the ones that never betray first but always answer betrayal. Push noise up and the
             unforgiving ones tear themselves apart on misunderstandings.
@@ -314,19 +314,19 @@ export default function Dilemma() {
 
       {/* Payoff matrix */}
       <div className="border-t border-primary/10 p-3 overflow-x-auto">
-        <div className="text-primary/40 text-xs mb-2">
+        <div className="text-primary/55 text-xs mb-2">
           head to head — row&apos;s mean points per round against column (green = doing well, red =
           being taken)
         </div>
         <table className="text-[10px] tabular-nums border-collapse">
           <thead>
             <tr>
-              <th className="text-left font-normal text-primary/40 pr-2">row vs col</th>
+              <th className="text-left font-normal text-primary/55 pr-2">row vs col</th>
               {STRATEGIES.map((s, j) => (
                 <th
                   key={s.id}
                   title={s.label}
-                  className="font-normal text-primary/40 px-1 whitespace-nowrap"
+                  className="font-normal text-primary/55 px-1 whitespace-nowrap"
                   style={{ color: COLORS[j] }}
                 >
                   {abbreviate(s.label)}
@@ -399,8 +399,9 @@ function Slider({
 }) {
   return (
     <div className="flex items-center gap-2" title={title}>
-      <span className="text-primary/40 text-xs">{label}</span>
+      <span className="text-primary/55 text-xs">{label}</span>
       <input
+        aria-label={label}
         type="range"
         min={min}
         max={max}

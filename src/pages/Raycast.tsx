@@ -184,24 +184,25 @@ export default function Raycast() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">raycaster</h1>
         </div>
-        <div className="text-xs text-primary/40 tabular-nums">
+        <div className="text-xs text-primary/55 tabular-nums">
           DDA · {fps} fps · fov {Math.round((fov * 180) / Math.PI)}°
         </div>
       </div>
 
       {/* Controls */}
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
-        <span className="text-primary/30 text-xs hidden md:inline">WASD or arrows to move</span>
+        <span className="text-primary/55 text-xs hidden md:inline">WASD or arrows to move</span>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">fov</span>
+          <span className="text-primary/55 text-xs">fov</span>
           <input
+            aria-label="fov"
             type="range"
             min={0.6}
             max={2}
@@ -249,7 +250,7 @@ export default function Raycast() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Walk a maze rendered the Wolfenstein way: one ray per screen column, walked cell by cell through a 2D grid with a digital differential analyser." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/40 pointer-events-none max-w-xl">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none max-w-xl">
           no 3D geometry here — one ray per screen column, walked cell by cell through a flat grid.
           how far it travels before hitting a wall becomes the height of that column, and that alone
           is enough to look like a corridor.

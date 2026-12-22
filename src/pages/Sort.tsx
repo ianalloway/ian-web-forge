@@ -154,13 +154,13 @@ export default function Sort() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">sorting visualizer</h1>
         </div>
-        <div className="text-xs text-primary/40">
+        <div className="text-xs text-primary/55">
           {ALGORITHMS[algo].complexity} · {steps} steps
           {status === "done" && <span className="text-primary ml-2">✓ sorted</span>}
         </div>
@@ -176,7 +176,7 @@ export default function Sort() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 algo === id
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {ALGORITHMS[id].label}
@@ -185,8 +185,9 @@ export default function Sort() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={15}
             max={120}
@@ -224,7 +225,7 @@ export default function Sort() {
         <canvas ref={canvasRef}
           role="img"
           aria-label="Watch bubble, insertion, selection, quick, and merge sort race through a bar chart in real time." className="block w-full h-full" />
-        <div className="absolute bottom-3 left-4 text-xs text-primary/30 pointer-events-none flex gap-4">
+        <div className="absolute bottom-3 left-4 text-xs text-primary/55 pointer-events-none flex gap-4">
           <span><span className="text-yellow-300">■</span> comparing</span>
           <span><span className="text-orange-400">■</span> writing</span>
           <span><span className="text-primary">■</span> sorted</span>

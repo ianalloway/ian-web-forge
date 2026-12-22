@@ -251,13 +251,13 @@ export default function Gmm() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">gaussian mixture (EM)</h1>
         </div>
-        <div className="text-xs text-primary/40 flex gap-4 tabular-nums">
+        <div className="text-xs text-primary/55 flex gap-4 tabular-nums">
           <span>{pointCount} pts</span>
           <span>iter {iteration}</span>
           {logLik !== null && <span>ℓ {logLik.toFixed(1)}</span>}
@@ -267,8 +267,9 @@ export default function Gmm() {
 
       <div className="border-b border-primary/10 px-4 py-2 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-primary/40 text-xs">components</span>
+          <span className="text-primary/55 text-xs">components</span>
           <input
+            aria-label="components"
             type="range"
             min={2}
             max={6}
@@ -284,7 +285,7 @@ export default function Gmm() {
             <button
               key={id}
               onClick={() => handleDataset(id)}
-              className="px-2 py-0.5 text-xs border border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70 transition-colors"
+              className="px-2 py-0.5 text-xs border border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70 transition-colors"
             >
               {DATASETS[id]}
             </button>
@@ -332,7 +333,7 @@ export default function Gmm() {
           className="block w-full h-full cursor-crosshair"
           onClick={onClick}
         />
-        <div className="absolute bottom-3 right-4 text-xs text-primary/30 pointer-events-none max-w-md text-right">
+        <div className="absolute bottom-3 right-4 text-xs text-primary/55 pointer-events-none max-w-md text-right">
           ellipses are 1σ &amp; 2σ covariances · point colour = soft responsibility · click to add points · try “Stretched” — k-means can’t tilt
         </div>
       </div>

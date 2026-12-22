@@ -246,15 +246,15 @@ export default function Heap() {
     <div className="min-h-screen bg-background text-primary font-mono flex flex-col">
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">binary heap — {min ? "min" : "max"}</h1>
         </div>
-        <div className="text-xs text-primary/40 flex gap-4 tabular-nums">
+        <div className="text-xs text-primary/55 flex gap-4 tabular-nums">
           <span>{size} nodes</span>
-          <span className={status === "heap" ? "text-primary" : "text-primary/40"}>
+          <span className={status === "heap" ? "text-primary" : "text-primary/55"}>
             {status === "heap" ? "✓ heap" : status === "working" ? "working…" : status === "sorted" ? "sorted" : "empty"}
           </span>
         </div>
@@ -293,8 +293,9 @@ export default function Heap() {
           >
             {running ? "⏸ pause" : "▶ resume"}
           </button>
-          <span className="text-primary/40 text-xs">speed</span>
+          <span className="text-primary/55 text-xs">speed</span>
           <input
+            aria-label="speed"
             type="range"
             min={1}
             max={12}
@@ -316,7 +317,7 @@ export default function Heap() {
           aria-label="Binary heap shown as a tree and as its backing array, animating insert, extract-top, heapify and heapsort for both max- and min-heaps."
           className="block w-full h-full"
         />
-        <div className="absolute bottom-2 right-4 text-xs text-primary/30 pointer-events-none max-w-md text-right">
+        <div className="absolute bottom-2 right-4 text-xs text-primary/55 pointer-events-none max-w-md text-right">
           green = moving · amber = comparing · every parent beats its children · heapsort peels the root to the tail
         </div>
       </div>

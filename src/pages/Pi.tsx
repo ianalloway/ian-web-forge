@@ -154,13 +154,13 @@ export default function Pi() {
       {/* Header */}
       <div className="border-b border-primary/20 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link to="/lab" className="text-primary/50 hover:text-primary text-sm transition-colors">
+          <Link to="/lab" className="text-primary/60 hover:text-primary text-sm transition-colors">
             ← lab
           </Link>
           <span className="text-primary/20">|</span>
           <h1 className="text-sm font-normal">monte carlo π</h1>
         </div>
-        <div className="text-xs text-primary/40">
+        <div className="text-xs text-primary/55">
           π ≈ 4 × (darts inside quarter circle / total darts)
         </div>
       </div>
@@ -175,7 +175,7 @@ export default function Pi() {
               className={`px-2 py-0.5 text-xs border transition-colors ${
                 rateIdx === i
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-primary/20 text-primary/40 hover:border-primary/50 hover:text-primary/70"
+                  : "border-primary/20 text-primary/55 hover:border-primary/50 hover:text-primary/70"
               }`}
             >
               {r.label}
@@ -213,26 +213,26 @@ export default function Pi() {
         {/* Stats + convergence */}
         <div className="lg:w-80 bg-background p-4 flex flex-col gap-4">
           <div>
-            <div className="text-xs text-primary/40 mb-1">estimate</div>
+            <div className="text-xs text-primary/55 mb-1">estimate</div>
             <div className="text-3xl text-primary tabular-nums">
               {piEst === 0 ? "—" : piEst.toFixed(6)}
             </div>
-            <div className="text-xs text-primary/30 mt-1">π = 3.141593…</div>
+            <div className="text-xs text-primary/55 mt-1">π = 3.141593…</div>
           </div>
 
           <div className="grid grid-cols-2 gap-3 text-sm">
             <div>
-              <div className="text-xs text-primary/40">darts</div>
+              <div className="text-xs text-primary/55">darts</div>
               <div className="tabular-nums">{total.toLocaleString()}</div>
             </div>
             <div>
-              <div className="text-xs text-primary/40">abs error</div>
+              <div className="text-xs text-primary/55">abs error</div>
               <div className="tabular-nums">{err === null ? "—" : err.toFixed(6)}</div>
             </div>
           </div>
 
           <div className="flex-1 flex flex-col min-h-32">
-            <div className="text-xs text-primary/40 mb-1">
+            <div className="text-xs text-primary/55 mb-1">
               error vs samples (log-log) · <span className="text-yellow-300/70">--- slope −½</span>
             </div>
             <canvas
@@ -243,7 +243,7 @@ export default function Pi() {
               aria-label="Log-log chart of absolute error against sample count, tracking the expected inverse-square-root (slope −½) decay of Monte Carlo error as the run converges."
               className="border border-primary/10 w-full"
             />
-            <div className="text-xs text-primary/30 mt-2 leading-relaxed">
+            <div className="text-xs text-primary/55 mt-2 leading-relaxed">
               Monte Carlo error shrinks like 1/√n — every extra digit of π costs
               100× more darts. The green trace should roughly track the dashed
               reference slope.
