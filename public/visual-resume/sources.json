@@ -32,6 +32,16 @@
       "id": "resume",
       "label": "Public résumé (PDF)",
       "url": "/Ian_Alloway_Resume.pdf"
+    },
+    {
+      "id": "openclaw-pr",
+      "label": "OpenClaw co-authored PR #230355",
+      "url": "https://github.com/openclaw/openclaw/pull/230355"
+    },
+    {
+      "id": "openclaw-release",
+      "label": "OpenClaw stable v2026.12.21",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21"
     }
   ],
   "projects": [
@@ -252,6 +262,19 @@
         "spendaudit",
         "juryrig",
         "solvent"
+      ]
+    },
+    {
+      "id": "openclaw",
+      "question": "What has Ian contributed to OpenClaw?",
+      "aliases": [
+        "What open source work has Ian done",
+        "Has Ian contributed to OpenClaw"
+      ],
+      "answer": "Ian co-authored OpenClaw PR #230355, released in stable v2026.12.21 on December 25, 2026. The fix corrects misleading reinstall guidance for valid ClawHub community plugins without granting privileged access.",
+      "sources": [
+        "openclaw-pr",
+        "openclaw-release"
       ]
     }
   ]
