@@ -28,6 +28,10 @@ const NOW_DATA = {
       'The SpendAudit notebook traces 320 labels back to their source payments, including a $50.01 charge against a $50 limit.',
       'I compared XGBoost with a home-team baseline on 1,149 NBA games from the 2014–15 season.',
       'My 18 OpenClaw skills cover sports analytics, market data, and LLM judge audits.',
+      <>
+        I co-authored <a href="https://github.com/openclaw/openclaw/pull/230355" className="text-primary underline underline-offset-2">OpenClaw PR #230355</a>, shipped in{' '}
+        <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.21" className="text-primary underline underline-offset-2">v2026.12.21</a>. It corrects misleading reinstall guidance for valid community ClawHub plugins without granting privileged access.
+      </>,
     ],
   },
   learning: {
