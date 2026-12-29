@@ -26,7 +26,7 @@ const fitPoints = [
   'ML Engineer roles where evaluation quality matters as much as model lift.',
   'Applied AI teams that need APIs, dashboards, and product-facing delivery around the model.',
   'Data science or analytics engineering roles with forecasting, experimentation, risk, or decision-support work.',
-  'Teams that want someone who can ship clean public proof instead of just talking about what they could build.',
+  'Teams that value reproducible tests, clear failure reports, and working software.',
 ];
 
 const outcomes = [
@@ -85,7 +85,7 @@ const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/eVqeVffca12t5tWfZofAc00';
 const contractingDetails = [
   '1099 contractor work for ML prototypes, dashboards, evaluation tooling, and analytics delivery.',
   'Good fit for scoped build sprints, model evaluation cleanups, and product-facing data work.',
-  'Secure kickoff payment through Stripe if you want to start with paid contract work instead of a long email chain.',
+  'Available for scoped consulting; discuss the deliverables and timeline before kickoff.',
 ];
 
 const education = [
@@ -97,7 +97,7 @@ const education = [
   {
     title: 'M.S. Artificial Intelligence',
     sub: 'University of South Florida',
-    meta: 'Non-CS track · in progress since Fall 2026 · projected completion Fall 2027 (tentative)',
+    meta: 'In progress since Fall 2026 · expected December 2027',
   },
 ];
 
@@ -148,13 +148,13 @@ const HireMe = () => {
               OPEN TO WORK • AI Engineer / LLM Evaluation
             </Badge>
             <h1 className="text-5xl md:text-7xl font-bold leading-[0.95] tracking-tight text-white mb-5">
-              Hire me for the part after the model too.
+              AI engineering with an evaluation-first approach.
             </h1>
             <p className="text-lg md:text-xl text-green-400/75 max-w-3xl mb-5">
               I’m an AI and data engineer. I build Python tools to audit language models and TypeScript dashboards that help people inspect the results.
             </p>
             <p className="text-sm md:text-base text-green-400/65 max-w-2xl leading-relaxed mb-8">
-              I’m looking for AI engineering, evaluation, and data science roles where I can design tests, investigate failures, and build tools that teams use to make decisions.
+              I’m looking for remote or Fairmont-area AI engineering, model evaluation, and data science roles. I’m open to part-time work during my M.S. and Summer 2027 internships.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button className="bg-green-500 text-black hover:bg-green-400 font-mono" asChild>
@@ -174,7 +174,7 @@ const HireMe = () => {
               </Button>
               <Button variant="outline" className="border-green-500/40 text-green-300 hover:bg-green-500/10 font-mono" asChild>
                 <a href={SPENDAUDIT_PAPER} target="_blank" rel="noopener noreferrer">
-                  <FileText className="mr-2" size={16} /> Read SpendAudit
+                  <FileText className="mr-2" size={16} /> Read SpendAudit working paper
                 </a>
               </Button>
             </div>
@@ -192,7 +192,7 @@ const HireMe = () => {
                 <h2 className="text-xs uppercase tracking-[0.2em] text-green-400/65 mb-3">Start with the work</h2>
                 <ul className="space-y-2 text-sm">
                   <li><a href="https://huggingface.co/spaces/ianalloway/juryrig-judge-audit" target="_blank" rel="noopener noreferrer" className="text-green-300 underline hover:text-green-200">Try JuryRig</a> <span className="text-green-400/75">· Audit a sample judge without an API key.</span></li>
-                  <li><a href="https://github.com/ianalloway/spendaudit#reproducing" target="_blank" rel="noopener noreferrer" className="text-green-300 underline hover:text-green-200">Reproduce SpendAudit</a> <span className="text-green-400/75">· Recompute the working paper’s tables without API calls.</span></li>
+                  <li><a href="https://github.com/ianalloway/spendaudit#reproducing" target="_blank" rel="noopener noreferrer" className="text-green-300 underline hover:text-green-200">Reproduce SpendAudit</a> <span className="text-green-400/75">· Recompute the tables without API calls; working paper, not peer reviewed.</span></li>
                   <li><a href="https://huggingface.co/spaces/ianalloway/solvent-agent-demo" target="_blank" rel="noopener noreferrer" className="text-green-300 underline hover:text-green-200">Try SOLVENT</a> <span className="text-green-400/75">· See spending decisions with simulated funds.</span></li>
                   <li><a href="https://github.com/openclaw/openclaw/pull/230355" target="_blank" rel="noopener noreferrer" className="text-green-300 underline hover:text-green-200">OpenClaw PR #230355</a> <span className="text-green-400/75">· Co-authored a diagnostic fix shipped in </span><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.21" target="_blank" rel="noopener noreferrer" className="text-green-300 underline hover:text-green-200">v2026.12.21</a><span className="text-green-400/75"> without granting privileged access.</span></li>
                 </ul>
@@ -344,17 +344,17 @@ const HireMe = () => {
                     <p className="text-sm font-semibold text-white">Contract kickoff via Stripe</p>
                   </div>
                   <p className="text-sm text-green-400/70 leading-relaxed mb-4">
-                    If you already know you want to work together, you can use Stripe to pay for an initial contractor kickoff and then we can move straight into delivery.
+                    For consulting engagements, let’s agree on the scope and timeline first. The existing Stripe kickoff option is available once we have agreed to proceed.
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <Button className="bg-green-500 text-black hover:bg-green-400 font-mono" asChild>
-                      <a href={STRIPE_PAYMENT_LINK} target="_blank" rel="noopener noreferrer">
-                        <Briefcase className="mr-2" size={16} /> Pay via Stripe
+                      <a href="mailto:ian@allowayllc.com?subject=Contract%20Inquiry">
+                        <Mail className="mr-2" size={16} /> Discuss scope first
                       </a>
                     </Button>
                     <Button variant="outline" className="border-green-500/40 text-green-300 hover:bg-green-500/10 font-mono" asChild>
-                      <a href="mailto:ian@allowayllc.com?subject=Contract%20Inquiry">
-                        <Mail className="mr-2" size={16} /> Discuss scope first
+                      <a href={STRIPE_PAYMENT_LINK} target="_blank" rel="noopener noreferrer">
+                        <Briefcase className="mr-2" size={16} /> Pay via Stripe
                       </a>
                     </Button>
                   </div>
@@ -386,9 +386,9 @@ const HireMe = () => {
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-green-400/65 mb-3">Contact</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">If your team needs honest evaluation and shipped product thinking, I’d love to talk.</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Let’s talk about your AI engineering or evaluation needs.</h2>
               <p className="text-sm md:text-base text-green-400/72 leading-relaxed mb-6 max-w-3xl">
-                I’m most interested in ML engineering, applied AI, analytics engineering, and data science roles. Full-time is the priority, but I’m also open to strong contract work where the scope is meaningful.
+                I’m interested in remote and Fairmont-area applied AI, evaluation, analytics engineering, and data science roles, including part-time positions and Summer 2027 internships that fit my M.S. schedule. Scoped consulting is also an option.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button className="bg-green-500 text-black hover:bg-green-400 font-mono" asChild>
