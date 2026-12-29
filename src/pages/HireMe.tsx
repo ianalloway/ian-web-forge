@@ -348,13 +348,13 @@ const HireMe = () => {
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <Button className="bg-green-500 text-black hover:bg-green-400 font-mono" asChild>
-                      <a href={STRIPE_PAYMENT_LINK} target="_blank" rel="noopener noreferrer">
-                        <Briefcase className="mr-2" size={16} /> Pay via Stripe
+                      <a href="mailto:ian@allowayllc.com?subject=Contract%20Inquiry">
+                        <Mail className="mr-2" size={16} /> Discuss scope first
                       </a>
                     </Button>
                     <Button variant="outline" className="border-green-500/40 text-green-300 hover:bg-green-500/10 font-mono" asChild>
-                      <a href="mailto:ian@allowayllc.com?subject=Contract%20Inquiry">
-                        <Mail className="mr-2" size={16} /> Discuss scope first
+                      <a href={STRIPE_PAYMENT_LINK} target="_blank" rel="noopener noreferrer">
+                        <Briefcase className="mr-2" size={16} /> Pay via Stripe
                       </a>
                     </Button>
                   </div>
